@@ -13,4 +13,6 @@ scenario list of every repository), About, Experience, Skills, Contact.
 - `repos.js`: the repository list (name, framework, domain, target, scenarios). Add a row for a new repository.
 - `scenarios.js`: feature and scenario titles per repository, extracted from the `.feature` files of the local
   checkouts. Regenerate after adding scenarios.
-- `assets/profile.jpg`: the profile photo.
+- `assets/profile.png`: the profile photo (transparent cut-out).
+- `resume/build_resume.py`: builds `Ajit_Hazari_Resume.pdf` and `.docx` from one content structure and copies the PDF
+  to `assets/` for the Download CV button. Edit the content there, then run `python resume/build_resume.py`.
