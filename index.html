@@ -151,12 +151,12 @@
 <section id="work"><div class="wrap">
   <span class="eyebrow">Selected Work</span>
   <h2>Automation <span>Frameworks</span></h2>
-  <p class="sub">One repository per framework and business domain. Every one is BDD: Gherkin features, Page Objects or API service classes, per-scenario context injection, and a GitHub Actions workflow that runs the suite on every push. Open a card's scenario list to see the test cases it automates.</p>
+  <p class="sub">One repository per framework and business domain. Every one is BDD: Gherkin features, Page Objects or API service classes, per-scenario context injection, and a GitHub Actions workflow that runs the suite on every push. Each Gherkin scenario is one automated test case. Open a card's test case list to read them.</p>
   <div class="stats">
     <div class="stat"><b id="stat-repos">24</b><span>Framework repositories</span></div>
     <div class="stat"><b>3</b><span>Frameworks</span></div>
     <div class="stat"><b>8</b><span>Business domains</span></div>
-    <div class="stat"><b id="stat-scenarios">–</b><span>Automated scenarios</span></div>
+    <div class="stat"><b id="stat-scenarios">–</b><span>Automated test cases (Gherkin scenarios)</span></div>
   </div>
   <div class="tabs" id="tabs">
     <button class="tab active" data-filter="all">All Projects</button>
@@ -322,7 +322,7 @@
 
   function scenarioList(r) {
     const feats = scen[r.name]; if (!feats || !feats.length) return '';
-    return '<details><summary>Scenarios (' + count(r) + ')</summary><div class="feat">' +
+    return '<details><summary>Test cases (' + count(r) + ')</summary><div class="feat">' +
       feats.map(f => '<b>Feature: ' + esc(f.feature) + '</b><ol>' + f.scenarios.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>').join('') +
       '</div></details>';
   }
@@ -335,15 +335,16 @@
       '<p>' + esc(r.description) + '</p>' +
       '<div class="badges"><span class="badge ' + f.kind + '">' + KIND[f.kind] + '</span><span class="badge ' + f.cls + '">' + f.name + '</span><span class="badge">' + esc(r.domain) + '</span>' + (r.target ? '<span class="badge">' + esc(r.target) + '</span>' : '') + '</div>' +
       scenarioList(r) +
-      '<div class="meta"><span>' + count(r) + ' scenarios</span><a href="' + url + '/actions" target="_blank" rel="noopener"><img alt="CI status" src="' + badge + '"></a></div>' +
+      '<div class="meta"><span>' + count(r) + ' test cases</span><a href="' + url + '/actions" target="_blank" rel="noopener"><img alt="CI status" src="' + badge + '"></a></div>' +
     '</article>';
   }
   function render() {
     const rows = REPOS.filter(r => matches(r, filter));
     grid.innerHTML = rows.map(card).join('');
     document.querySelectorAll('.tab').forEach(t => {
-      const n = REPOS.filter(r => matches(r, t.dataset.filter)).length;
-      let s = t.querySelector('small'); if (!s) { s = document.createElement('small'); t.appendChild(s); } s.textContent = n;
+      const rs = REPOS.filter(r => matches(r, t.dataset.filter));
+      const tc = rs.reduce((n, r) => n + count(r), 0);
+      let s = t.querySelector('small'); if (!s) { s = document.createElement('small'); t.appendChild(s); } s.textContent = rs.length + ' repos · ' + tc + ' TCs';
     });
   }
   document.getElementById('tabs').addEventListener('click', e => {
