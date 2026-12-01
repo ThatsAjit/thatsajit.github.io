@@ -6,13 +6,17 @@
 <title>Ajit Hazari · Senior QA Automation Engineer</title>
 <meta name="description" content="Ajit Hazari, Senior QA Automation Engineer / SDET. Portfolio of BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured + Java across eight domains, all with GitHub Actions CI.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%238b5cf6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>AH</text></svg>">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0a0a0f;--bg2:#101018;--panel:#14141d;--border:#262636;--text:#f1f1f6;--muted:#9a9ab0;--accent:#8b5cf6;--accent2:#c4b5fd;--glow:rgba(139,92,246,.35);
         --ui:#34d399;--api:#fbbf24;--sel:#fb7185;--pw:#a78bfa;--ra:#4ade80;--ai:#22d3ee}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  .js-motion [data-reveal]{opacity:0}
+  .progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+  .links a.current{color:var(--text);background:var(--panel)}
   body{margin:0;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;
        background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
   a{color:var(--accent2);text-decoration:none}
@@ -121,6 +125,7 @@
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
 <div class="nav"><div class="wrap">
   <div class="logo">A<span>H</span></div>
   <nav class="links">
@@ -131,32 +136,32 @@
 
 <header class="hero" id="home"><div class="wrap">
   <div>
-    <span class="pill"><span class="dot"></span> Senior QA Automation Engineer · SDET · Senior Quality Analyst</span>
-    <h1>Ajit <span>Hazari</span></h1>
-    <p class="tag"><b>Test.</b> Automate. <b>Ship with confidence.</b></p>
-    <p class="lead">8+ years in manual testing, test automation, API testing and accessibility across Banking, Finance, Logistics, E-commerce, Healthcare and Government SaaS.
+    <span class="pill" data-reveal><span class="dot"></span> Senior QA Automation Engineer · SDET · Senior Quality Analyst</span>
+    <h1 data-reveal>Ajit <span>Hazari</span></h1>
+    <p class="tag" data-reveal><b>Test.</b> Automate. <b>Ship with confidence.</b></p>
+    <p class="lead" data-reveal>8+ years in manual testing, test automation, API testing and accessibility across Banking, Finance, Logistics, E-commerce, Healthcare and Government SaaS.
        I design BDD automation frameworks in Selenium + Java, Playwright + C# and REST Assured, wire them into CI/CD, and lead a team of 7 QA engineers on a US county property tax and CAMA platform.</p>
-    <div class="cta">
+    <div class="cta" data-reveal>
       <a class="btn primary" href="#work">View My Work →</a>
       <a class="btn" href="https://github.com/ThatsAjit" target="_blank" rel="noopener">GitHub Profile</a>
     </div>
-    <div class="social">
+    <div class="social" data-reveal>
       <a href="https://github.com/ThatsAjit" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
       <a href="https://www.linkedin.com/in/thatsajit" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a>
     </div>
   </div>
-  <div class="photo"><span class="ring"></span><img src="assets/profile.jpg" alt="Ajit Hazari"></div>
+  <div class="photo" data-reveal><span class="ring"></span><img src="assets/profile.jpg" alt="Ajit Hazari"></div>
 </div></header>
 
 <section id="work"><div class="wrap">
-  <span class="eyebrow">Selected Work</span>
-  <h2>Automation <span>Frameworks</span></h2>
-  <p class="sub">One repository per framework and business domain. Every one is BDD: Gherkin features, Page Objects or API service classes, per-scenario context injection, and a GitHub Actions workflow that runs the suite on every push. Each Gherkin scenario is one automated test case. Open a card's test case list to read them.</p>
+  <span class="eyebrow" data-reveal>Selected Work</span>
+  <h2 data-reveal>Automation <span>Frameworks</span></h2>
+  <p class="sub" data-reveal>One repository per framework and business domain. Every one is BDD: Gherkin features, Page Objects or API service classes, per-scenario context injection, and a GitHub Actions workflow that runs the suite on every push. Each Gherkin scenario is one automated test case. Open a card's test case list to read them.</p>
   <div class="stats">
-    <div class="stat"><b id="stat-repos">24</b><span>Framework repositories</span></div>
-    <div class="stat"><b>3</b><span>Frameworks</span></div>
-    <div class="stat"><b>8</b><span>Business domains</span></div>
-    <div class="stat"><b id="stat-scenarios">–</b><span>Automated test cases (Gherkin scenarios)</span></div>
+    <div class="stat" data-reveal><b id="stat-repos">24</b><span>Framework repositories</span></div>
+    <div class="stat" data-reveal><b>4</b><span>Framework types</span></div>
+    <div class="stat" data-reveal><b>8</b><span>Business domains</span></div>
+    <div class="stat" data-reveal><b id="stat-scenarios">–</b><span>Automated test cases (Gherkin scenarios)</span></div>
   </div>
   <div class="tabs" id="tabs">
     <button class="tab active" data-filter="all">All Projects</button>
@@ -166,11 +171,12 @@
     <button class="tab" data-filter="sel">Selenium + Java</button>
     <button class="tab" data-filter="pw">Playwright + C#</button>
     <button class="tab" data-filter="ra">REST Assured</button>
+    <button class="tab" data-filter="ai">AI-assisted</button>
     <select id="domain" aria-label="Filter by domain"><option value="">All domains</option></select>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="sub" style="margin-top:36px;margin-bottom:12px"><b style="color:var(--text)">Umbrella repositories.</b> Every framework is also merged, with its full history, into one repository per category via git subtree, with a change-aware CI matrix.</p>
-  <div class="umb">
+  <p class="sub" data-reveal style="margin-top:36px;margin-bottom:12px"><b style="color:var(--text)">Umbrella repositories.</b> Every framework is also merged, with its full history, into one repository per category via git subtree, with a change-aware CI matrix.</p>
+  <div class="umb" data-reveal-group>
     <article class="card"><h3><a href="https://github.com/ThatsAjit/web-testing-portfolio" target="_blank" rel="noopener">web-testing-portfolio</a><span class="arrow">↗</span></h3>
       <p>All 16 web UI frameworks: selenium-java/&lt;domain&gt; and playwright-dotnet/&lt;domain&gt;. The root workflow runs only the folders a push touched.</p>
       <div class="badges"><span class="badge ui">Web Testing</span><span class="badge">git subtree</span><span class="badge">CI matrix</span></div>
@@ -185,40 +191,40 @@
 <section id="about"><div class="wrap">
   <div class="about">
     <div>
-      <span class="eyebrow">About Me</span>
-      <h2>Quality that <span>ships.</span></h2>
-      <p class="sub">I'm a Senior QA Automation Engineer with 8+ years across manual testing, test automation, API testing, accessibility testing, defect management, UAT coordination and Agile delivery. Today I lead a team of 7 QA engineers on a US county property tax and CAMA platform: test planning, estimation, execution and release sign-off across sprint-end and release regression cycles.</p>
-      <p class="sub">I build and maintain frameworks in Selenium WebDriver (Java, TestNG, Cucumber BDD, Page Object Model) and Playwright (C#/.NET), automate REST APIs with REST Assured, Postman and Swagger UI, validate data with SQL on PostgreSQL and MySQL, and integrate suites into Jenkins and Azure DevOps pipelines. I use AI-assisted tooling (GitHub Copilot, ChatGPT, Claude, Playwright MCP) to speed up test design, test data and scripting. Awarded "Pillar of Excellence" for outstanding project contribution.</p>
+      <span class="eyebrow" data-reveal>About Me</span>
+      <h2 data-reveal>Quality that <span>ships.</span></h2>
+      <p class="sub" data-reveal>I'm a Senior QA Automation Engineer with 8+ years across manual testing, test automation, API testing, accessibility testing, defect management, UAT coordination and Agile delivery. Today I lead a team of 7 QA engineers on a US county property tax and CAMA platform: test planning, estimation, execution and release sign-off across sprint-end and release regression cycles.</p>
+      <p class="sub" data-reveal>I build and maintain frameworks in Selenium WebDriver (Java, TestNG, Cucumber BDD, Page Object Model) and Playwright (C#/.NET), automate REST APIs with REST Assured, Postman and Swagger UI, validate data with SQL on PostgreSQL and MySQL, and integrate suites into Jenkins and Azure DevOps pipelines. I use AI-assisted tooling (GitHub Copilot, ChatGPT, Claude, Playwright MCP) to speed up test design, test data and scripting. Awarded "Pillar of Excellence" for outstanding project contribution.</p>
       <div class="stats">
-        <div class="stat"><b>8+</b><span>Years experience</span></div>
-        <div class="stat"><b>7</b><span>QA engineers led</span></div>
-        <div class="stat"><b>6</b><span>Industry domains</span></div>
-        <div class="stat"><b>7</b><span>Certifications (2026)</span></div>
+        <div class="stat" data-reveal><b>8+</b><span>Years experience</span></div>
+        <div class="stat" data-reveal><b>7</b><span>QA engineers led</span></div>
+        <div class="stat" data-reveal><b>6</b><span>Industry domains</span></div>
+        <div class="stat" data-reveal><b>7</b><span>Certifications (2026)</span></div>
       </div>
     </div>
     <div>
-      <span class="eyebrow">Core competencies</span>
+      <span class="eyebrow" data-reveal>Core competencies</span>
       <div class="skills" style="margin-top:8px">
-        <div class="skill"><i>FW</i><div><b>Framework design</b><span>Hybrid, data-driven, POM, BDD</span></div></div>
-        <div class="skill"><i>TS</i><div><b>Test strategy & planning</b><span>SDLC / STLC, RTM, risk-based</span></div></div>
-        <div class="skill"><i>SL</i><div><b>Shift-left & Agile Scrum</b><span>CI/CD quality gates</span></div></div>
-        <div class="skill"><i>RG</i><div><b>Regression suite management</b><span>Smoke, sanity, sprint-end, release</span></div></div>
-        <div class="skill"><i>API</i><div><b>REST API testing</b><span>REST Assured, Postman, Swagger / OpenAPI</span></div></div>
-        <div class="skill"><i>DB</i><div><b>Database / SQL testing</b><span>PostgreSQL, MySQL</span></div></div>
-        <div class="skill"><i>A11y</i><div><b>Accessibility</b><span>WCAG 2.1 / Section 508, Axe-Core, WAVE</span></div></div>
-        <div class="skill"><i>DF</i><div><b>Defect lifecycle & UAT</b><span>Jira, aqua ALM, HP ALM, Confluence</span></div></div>
-        <div class="skill"><i>LD</i><div><b>Team leadership</b><span>Estimation, sign-off, mentoring</span></div></div>
-        <div class="skill"><i>AI</i><div><b>AI-assisted testing</b><span>Copilot, Claude, ChatGPT, Playwright MCP</span></div></div>
+        <div class="skill" data-reveal><i>FW</i><div><b>Framework design</b><span>Hybrid, data-driven, POM, BDD</span></div></div>
+        <div class="skill" data-reveal><i>TS</i><div><b>Test strategy & planning</b><span>SDLC / STLC, RTM, risk-based</span></div></div>
+        <div class="skill" data-reveal><i>SL</i><div><b>Shift-left & Agile Scrum</b><span>CI/CD quality gates</span></div></div>
+        <div class="skill" data-reveal><i>RG</i><div><b>Regression suite management</b><span>Smoke, sanity, sprint-end, release</span></div></div>
+        <div class="skill" data-reveal><i>API</i><div><b>REST API testing</b><span>REST Assured, Postman, Swagger / OpenAPI</span></div></div>
+        <div class="skill" data-reveal><i>DB</i><div><b>Database / SQL testing</b><span>PostgreSQL, MySQL</span></div></div>
+        <div class="skill" data-reveal><i>A11y</i><div><b>Accessibility</b><span>WCAG 2.1 / Section 508, Axe-Core, WAVE</span></div></div>
+        <div class="skill" data-reveal><i>DF</i><div><b>Defect lifecycle & UAT</b><span>Jira, aqua ALM, HP ALM, Confluence</span></div></div>
+        <div class="skill" data-reveal><i>LD</i><div><b>Team leadership</b><span>Estimation, sign-off, mentoring</span></div></div>
+        <div class="skill" data-reveal><i>AI</i><div><b>AI-assisted testing</b><span>Copilot, Claude, ChatGPT, Playwright MCP</span></div></div>
       </div>
     </div>
   </div>
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <span class="eyebrow">Experience</span>
-  <h2>Where I've <span>worked.</span></h2>
+  <span class="eyebrow" data-reveal>Experience</span>
+  <h2 data-reveal>Where I've <span>worked.</span></h2>
   <div class="timeline">
-    <div class="job">
+    <div class="job" data-reveal>
       <div class="when">Nov 2024 – Present<small>Gurugram, India</small></div>
       <div><h3>Senior Quality Analyst</h3><div class="co">Mobile Programming India Pvt. Ltd. · Client: Catalis, Tax & CAMA platform (Government SaaS, US county tax collection)</div>
         <ul>
@@ -229,7 +235,7 @@
           <li>Use GitHub Copilot, ChatGPT and Claude to accelerate test case design, test data generation and automation scripting.</li>
         </ul></div>
     </div>
-    <div class="job">
+    <div class="job" data-reveal>
       <div class="when">Dec 2022 – May 2024<small>Noida, India</small></div>
       <div><h3>Senior Software Test Engineer</h3><div class="co">Diverse Lynx India Pvt. Ltd. · Client: Deutsche Bank, Data Feed Onboarding (Banking)</div>
         <ul>
@@ -239,7 +245,7 @@
           <li>Integrated automation into Jenkins pipelines; executed suites on Linux via PuTTY/WinSCP; monitored batch jobs in Control-M.</li>
         </ul></div>
     </div>
-    <div class="job">
+    <div class="job" data-reveal>
       <div class="when">Dec 2017 – Nov 2022<small>Bengaluru, India</small></div>
       <div><h3>Senior Software Test Engineer</h3><div class="co">Excotron Solution Pvt. Ltd. · Clients: ParcelHero (Logistics, UK); Callaway Golf / OGIO (E-commerce, US)</div>
         <ul>
@@ -251,43 +257,43 @@
   </div>
   <h3 style="margin:36px 0 12px">Certifications (Udemy, 2026)</h3>
   <div class="certs">
-    <div class="cert"><i>✦</i>Master Playwright C# (.NET)</div>
-    <div class="cert"><i>✦</i>GenAI QA Automation Certification</div>
-    <div class="cert"><i>✦</i>The Complete Jenkins DevOps CI/CD Pipeline Bootcamp</div>
-    <div class="cert"><i>✦</i>AI Engineer Agentic Track: The Complete Agent & MCP Course</div>
-    <div class="cert"><i>✦</i>GitHub Copilot: The Complete Guide</div>
-    <div class="cert"><i>✦</i>AI Coder: Complete Claude Code & Coding Agents Course</div>
-    <div class="cert"><i>✦</i>Playwright E2E Test Automation with AI for Beginners</div>
+    <div class="cert" data-reveal><i>✦</i>Master Playwright C# (.NET)</div>
+    <div class="cert" data-reveal><i>✦</i>GenAI QA Automation Certification</div>
+    <div class="cert" data-reveal><i>✦</i>The Complete Jenkins DevOps CI/CD Pipeline Bootcamp</div>
+    <div class="cert" data-reveal><i>✦</i>AI Engineer Agentic Track: The Complete Agent & MCP Course</div>
+    <div class="cert" data-reveal><i>✦</i>GitHub Copilot: The Complete Guide</div>
+    <div class="cert" data-reveal><i>✦</i>AI Coder: Complete Claude Code & Coding Agents Course</div>
+    <div class="cert" data-reveal><i>✦</i>Playwright E2E Test Automation with AI for Beginners</div>
   </div>
   <h3 style="margin:36px 0 12px">Education</h3>
   <div class="certs">
-    <div class="cert"><i>🎓</i>MBA (Marketing & Finance), Lovely Professional University, Punjab, 2016</div>
-    <div class="cert"><i>🎓</i>B.Tech (Electronics & Telecommunication), College of Engineering Bhubaneswar, BPUT, 2012</div>
+    <div class="cert" data-reveal><i>🎓</i>MBA (Marketing & Finance), Lovely Professional University, Punjab, 2016</div>
+    <div class="cert" data-reveal><i>🎓</i>B.Tech (Electronics & Telecommunication), College of Engineering Bhubaneswar, BPUT, 2012</div>
   </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <span class="eyebrow">Technical Skills</span>
-  <h2>The <span>toolbox.</span></h2>
+  <span class="eyebrow" data-reveal>Technical Skills</span>
+  <h2 data-reveal>The <span>toolbox.</span></h2>
   <div class="skills" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
-    <div class="skill"><i>UI</i><div><b>Automation</b><span>Selenium WebDriver, Playwright, TestNG, JUnit, NUnit, Cucumber BDD (Gherkin), Reqnroll, Page Object Model, Maven</span></div></div>
-    <div class="skill"><i>API</i><div><b>API testing</b><span>REST Assured, Postman, Swagger UI / OpenAPI, REST, JSON, WireMock</span></div></div>
-    <div class="skill"><i>{ }</i><div><b>Languages</b><span>Java, C#, SQL</span></div></div>
-    <div class="skill"><i>CI</i><div><b>CI/CD & version control</b><span>GitHub Actions, Jenkins, Azure DevOps, Git, GitLab, Linux, PuTTY, WinSCP, Control-M</span></div></div>
-    <div class="skill"><i>TM</i><div><b>Test management</b><span>Jira, Confluence, HP ALM, aqua ALM</span></div></div>
-    <div class="skill"><i>DB</i><div><b>Databases</b><span>PostgreSQL, MySQL</span></div></div>
-    <div class="skill"><i>A11y</i><div><b>Accessibility</b><span>Axe-Core, WAVE, Narrator, Magnifier, WCAG 2.1 / Section 508</span></div></div>
-    <div class="skill"><i>AI</i><div><b>AI-assisted testing</b><span>GitHub Copilot, ChatGPT, Claude, Google Gemini, Cursor AI, Playwright Codegen, Playwright MCP, prompt engineering for test design and data</span></div></div>
-    <div class="skill"><i>TT</i><div><b>Testing types</b><span>Functional, Regression, Integration, System, SIT, Smoke, Sanity, UAT, End-to-End, Cross-Browser, API, Database, Accessibility</span></div></div>
-    <div class="skill"><i>DX</i><div><b>Domain expertise</b><span>Banking, Finance, Logistics, E-commerce, Healthcare, Government SaaS (Tax & CAMA)</span></div></div>
+    <div class="skill" data-reveal><i>UI</i><div><b>Automation</b><span>Selenium WebDriver, Playwright, TestNG, JUnit, NUnit, Cucumber BDD (Gherkin), Reqnroll, Page Object Model, Maven</span></div></div>
+    <div class="skill" data-reveal><i>API</i><div><b>API testing</b><span>REST Assured, Postman, Swagger UI / OpenAPI, REST, JSON, WireMock</span></div></div>
+    <div class="skill" data-reveal><i>{ }</i><div><b>Languages</b><span>Java, C#, SQL</span></div></div>
+    <div class="skill" data-reveal><i>CI</i><div><b>CI/CD & version control</b><span>GitHub Actions, Jenkins, Azure DevOps, Git, GitLab, Linux, PuTTY, WinSCP, Control-M</span></div></div>
+    <div class="skill" data-reveal><i>TM</i><div><b>Test management</b><span>Jira, Confluence, HP ALM, aqua ALM</span></div></div>
+    <div class="skill" data-reveal><i>DB</i><div><b>Databases</b><span>PostgreSQL, MySQL</span></div></div>
+    <div class="skill" data-reveal><i>A11y</i><div><b>Accessibility</b><span>Axe-Core, WAVE, Narrator, Magnifier, WCAG 2.1 / Section 508</span></div></div>
+    <div class="skill" data-reveal><i>AI</i><div><b>AI-assisted testing</b><span>GitHub Copilot, ChatGPT, Claude, Google Gemini, Cursor AI, Playwright Codegen, Playwright MCP, prompt engineering for test design and data</span></div></div>
+    <div class="skill" data-reveal><i>TT</i><div><b>Testing types</b><span>Functional, Regression, Integration, System, SIT, Smoke, Sanity, UAT, End-to-End, Cross-Browser, API, Database, Accessibility</span></div></div>
+    <div class="skill" data-reveal><i>DX</i><div><b>Domain expertise</b><span>Banking, Finance, Logistics, E-commerce, Healthcare, Government SaaS (Tax & CAMA)</span></div></div>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <span class="eyebrow">Contact</span>
-  <h2>Let's <span>talk.</span></h2>
-  <p class="sub">Based in Gurugram, India. Open to senior QA automation, SDET and QA leadership roles.</p>
-  <div class="contact">
+  <span class="eyebrow" data-reveal>Contact</span>
+  <h2 data-reveal>Let's <span>talk.</span></h2>
+  <p class="sub" data-reveal>Based in Gurugram, India. Open to senior QA automation, SDET and QA leadership roles.</p>
+  <div class="contact" data-reveal>
     <a class="btn primary" href="https://www.linkedin.com/in/thatsajit" target="_blank" rel="noopener">LinkedIn: in/thatsajit</a>
     <a class="btn" href="https://github.com/ThatsAjit" target="_blank" rel="noopener">GitHub: ThatsAjit</a>
   </div>
@@ -298,6 +304,7 @@
   <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Aapi-testing">api-testing</a> ·
   <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Arest-assured">rest-assured</a></div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
 <script src="repos.js"></script>
 <script src="scenarios.js"></script>
 <script>
@@ -341,6 +348,7 @@
   function render() {
     const rows = REPOS.filter(r => matches(r, filter));
     grid.innerHTML = rows.map(card).join('');
+    if (window.revealCards) { window.revealCards(grid); }
     document.querySelectorAll('.tab').forEach(t => {
       const rs = REPOS.filter(r => matches(r, t.dataset.filter));
       const tc = rs.reduce((n, r) => n + count(r), 0);
@@ -356,6 +364,58 @@
   const h = location.hash.slice(1);
   if (h && document.querySelector('.tab[data-filter="' + h + '"]')) { filter = h; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.filter === h)); }
   render();
+})();
+</script>
+<script>
+(function () {
+  const root = document.documentElement;
+  const M = window.Motion;
+  if (!root.classList.contains('js-motion') || !M) { root.classList.remove('js-motion'); return; }
+  const ease = [0.22, 1, 0.36, 1];
+  const show = (el, delay) => M.animate(el, { opacity: [0, 1], y: [14, 0] }, { duration: 0.55, delay: delay || 0, ease });
+
+  // Hero: one staggered entrance on load
+  const hero = [...document.querySelectorAll('.hero [data-reveal]')];
+  hero.forEach((el, i) => { el.dataset.shown = '1'; show(el, 0.08 * i); });
+  const photo = document.querySelector('.photo img');
+  if (photo) { M.animate(photo, { scale: [0.96, 1] }, { duration: 0.9, ease }); }
+
+  // Everything else: reveal once when it scrolls into view
+  const reveal = el => {
+    if (el.dataset.shown) { return; }
+    M.inView(el, () => { el.dataset.shown = '1'; show(el); }, { margin: '0px 0px -8% 0px' });
+  };
+  document.querySelectorAll('[data-reveal]').forEach(reveal);
+  document.querySelectorAll('[data-reveal-group]').forEach(group => {
+    const items = [...group.children];
+    items.forEach(i => { i.style.opacity = 0; });
+    M.inView(group, () => M.animate(items, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: M.stagger(0.07), ease }), { margin: '0px 0px -8% 0px' });
+  });
+
+  // Work cards: stagger in after every (re)render, only the ones on screen
+  window.revealCards = grid => {
+    const cards = [...grid.children];
+    cards.forEach(c => { c.style.opacity = 0; });
+    cards.forEach((c, i) => M.inView(c, () => M.animate(c, { opacity: [0, 1], y: [12, 0] }, { duration: 0.45, delay: Math.min(i, 8) * 0.04, ease }), { margin: '0px 0px -5% 0px' }));
+  };
+  const grid = document.getElementById('grid');
+  if (grid && grid.children.length) { window.revealCards(grid); }
+
+  // Scroll progress bar and current section in the nav
+  const bar = document.getElementById('progress');
+  M.scroll(progress => { bar.style.transform = 'scaleX(' + progress + ')'; });
+  const links = [...document.querySelectorAll('.links a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + e.target.id)); } });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => io.observe(s));
+
+  // Subtle lift on the primary buttons
+  document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('pointerenter', () => M.animate(b, { y: -2 }, { duration: 0.2, ease }));
+    b.addEventListener('pointerleave', () => M.animate(b, { y: 0 }, { duration: 0.25, ease }));
+  });
 })();
 </script>
 </body>

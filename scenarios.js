@@ -741,5 +741,47 @@ const SCENARIOS = {
     "The Book now link carries check-in and check-out dates"
    ]
   }
+ ],
+ "ai-assisted-selenium-java": [
+  {
+   "feature": "Hotel administration",
+   "scenarios": [
+    "Admin login opens the rooms administration",
+    "Admin login with a wrong password stays on the login page",
+    "Creating a room adds it to the list",
+    "Logging out returns to the front page"
+   ]
+  },
+  {
+   "feature": "AI-assisted execution",
+   "scenarios": [
+    "A Book now link whose locator no longer matches is healed and the booking opens",
+    "Two broken contact-form locators are healed and the form still validates",
+    "A healed locator is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Room booking",
+   "scenarios": [
+    "The booking page shows the room, the calendar and the price summary",
+    "Reserving with guest details confirms the booking for the chosen dates",
+    "Reserving without guest details shows validation errors",
+    "Cancelling the reservation form returns to the calendar"
+   ]
+  },
+  {
+   "feature": "Contact form",
+   "scenarios": [
+    "Submitting the contact form thanks the sender",
+    "Submitting an empty contact form shows validation errors"
+   ]
+  },
+  {
+   "feature": "Room listing",
+   "scenarios": [
+    "The home page lists rooms with a nightly price and a booking link",
+    "The Book now link carries check-in and check-out dates"
+   ]
+  }
  ]
 };

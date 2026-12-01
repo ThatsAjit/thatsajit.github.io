@@ -32,5 +32,7 @@ const REPOS = [
   // Reservation systems
   { name: 'reservation-selenium-java',    framework: 'sel', domain: 'Reservation systems', target: 'Restful Booker',    scenarios: 12, description: 'Selenium + Java Cucumber BDD UI automation for the Restful Booker hotel reservation demo.' },
   { name: 'reservation-playwright-dotnet',framework: 'pw',  domain: 'Reservation systems', target: 'Restful Booker',    scenarios: 12, description: 'Playwright + C# Reqnroll BDD UI automation for the Restful Booker hotel reservation demo.' },
-  { name: 'reservation-restassured-java', framework: 'ra',  domain: 'Reservation systems', target: 'Restful Booker API',scenarios: 14, description: 'REST Assured + Java Cucumber BDD API automation for the Restful Booker hotel booking API.' }
+  { name: 'reservation-restassured-java', framework: 'ra',  domain: 'Reservation systems', target: 'Restful Booker API',scenarios: 14, description: 'REST Assured + Java Cucumber BDD API automation for the Restful Booker hotel booking API.' },
+  // AI-assisted (built on the reservation Selenium framework)
+  { name: 'ai-assisted-selenium-java',   framework: 'ai',  domain: 'Reservation systems', target: 'Restful Booker + Claude', scenarios: 15, description: 'AI-assisted Selenium + Java Cucumber BDD framework: self-healing locators, failure triage and scenario drafting with Claude (Anthropic SDK), with a heuristic offline mode so CI stays green without a key.' }
 ];
