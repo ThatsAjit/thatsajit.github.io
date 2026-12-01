@@ -9,7 +9,7 @@ INDEX = ROOT / "index.html"
 
 HEAD = r'''<!-- ===== SEO / rich previews. Single-page site: every value below is the page default. ===== -->
 <title>Ajit Hazari · Senior QA Automation Engineer | SDET</title>
-<meta name="description" content="Senior QA Automation Engineer with 8+ years. Portfolio of 25 BDD test automation frameworks in Selenium + Java, Playwright + C#, REST Assured and an AI-assisted framework with Claude, all with CI.">
+<meta name="description" content="Senior QA Automation Engineer / SDET, 8+ years. 25 BDD test automation frameworks in Selenium + Java, Playwright + C#, REST Assured and Claude AI, all with CI.">
 <link rel="canonical" href="https://thatsajit.github.io/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0f">
