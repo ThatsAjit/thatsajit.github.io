@@ -181,11 +181,11 @@
     <article class="card"><h3><a href="https://github.com/ThatsAjit/web-testing-portfolio" target="_blank" rel="noopener">web-testing-portfolio</a><span class="arrow">↗</span></h3>
       <p>All 16 web UI frameworks: selenium-java/&lt;domain&gt; and playwright-dotnet/&lt;domain&gt;. The root workflow runs only the folders a push touched.</p>
       <div class="badges"><span class="badge ui">Web Testing</span><span class="badge">git subtree</span><span class="badge">CI matrix</span></div>
-      <div class="meta"><span>16 frameworks</span><a href="https://github.com/ThatsAjit/web-testing-portfolio/actions" target="_blank" rel="noopener"><img alt="CI" src="https://github.com/ThatsAjit/web-testing-portfolio/actions/workflows/ui-tests.yml/badge.svg"></a></div></article>
+      <div class="meta"><span>16 frameworks</span><a href="https://github.com/ThatsAjit/web-testing-portfolio/actions" target="_blank" rel="noopener"><img alt="CI" src="https://github.com/ThatsAjit/web-testing-portfolio/actions/workflows/ui-tests.yml/badge.svg?cb=1"></a></div></article>
     <article class="card"><h3><a href="https://github.com/ThatsAjit/api-testing-portfolio" target="_blank" rel="noopener">api-testing-portfolio</a><span class="arrow">↗</span></h3>
       <p>All 8 REST Assured frameworks: rest-assured-java/&lt;domain&gt;. Same change-aware matrix, reports uploaded per framework.</p>
       <div class="badges"><span class="badge api">API Testing</span><span class="badge">git subtree</span><span class="badge">CI matrix</span></div>
-      <div class="meta"><span>8 frameworks</span><a href="https://github.com/ThatsAjit/api-testing-portfolio/actions" target="_blank" rel="noopener"><img alt="CI" src="https://github.com/ThatsAjit/api-testing-portfolio/actions/workflows/api-tests.yml/badge.svg"></a></div></article>
+      <div class="meta"><span>8 frameworks</span><a href="https://github.com/ThatsAjit/api-testing-portfolio/actions" target="_blank" rel="noopener"><img alt="CI" src="https://github.com/ThatsAjit/api-testing-portfolio/actions/workflows/api-tests.yml/badge.svg?cb=1"></a></div></article>
   </div>
 </div></section>
 
@@ -318,6 +318,7 @@
     ai:  { name: 'AI-assisted (Claude)', cls: 'ai', kind: 'ui', workflow: 'ui-tests.yml' }
   };
   const KIND = { ui: 'Web Testing', api: 'API Testing' };
+  const BADGE_STAMP = Date.now(); // bypass the 5-minute badge cache so a fixed build never shows as failing
   const grid = document.getElementById('grid'), empty = null, domainSel = document.getElementById('domain');
   let filter = 'all', domain = '';
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -337,7 +338,7 @@
   }
   function card(r, i) {
     const f = FRAMEWORK[r.framework], url = 'https://github.com/ThatsAjit/' + r.name;
-    const badge = url + '/actions/workflows/' + (r.workflow || f.workflow) + '/badge.svg';
+    const badge = url + '/actions/workflows/' + (r.workflow || f.workflow) + '/badge.svg?cb=' + BADGE_STAMP;
     return '<article class="card">' +
       '<div class="num">' + String(i + 1).padStart(2, '0') + '</div>' +
       '<h3><a href="' + url + '" target="_blank" rel="noopener">' + r.name + '</a><a class="arrow" href="' + url + '" target="_blank" rel="noopener" aria-label="Open repository">↗</a></h3>' +
