@@ -50,7 +50,7 @@ SKILLS = [
     ("API Testing", "REST Assured, Postman, Swagger UI / OpenAPI, WireMock (embedded API stubs, scenario states, response templating), JSON Schema validation, REST, JSON"),
     ("Languages", "Java, C#, SQL, JavaScript (test tooling)"),
     ("CI/CD & Version Control", "GitHub Actions (matrix builds, change-aware pipelines, artifacts), Jenkins, Azure DevOps, Git, git subtree, GitLab, Linux, PuTTY, WinSCP, Control-M"),
-    ("Test Management", "Jira, Confluence, HP ALM, aqua ALM"),
+    ("Test Management", "Jira, Azure DevOps (Boards, Test Plans), Confluence, HP ALM, aqua ALM"),
     ("Databases", "PostgreSQL, MySQL"),
     ("Accessibility", "Axe-Core, WAVE, Narrator, Magnifier, WCAG 2.1 / Section 508"),
     ("AI-Assisted Testing", "Anthropic Claude SDK (Java), Claude Code, GitHub Copilot, ChatGPT, Google Gemini, Cursor AI, Playwright Codegen, Playwright MCP, prompt engineering for test design, test data and locator repair"),
