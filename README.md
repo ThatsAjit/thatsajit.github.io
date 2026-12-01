@@ -7,5 +7,10 @@ The page groups the repositories the way a project gallery does: **All Projects*
 (Selenium + Java, Playwright + C#), **API Testing** (REST Assured + Java), with per-framework tabs and
 a domain filter. Each card links to the repository and shows its GitHub Actions status badge.
 
-Static HTML and JavaScript, no build step. The repository list lives in `repos.js`; add a row there
-when a new framework repository is pushed.
+Static HTML and JavaScript, no build step. Sections: hero, Selected Work (filterable framework gallery with the
+scenario list of every repository), About, Experience, Skills, Contact.
+
+- `repos.js`: the repository list (name, framework, domain, target, scenarios). Add a row for a new repository.
+- `scenarios.js`: feature and scenario titles per repository, extracted from the `.feature` files of the local
+  checkouts. Regenerate after adding scenarios.
+- `assets/profile.jpg`: the profile photo.

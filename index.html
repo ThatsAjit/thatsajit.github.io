@@ -3,64 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ajit Hazari · Test Automation Portfolio</title>
-<meta name="description" content="BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured + Java across eight business domains, all with GitHub Actions CI.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+<title>Ajit Hazari · Senior QA Automation Engineer</title>
+<meta name="description" content="Ajit Hazari, Senior QA Automation Engineer / SDET. Portfolio of BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured + Java across eight domains, all with GitHub Actions CI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%238b5cf6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>AH</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--chip:#21262d;
-        --ui:#3fb950;--api:#d29922;--sel:#f78166;--pw:#a371f7;--ra:#2ea043}
+  :root{--bg:#0a0a0f;--bg2:#101018;--panel:#14141d;--border:#262636;--text:#f1f1f6;--muted:#9a9ab0;--accent:#8b5cf6;--accent2:#c4b5fd;--glow:rgba(139,92,246,.35);
+        --ui:#34d399;--api:#fbbf24;--sel:#fb7185;--pw:#a78bfa;--ra:#4ade80;--ai:#22d3ee}
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-  header{padding:48px 24px 24px;max-width:1100px;margin:0 auto}
-  h1{margin:0 0 8px;font-size:2rem}
-  header p{margin:0;color:var(--muted);max-width:720px}
-  header a{color:var(--accent);text-decoration:none}
-  .stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:.9rem}
-  .stats b{color:var(--text);font-size:1.3rem;display:block}
-  nav{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);z-index:5}
-  .tabs{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .tab{background:none;border:1px solid transparent;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.95rem}
-  .tab:hover{color:var(--text);border-color:var(--border)}
-  .tab.active{background:var(--chip);color:var(--text);border-color:var(--border);font-weight:600}
-  .tab small{opacity:.7;margin-left:4px}
-  .sep{width:1px;height:22px;background:var(--border);margin:0 6px}
-  select{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:.9rem;margin-left:auto}
-  main{max-width:1100px;margin:0 auto;padding:24px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
-  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .card h3{margin:0;font-size:1.05rem}
-  .card h3 a{color:var(--accent);text-decoration:none;word-break:break-word}
-  .card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;
+       background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
+  a{color:var(--accent2);text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(10,10,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .links a{color:var(--muted);padding:8px 12px;border-radius:8px;font-size:.92rem}
+  .links a:hover{color:var(--text);background:var(--panel)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--border);color:var(--text);background:var(--panel);transition:.15s}
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 30px var(--glow)}
+  .btn.small{padding:8px 14px;font-size:.85rem}
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;min-height:560px;padding-top:56px;padding-bottom:56px}
+  .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--border);border-radius:999px;background:var(--panel);font-size:.85rem;color:var(--muted)}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ui);box-shadow:0 0 10px var(--ui)}
+  h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.02;margin:18px 0 10px;letter-spacing:-.03em;font-weight:800}
+  h1 span{color:var(--accent)}
+  .tag{font-size:clamp(1.3rem,2.6vw,2rem);font-weight:600;color:var(--muted);margin:0 0 18px}
+  .tag b{color:var(--text);font-weight:600}
+  .lead{color:var(--muted);max-width:600px;font-size:1.05rem;margin:0 0 28px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+  .social{display:flex;gap:16px}
+  .social a{display:inline-flex;width:42px;height:42px;border:1px solid var(--border);border-radius:12px;align-items:center;justify-content:center;background:var(--panel);color:var(--text)}
+  .social a:hover{border-color:var(--accent)}
+  .social svg{width:20px;height:20px;fill:currentColor}
+  .photo{position:relative;justify-self:center}
+  .photo::before{content:"";position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);filter:blur(10px)}
+  .photo img{position:relative;width:min(360px,80vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--panel);box-shadow:0 0 0 2px var(--accent),0 30px 60px rgba(0,0,0,.6)}
+  .photo .ring{position:absolute;inset:-18px;border:1px solid var(--accent);border-radius:50%;opacity:.45}
+  /* sections */
+  section{padding:72px 0;border-bottom:1px solid var(--border)}
+  .eyebrow{display:inline-block;padding:6px 14px;border:1px solid var(--border);border-radius:999px;background:var(--panel);font-size:.8rem;color:var(--muted);margin-bottom:14px}
+  h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 10px;font-weight:800}
+  h2 span{color:var(--accent)}
+  .sub{color:var(--muted);max-width:640px;margin:0 0 28px}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:28px 0}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .stat b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--accent2)}
+  .stat span{color:var(--muted);font-size:.85rem}
+  /* work filters */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px;position:sticky;top:64px;z-index:10;background:rgba(10,10,15,.9);backdrop-filter:blur(8px);padding:12px 0}
+  .tab{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+  .tab:hover{color:var(--text)}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .tab small{opacity:.75;margin-left:5px}
+  .sep{width:1px;height:22px;background:var(--border);margin:0 4px}
+  select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:8px 12px;font:inherit;font-size:.9rem;margin-left:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;transition:.15s}
+  .card:hover{border-color:var(--accent);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .card .num{font-size:.75rem;color:var(--muted);letter-spacing:.1em}
+  .card h3{margin:0;font-size:1.08rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card h3 a{color:var(--text)}
+  .card h3 .arrow{width:30px;height:30px;border:1px solid var(--border);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--accent2);flex:none}
+  .card p{margin:0;color:var(--muted);font-size:.9rem}
   .badges{display:flex;gap:6px;flex-wrap:wrap}
-  .badge{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text);background:var(--chip)}
-  .badge.ui{border-color:var(--ui);color:var(--ui)} .badge.api{border-color:var(--api);color:var(--api)}
+  .badge{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text);background:var(--bg2)}
+  .badge.ui{border-color:var(--ui);color:var(--ui)} .badge.api{border-color:var(--api);color:var(--api)} .badge.ai{border-color:var(--ai);color:var(--ai)}
   .badge.sel{border-color:var(--sel);color:var(--sel)} .badge.pw{border-color:var(--pw);color:var(--pw)} .badge.ra{border-color:var(--ra);color:var(--ra)}
-  .meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted);margin-top:auto}
   .meta img{height:18px}
-  .empty{color:var(--muted);padding:40px;text-align:center}
-  footer{max-width:1100px;margin:0 auto;padding:24px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
-  footer a{color:var(--accent);text-decoration:none}
-  @media (max-width:600px){header{padding:32px 16px 16px}main,.tabs,footer{padding-left:16px;padding-right:16px}select{margin-left:0;width:100%}}
+  details{border-top:1px solid var(--border);padding-top:10px}
+  summary{cursor:pointer;color:var(--accent2);font-size:.85rem;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";transition:.15s;display:inline-block}
+  details[open] summary::before{transform:rotate(90deg)}
+  .feat{margin:10px 0 0;font-size:.82rem}
+  .feat b{display:block;color:var(--text);margin:8px 0 4px;font-weight:600}
+  .feat ol{margin:0;padding-left:22px;color:var(--muted)}
+  .feat li{margin:2px 0}
+  .umb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:28px}
+  .umb .card h3 a{color:var(--accent2)}
+  /* about */
+  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .skill{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:.88rem}
+  .skill i{width:30px;height:30px;flex:none;border-radius:8px;background:rgba(139,92,246,.18);color:var(--accent2);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.8rem}
+  .skill span{color:var(--muted)}
+  .skill b{display:block;color:var(--text);font-weight:600}
+  /* experience */
+  .timeline{display:grid;gap:16px}
+  .job{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;display:grid;grid-template-columns:200px 1fr;gap:20px}
+  .job .when{color:var(--accent2);font-weight:600;font-size:.9rem}
+  .job .when small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+  .job h3{margin:0 0 4px;font-size:1.1rem}
+  .job .co{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+  .job ul{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem}
+  .job li{margin:4px 0}
+  .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .cert{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:.9rem;display:flex;gap:10px;align-items:center}
+  .cert i{color:var(--accent);font-style:normal}
+  /* contact */
+  .contact{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  footer{padding:28px 0;color:var(--muted);font-size:.85rem}
+  @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;text-align:center;min-height:auto}.photo{order:-1}.lead{margin-inline:auto}.cta,.social{justify-content:center}
+    .about{grid-template-columns:1fr}.job{grid-template-columns:1fr}.links{display:none}}
+  @media (max-width:600px){.wrap{padding:0 16px}.skills{grid-template-columns:1fr}select{margin-left:0;width:100%}.tabs{position:static}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Test Automation Portfolio</h1>
-  <p>BDD frameworks by <a href="https://github.com/ThatsAjit">Ajit Hazari</a>: one repository per framework and business domain.
-     Gherkin features, Page Objects or API service classes, per-scenario context injection, and a GitHub Actions workflow that runs every suite on every push.</p>
-  <p style="margin-top:12px">Umbrella repositories, every framework merged in with git subtree:
-     <a href="https://github.com/ThatsAjit/web-testing-portfolio">web-testing-portfolio</a> (16 UI) ·
-     <a href="https://github.com/ThatsAjit/api-testing-portfolio">api-testing-portfolio</a> (8 API).</p>
-  <div class="stats">
-    <div><b id="stat-repos">24</b>repositories</div>
-    <div><b>3</b>frameworks</div>
-    <div><b>8</b>domains</div>
-    <div><b id="stat-scenarios">–</b>scenarios</div>
-  </div>
-</header>
 
-<nav>
+<div class="nav"><div class="wrap">
+  <div class="logo">A<span>H</span></div>
+  <nav class="links">
+    <a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn small primary" href="https://www.linkedin.com/in/thatsajit" target="_blank" rel="noopener">Let's Talk →</a>
+</div></div>
+
+<header class="hero" id="home"><div class="wrap">
+  <div>
+    <span class="pill"><span class="dot"></span> Senior QA Automation Engineer · SDET · Senior Quality Analyst</span>
+    <h1>Ajit <span>Hazari</span></h1>
+    <p class="tag"><b>Test.</b> Automate. <b>Ship with confidence.</b></p>
+    <p class="lead">8+ years in manual testing, test automation, API testing and accessibility across Banking, Finance, Logistics, E-commerce, Healthcare and Government SaaS.
+       I design BDD automation frameworks in Selenium + Java, Playwright + C# and REST Assured, wire them into CI/CD, and lead a team of 7 QA engineers on a US county property tax and CAMA platform.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">View My Work →</a>
+      <a class="btn" href="https://github.com/ThatsAjit" target="_blank" rel="noopener">GitHub Profile</a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/ThatsAjit" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/thatsajit" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a>
+    </div>
+  </div>
+  <div class="photo"><span class="ring"></span><img src="assets/profile.jpg" alt="Ajit Hazari"></div>
+</div></header>
+
+<section id="work"><div class="wrap">
+  <span class="eyebrow">Selected Work</span>
+  <h2>Automation <span>Frameworks</span></h2>
+  <p class="sub">One repository per framework and business domain. Every one is BDD: Gherkin features, Page Objects or API service classes, per-scenario context injection, and a GitHub Actions workflow that runs the suite on every push. Open a card's scenario list to see the test cases it automates.</p>
+  <div class="stats">
+    <div class="stat"><b id="stat-repos">24</b><span>Framework repositories</span></div>
+    <div class="stat"><b>3</b><span>Frameworks</span></div>
+    <div class="stat"><b>8</b><span>Business domains</span></div>
+    <div class="stat"><b id="stat-scenarios">–</b><span>Automated scenarios</span></div>
+  </div>
   <div class="tabs" id="tabs">
     <button class="tab active" data-filter="all">All Projects</button>
     <button class="tab" data-filter="ui">Web Testing</button>
@@ -69,94 +166,194 @@
     <button class="tab" data-filter="sel">Selenium + Java</button>
     <button class="tab" data-filter="pw">Playwright + C#</button>
     <button class="tab" data-filter="ra">REST Assured</button>
-    <select id="domain" aria-label="Filter by domain">
-      <option value="">All domains</option>
-    </select>
+    <select id="domain" aria-label="Filter by domain"><option value="">All domains</option></select>
   </div>
-</nav>
-
-<main>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden>No repositories match this filter.</div>
-</main>
+  <p class="sub" style="margin-top:36px;margin-bottom:12px"><b style="color:var(--text)">Umbrella repositories.</b> Every framework is also merged, with its full history, into one repository per category via git subtree, with a change-aware CI matrix.</p>
+  <div class="umb">
+    <article class="card"><h3><a href="https://github.com/ThatsAjit/web-testing-portfolio" target="_blank" rel="noopener">web-testing-portfolio</a><span class="arrow">↗</span></h3>
+      <p>All 16 web UI frameworks: selenium-java/&lt;domain&gt; and playwright-dotnet/&lt;domain&gt;. The root workflow runs only the folders a push touched.</p>
+      <div class="badges"><span class="badge ui">Web Testing</span><span class="badge">git subtree</span><span class="badge">CI matrix</span></div>
+      <div class="meta"><span>16 frameworks</span><a href="https://github.com/ThatsAjit/web-testing-portfolio/actions" target="_blank" rel="noopener"><img alt="CI" src="https://github.com/ThatsAjit/web-testing-portfolio/actions/workflows/ui-tests.yml/badge.svg"></a></div></article>
+    <article class="card"><h3><a href="https://github.com/ThatsAjit/api-testing-portfolio" target="_blank" rel="noopener">api-testing-portfolio</a><span class="arrow">↗</span></h3>
+      <p>All 8 REST Assured frameworks: rest-assured-java/&lt;domain&gt;. Same change-aware matrix, reports uploaded per framework.</p>
+      <div class="badges"><span class="badge api">API Testing</span><span class="badge">git subtree</span><span class="badge">CI matrix</span></div>
+      <div class="meta"><span>8 frameworks</span><a href="https://github.com/ThatsAjit/api-testing-portfolio/actions" target="_blank" rel="noopener"><img alt="CI" src="https://github.com/ThatsAjit/api-testing-portfolio/actions/workflows/api-tests.yml/badge.svg"></a></div></article>
+  </div>
+</div></section>
 
-<footer>
-  Repositories are grouped by GitHub topics:
+<section id="about"><div class="wrap">
+  <div class="about">
+    <div>
+      <span class="eyebrow">About Me</span>
+      <h2>Quality that <span>ships.</span></h2>
+      <p class="sub">I'm a Senior QA Automation Engineer with 8+ years across manual testing, test automation, API testing, accessibility testing, defect management, UAT coordination and Agile delivery. Today I lead a team of 7 QA engineers on a US county property tax and CAMA platform: test planning, estimation, execution and release sign-off across sprint-end and release regression cycles.</p>
+      <p class="sub">I build and maintain frameworks in Selenium WebDriver (Java, TestNG, Cucumber BDD, Page Object Model) and Playwright (C#/.NET), automate REST APIs with REST Assured, Postman and Swagger UI, validate data with SQL on PostgreSQL and MySQL, and integrate suites into Jenkins and Azure DevOps pipelines. I use AI-assisted tooling (GitHub Copilot, ChatGPT, Claude, Playwright MCP) to speed up test design, test data and scripting. Awarded "Pillar of Excellence" for outstanding project contribution.</p>
+      <div class="stats">
+        <div class="stat"><b>8+</b><span>Years experience</span></div>
+        <div class="stat"><b>7</b><span>QA engineers led</span></div>
+        <div class="stat"><b>6</b><span>Industry domains</span></div>
+        <div class="stat"><b>7</b><span>Certifications (2026)</span></div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Core competencies</span>
+      <div class="skills" style="margin-top:8px">
+        <div class="skill"><i>FW</i><div><b>Framework design</b><span>Hybrid, data-driven, POM, BDD</span></div></div>
+        <div class="skill"><i>TS</i><div><b>Test strategy & planning</b><span>SDLC / STLC, RTM, risk-based</span></div></div>
+        <div class="skill"><i>SL</i><div><b>Shift-left & Agile Scrum</b><span>CI/CD quality gates</span></div></div>
+        <div class="skill"><i>RG</i><div><b>Regression suite management</b><span>Smoke, sanity, sprint-end, release</span></div></div>
+        <div class="skill"><i>API</i><div><b>REST API testing</b><span>REST Assured, Postman, Swagger / OpenAPI</span></div></div>
+        <div class="skill"><i>DB</i><div><b>Database / SQL testing</b><span>PostgreSQL, MySQL</span></div></div>
+        <div class="skill"><i>A11y</i><div><b>Accessibility</b><span>WCAG 2.1 / Section 508, Axe-Core, WAVE</span></div></div>
+        <div class="skill"><i>DF</i><div><b>Defect lifecycle & UAT</b><span>Jira, aqua ALM, HP ALM, Confluence</span></div></div>
+        <div class="skill"><i>LD</i><div><b>Team leadership</b><span>Estimation, sign-off, mentoring</span></div></div>
+        <div class="skill"><i>AI</i><div><b>AI-assisted testing</b><span>Copilot, Claude, ChatGPT, Playwright MCP</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <span class="eyebrow">Experience</span>
+  <h2>Where I've <span>worked.</span></h2>
+  <div class="timeline">
+    <div class="job">
+      <div class="when">Nov 2024 – Present<small>Gurugram, India</small></div>
+      <div><h3>Senior Quality Analyst</h3><div class="co">Mobile Programming India Pvt. Ltd. · Client: Catalis, Tax & CAMA platform (Government SaaS, US county tax collection)</div>
+        <ul>
+          <li>Lead a team of 7 QA engineers; own test planning, estimation, execution and release sign-off across sprint-end and release regression cycles.</li>
+          <li>Design and execute manual, functional, integration, regression, UAT and accessibility tests (WCAG 2.1, Axe-Core) for tax billing, payments, distribution, chargeback and tax roll certification workflows.</li>
+          <li>Develop and maintain automation in C# and Java with Playwright and Selenium WebDriver; automate REST APIs via Swagger UI and Postman; validate results with SQL on PostgreSQL.</li>
+          <li>Verify financial reports against database totals; track defects in Jira and aqua ALM; maintain smoke and regression suites for multiple US county tenants.</li>
+          <li>Use GitHub Copilot, ChatGPT and Claude to accelerate test case design, test data generation and automation scripting.</li>
+        </ul></div>
+    </div>
+    <div class="job">
+      <div class="when">Dec 2022 – May 2024<small>Noida, India</small></div>
+      <div><h3>Senior Software Test Engineer</h3><div class="co">Diverse Lynx India Pvt. Ltd. · Client: Deutsche Bank, Data Feed Onboarding (Banking)</div>
+        <ul>
+          <li>Validated client data-feed onboarding end-to-end through the IDG technical release and NOVA business release stages.</li>
+          <li>Built and maintained a Selenium WebDriver framework (Java, TestNG, Cucumber BDD, JUnit, Maven); automated critical business and end-to-end scenarios.</li>
+          <li>Automated REST API tests with REST Assured and Postman; functional, regression, SIT, sanity and UAT testing.</li>
+          <li>Integrated automation into Jenkins pipelines; executed suites on Linux via PuTTY/WinSCP; monitored batch jobs in Control-M.</li>
+        </ul></div>
+    </div>
+    <div class="job">
+      <div class="when">Dec 2017 – Nov 2022<small>Bengaluru, India</small></div>
+      <div><h3>Senior Software Test Engineer</h3><div class="co">Excotron Solution Pvt. Ltd. · Clients: ParcelHero (Logistics, UK); Callaway Golf / OGIO (E-commerce, US)</div>
+        <ul>
+          <li>Developed and maintained Selenium WebDriver automation (Java, TestNG, Maven) for courier booking, multi-carrier rate selection and e-commerce checkout flows, reducing manual regression effort.</li>
+          <li>Requirement analysis, test planning, test case design, execution and defect tracking for functional, integration and regression cycles.</li>
+          <li>API testing with Postman; cross-browser testing on Chrome, Firefox and Edge; Agile ceremonies and release management.</li>
+        </ul></div>
+    </div>
+  </div>
+  <h3 style="margin:36px 0 12px">Certifications (Udemy, 2026)</h3>
+  <div class="certs">
+    <div class="cert"><i>✦</i>Master Playwright C# (.NET)</div>
+    <div class="cert"><i>✦</i>GenAI QA Automation Certification</div>
+    <div class="cert"><i>✦</i>The Complete Jenkins DevOps CI/CD Pipeline Bootcamp</div>
+    <div class="cert"><i>✦</i>AI Engineer Agentic Track: The Complete Agent & MCP Course</div>
+    <div class="cert"><i>✦</i>GitHub Copilot: The Complete Guide</div>
+    <div class="cert"><i>✦</i>AI Coder: Complete Claude Code & Coding Agents Course</div>
+    <div class="cert"><i>✦</i>Playwright E2E Test Automation with AI for Beginners</div>
+  </div>
+  <h3 style="margin:36px 0 12px">Education</h3>
+  <div class="certs">
+    <div class="cert"><i>🎓</i>MBA (Marketing & Finance), Lovely Professional University, Punjab, 2016</div>
+    <div class="cert"><i>🎓</i>B.Tech (Electronics & Telecommunication), College of Engineering Bhubaneswar, BPUT, 2012</div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <span class="eyebrow">Technical Skills</span>
+  <h2>The <span>toolbox.</span></h2>
+  <div class="skills" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+    <div class="skill"><i>UI</i><div><b>Automation</b><span>Selenium WebDriver, Playwright, TestNG, JUnit, NUnit, Cucumber BDD (Gherkin), Reqnroll, Page Object Model, Maven</span></div></div>
+    <div class="skill"><i>API</i><div><b>API testing</b><span>REST Assured, Postman, Swagger UI / OpenAPI, REST, JSON, WireMock</span></div></div>
+    <div class="skill"><i>{ }</i><div><b>Languages</b><span>Java, C#, SQL</span></div></div>
+    <div class="skill"><i>CI</i><div><b>CI/CD & version control</b><span>GitHub Actions, Jenkins, Azure DevOps, Git, GitLab, Linux, PuTTY, WinSCP, Control-M</span></div></div>
+    <div class="skill"><i>TM</i><div><b>Test management</b><span>Jira, Confluence, HP ALM, aqua ALM</span></div></div>
+    <div class="skill"><i>DB</i><div><b>Databases</b><span>PostgreSQL, MySQL</span></div></div>
+    <div class="skill"><i>A11y</i><div><b>Accessibility</b><span>Axe-Core, WAVE, Narrator, Magnifier, WCAG 2.1 / Section 508</span></div></div>
+    <div class="skill"><i>AI</i><div><b>AI-assisted testing</b><span>GitHub Copilot, ChatGPT, Claude, Google Gemini, Cursor AI, Playwright Codegen, Playwright MCP, prompt engineering for test design and data</span></div></div>
+    <div class="skill"><i>TT</i><div><b>Testing types</b><span>Functional, Regression, Integration, System, SIT, Smoke, Sanity, UAT, End-to-End, Cross-Browser, API, Database, Accessibility</span></div></div>
+    <div class="skill"><i>DX</i><div><b>Domain expertise</b><span>Banking, Finance, Logistics, E-commerce, Healthcare, Government SaaS (Tax & CAMA)</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <span class="eyebrow">Contact</span>
+  <h2>Let's <span>talk.</span></h2>
+  <p class="sub">Based in Gurugram, India. Open to senior QA automation, SDET and QA leadership roles.</p>
+  <div class="contact">
+    <a class="btn primary" href="https://www.linkedin.com/in/thatsajit" target="_blank" rel="noopener">LinkedIn: in/thatsajit</a>
+    <a class="btn" href="https://github.com/ThatsAjit" target="_blank" rel="noopener">GitHub: ThatsAjit</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© <span id="year"></span> Ajit Hazari · Built as static HTML on GitHub Pages · Repositories grouped by topics:
   <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Aui-testing">ui-testing</a> ·
   <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Aapi-testing">api-testing</a> ·
-  <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Aselenium-java">selenium-java</a> ·
-  <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Aplaywright-dotnet">playwright-dotnet</a> ·
-  <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Arest-assured">rest-assured</a>.
-  Stack: Selenium 4 · Playwright · REST Assured 5 · Cucumber-JVM 7 · Reqnroll 2 · TestNG · NUnit · WireMock 3 · Maven · .NET 8 · GitHub Actions.
-</footer>
+  <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Arest-assured">rest-assured</a></div></footer>
 
 <script src="repos.js"></script>
+<script src="scenarios.js"></script>
 <script>
 (function () {
   const FRAMEWORK = {
     sel: { name: 'Selenium + Java', cls: 'sel', kind: 'ui', workflow: 'ui-tests.yml' },
     pw:  { name: 'Playwright + C#', cls: 'pw',  kind: 'ui', workflow: 'ui-tests.yml' },
-    ra:  { name: 'REST Assured + Java', cls: 'ra', kind: 'api', workflow: 'api-tests.yml' }
+    ra:  { name: 'REST Assured + Java', cls: 'ra', kind: 'api', workflow: 'api-tests.yml' },
+    ai:  { name: 'AI-assisted (Claude)', cls: 'ai', kind: 'ui', workflow: 'ui-tests.yml' }
   };
   const KIND = { ui: 'Web Testing', api: 'API Testing' };
-  const grid = document.getElementById('grid');
-  const empty = document.getElementById('empty');
-  const domainSel = document.getElementById('domain');
+  const grid = document.getElementById('grid'), empty = null, domainSel = document.getElementById('domain');
   let filter = 'all', domain = '';
-
-  [...new Set(REPOS.map(r => r.domain))].forEach(d => {
-    const o = document.createElement('option'); o.value = d; o.textContent = d; domainSel.appendChild(o);
-  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+  [...new Set(REPOS.map(r => r.domain))].forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; domainSel.appendChild(o); });
+  const scen = typeof SCENARIOS !== 'undefined' ? SCENARIOS : {};
+  const count = r => (scen[r.name] || []).reduce((n, f) => n + f.scenarios.length, 0) || r.scenarios || 0;
   document.getElementById('stat-repos').textContent = REPOS.length;
-  document.getElementById('stat-scenarios').textContent = REPOS.reduce((n, r) => n + (r.scenarios || 0), 0);
+  document.getElementById('stat-scenarios').textContent = REPOS.reduce((n, r) => n + count(r), 0);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const matches = (r, k) => { const f = FRAMEWORK[r.framework]; return (k === 'all' || k === f.kind || k === r.framework) && (!domain || r.domain === domain); };
 
-  function matches(r, k) {
-    const f = FRAMEWORK[r.framework];
-    return (k === 'all' || k === f.kind || k === r.framework) && (!domain || r.domain === domain);
+  function scenarioList(r) {
+    const feats = scen[r.name]; if (!feats || !feats.length) return '';
+    return '<details><summary>Scenarios (' + count(r) + ')</summary><div class="feat">' +
+      feats.map(f => '<b>Feature: ' + esc(f.feature) + '</b><ol>' + f.scenarios.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>').join('') +
+      '</div></details>';
   }
-
-  function card(r) {
-    const f = FRAMEWORK[r.framework];
-    const url = 'https://github.com/ThatsAjit/' + r.name;
+  function card(r, i) {
+    const f = FRAMEWORK[r.framework], url = 'https://github.com/ThatsAjit/' + r.name;
     const badge = url + '/actions/workflows/' + (r.workflow || f.workflow) + '/badge.svg';
     return '<article class="card">' +
-      '<h3><a href="' + url + '" target="_blank" rel="noopener">' + r.name + '</a></h3>' +
-      '<p>' + r.description + '</p>' +
-      '<div class="badges">' +
-        '<span class="badge ' + f.kind + '">' + KIND[f.kind] + '</span>' +
-        '<span class="badge ' + f.cls + '">' + f.name + '</span>' +
-        '<span class="badge">' + r.domain + '</span>' +
-        (r.target ? '<span class="badge">' + r.target + '</span>' : '') +
-      '</div>' +
-      '<div class="meta">' +
-        '<span>' + (r.scenarios ? r.scenarios + ' scenarios' : '') + '</span>' +
-        '<a href="' + url + '/actions" target="_blank" rel="noopener"><img alt="CI status" src="' + badge + '"></a>' +
-      '</div>' +
+      '<div class="num">' + String(i + 1).padStart(2, '0') + '</div>' +
+      '<h3><a href="' + url + '" target="_blank" rel="noopener">' + r.name + '</a><a class="arrow" href="' + url + '" target="_blank" rel="noopener" aria-label="Open repository">↗</a></h3>' +
+      '<p>' + esc(r.description) + '</p>' +
+      '<div class="badges"><span class="badge ' + f.kind + '">' + KIND[f.kind] + '</span><span class="badge ' + f.cls + '">' + f.name + '</span><span class="badge">' + esc(r.domain) + '</span>' + (r.target ? '<span class="badge">' + esc(r.target) + '</span>' : '') + '</div>' +
+      scenarioList(r) +
+      '<div class="meta"><span>' + count(r) + ' scenarios</span><a href="' + url + '/actions" target="_blank" rel="noopener"><img alt="CI status" src="' + badge + '"></a></div>' +
     '</article>';
   }
-
   function render() {
     const rows = REPOS.filter(r => matches(r, filter));
     grid.innerHTML = rows.map(card).join('');
-    empty.hidden = rows.length > 0;
     document.querySelectorAll('.tab').forEach(t => {
       const n = REPOS.filter(r => matches(r, t.dataset.filter)).length;
-      let s = t.querySelector('small'); if (!s) { s = document.createElement('small'); t.appendChild(s); }
-      s.textContent = n;
+      let s = t.querySelector('small'); if (!s) { s = document.createElement('small'); t.appendChild(s); } s.textContent = n;
     });
   }
-
   document.getElementById('tabs').addEventListener('click', e => {
     const b = e.target.closest('.tab'); if (!b) return;
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === b));
     filter = b.dataset.filter; history.replaceState(null, '', '#' + filter); render();
   });
   domainSel.addEventListener('change', () => { domain = domainSel.value; render(); });
-
   const h = location.hash.slice(1);
-  if (h && document.querySelector('.tab[data-filter="' + h + '"]')) {
-    filter = h; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.filter === h));
-  }
+  if (h && document.querySelector('.tab[data-filter="' + h + '"]')) { filter = h; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.filter === h)); }
   render();
 })();
 </script>

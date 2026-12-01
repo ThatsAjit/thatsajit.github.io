@@ -1,0 +1,745 @@
+// Feature and scenario titles, extracted from each repository's .feature files.
+// Regenerate after adding scenarios (see README).
+const SCENARIOS = {
+ "banking-playwright-dotnet": [
+  {
+   "feature": "Deposits, withdrawals and transaction history",
+   "scenarios": [
+    "Deposit increases the balance and shows a success message",
+    "Withdrawal within the balance decreases it and shows a success message",
+    "Withdrawal above the balance is rejected and the balance is unchanged",
+    "Transactions list shows a credit and a debit in order",
+    "Reset clears the transaction history",
+    "Deposits are tracked per account"
+   ]
+  },
+  {
+   "feature": "Customer login",
+   "scenarios": [
+    "Customer dropdown lists the five seed customers",
+    "Logging in shows the welcome name, first account, zero balance and currency",
+    "Customer can switch between their accounts",
+    "Logout returns to the customer login page"
+   ]
+  },
+  {
+   "feature": "New customer end to end",
+   "scenarios": [
+    "A customer created by the manager can log in, deposit and see the transaction"
+   ]
+  },
+  {
+   "feature": "Bank manager",
+   "scenarios": [
+    "Adding a customer shows a success alert with the new id",
+    "Adding an existing customer is rejected as a duplicate",
+    "Opening an account for a customer shows the new account number",
+    "Customers list shows the seed customers with their accounts",
+    "Search filters the customers list",
+    "Deleting a customer removes the row"
+   ]
+  }
+ ],
+ "banking-restassured-java": [
+  {
+   "feature": "Accounts",
+   "scenarios": [
+    "An account can be fetched by id",
+    "An unknown account returns 404 with an error code",
+    "A customer's accounts are listed",
+    "Calls without an API key are rejected"
+   ]
+  },
+  {
+   "feature": "Deposits, withdrawals and transfers",
+   "scenarios": [
+    "A deposit is booked and increases the balance",
+    "A deposit of zero is rejected",
+    "A withdrawal within the balance is booked as a debit",
+    "A withdrawal above the balance is refused",
+    "A transfer between two accounts completes with a reference",
+    "A transfer to an unknown account fails",
+    "A transfer without a destination account is rejected"
+   ]
+  },
+  {
+   "feature": "Transaction history",
+   "scenarios": [
+    "The full statement lists every transaction",
+    "The statement can be filtered to debits"
+   ]
+  }
+ ],
+ "banking-selenium-java": [
+  {
+   "feature": "Deposits, withdrawals and transaction history",
+   "scenarios": [
+    "Deposit increases the balance and shows a success message",
+    "Withdrawal within the balance decreases it and shows a success message",
+    "Withdrawal above the balance is rejected and the balance is unchanged",
+    "Transactions list shows a credit and a debit in order",
+    "Reset clears the transaction history",
+    "Deposits are tracked per account"
+   ]
+  },
+  {
+   "feature": "Customer login",
+   "scenarios": [
+    "Customer dropdown lists the five seed customers",
+    "Logging in shows the welcome name, first account, zero balance and currency",
+    "Customer can switch between their accounts",
+    "Logout returns to the customer login page"
+   ]
+  },
+  {
+   "feature": "New customer end to end",
+   "scenarios": [
+    "A customer created by the manager can log in, deposit and see the transaction"
+   ]
+  },
+  {
+   "feature": "Bank manager",
+   "scenarios": [
+    "Adding a customer shows a success alert with the new id",
+    "Adding an existing customer is rejected as a duplicate",
+    "Opening an account for a customer shows the new account number",
+    "Customers list shows the seed customers with their accounts",
+    "Search filters the customers list",
+    "Deleting a customer removes the row"
+   ]
+  }
+ ],
+ "ecommerce-playwright-dotnet": [
+  {
+   "feature": "Shopping cart",
+   "scenarios": [
+    "A product added from its detail page appears in the cart",
+    "Cart total is the sum of all items added",
+    "Deleting an item removes it and updates the total",
+    "A fresh session has an empty cart"
+   ]
+  },
+  {
+   "feature": "Product catalog",
+   "scenarios": [
+    "Catalog loads with a page of products",
+    "Filtering by category shows only that category",
+    "Filtering by Phones shows only phones",
+    "Next and Previous move between catalog pages"
+   ]
+  },
+  {
+   "feature": "Checkout",
+   "scenarios": [
+    "Place Order modal shows the cart total",
+    "Completing the order form shows a purchase confirmation",
+    "Purchase without name and card is rejected"
+   ]
+  },
+  {
+   "feature": "Product details",
+   "scenarios": [
+    "Product page shows the same name and price as the catalog card",
+    "Adding a product shows a confirmation alert"
+   ]
+  }
+ ],
+ "ecommerce-restassured-java": [
+  {
+   "feature": "Customer authentication",
+   "scenarios": [
+    "Logging in with the demo credentials returns tokens and the user",
+    "Logging in with a wrong password is rejected",
+    "The profile endpoint returns the logged-in user",
+    "The profile endpoint rejects anonymous calls"
+   ]
+  },
+  {
+   "feature": "Shopping carts",
+   "scenarios": [
+    "Creating a cart computes quantities and totals",
+    "An existing cart can be fetched by id",
+    "A user's carts all belong to that user"
+   ]
+  },
+  {
+   "feature": "Product administration",
+   "scenarios": [
+    "Adding a product returns a new id and echoes the product",
+    "Updating a product changes the given fields and keeps the rest",
+    "Deleting a product marks it as deleted"
+   ]
+  },
+  {
+   "feature": "Product catalogue",
+   "scenarios": [
+    "Listing products pages through the catalogue",
+    "A product can be fetched by id",
+    "Fetching an unknown product returns 404 with a message",
+    "Search returns only matching products",
+    "The category list includes the main shop categories",
+    "Products of a category all carry that category"
+   ]
+  }
+ ],
+ "ecommerce-selenium-java": [
+  {
+   "feature": "Shopping cart",
+   "scenarios": [
+    "A product added from its detail page appears in the cart",
+    "Cart total is the sum of all items added",
+    "Deleting an item removes it and updates the total",
+    "A fresh session has an empty cart"
+   ]
+  },
+  {
+   "feature": "Product catalog",
+   "scenarios": [
+    "Catalog loads with a page of products",
+    "Filtering by category shows only that category",
+    "Filtering by Phones shows only phones",
+    "Next and Previous move between catalog pages"
+   ]
+  },
+  {
+   "feature": "Checkout",
+   "scenarios": [
+    "Place Order modal shows the cart total",
+    "Completing the order form shows a purchase confirmation",
+    "Purchase without name and card is rejected"
+   ]
+  },
+  {
+   "feature": "Product details",
+   "scenarios": [
+    "Product page shows the same name and price as the catalog card",
+    "Adding a product shows a confirmation alert"
+   ]
+  }
+ ],
+ "enterprise-playwright-dotnet": [
+  {
+   "feature": "User management (Admin)",
+   "scenarios": [
+    "User management lists system users",
+    "The Admin account can be found by username",
+    "Searching for an unknown username finds nothing"
+   ]
+  },
+  {
+   "feature": "Login",
+   "scenarios": [
+    "Login page shows the demo account hint",
+    "Logging in with the demo account opens the dashboard",
+    "Logging in with wrong credentials shows an error",
+    "Logout returns to the login page"
+   ]
+  },
+  {
+   "feature": "Employee management (PIM)",
+   "scenarios": [
+    "Employee list shows existing records",
+    "Adding an employee opens their personal details",
+    "A newly added employee can be found by employee id",
+    "Searching for an unknown employee id finds nothing",
+    "First and last name are required to add an employee"
+   ]
+  }
+ ],
+ "enterprise-restassured-java": [
+  {
+   "feature": "Administration",
+   "scenarios": [
+    "Job titles are listed with ids and names",
+    "A job title can be created and deleted",
+    "A duplicate job title is rejected",
+    "The administrator account is listed with the Admin role"
+   ]
+  },
+  {
+   "feature": "Employee validation",
+   "scenarios": [
+    "A duplicate employee id is rejected",
+    "A missing first name is rejected",
+    "An employee id longer than ten characters is rejected"
+   ]
+  },
+  {
+   "feature": "Employee records (PIM)",
+   "scenarios": [
+    "The employee list is paged and reports the total",
+    "Creating an employee returns the record with an employee number",
+    "A created employee can be found by employee id",
+    "Personal details can be read and updated",
+    "Deleting an employee removes the record",
+    "An unknown employee number is reported as an invalid parameter"
+   ]
+  },
+  {
+   "feature": "Session and access control",
+   "scenarios": [
+    "Logging in with the demo credentials redirects to the dashboard and opens the API",
+    "Logging in with a wrong password returns to the login page",
+    "API calls without a session are rejected"
+   ]
+  }
+ ],
+ "enterprise-selenium-java": [
+  {
+   "feature": "User management (Admin)",
+   "scenarios": [
+    "User management lists system users",
+    "The Admin account can be found by username",
+    "Searching for an unknown username finds nothing"
+   ]
+  },
+  {
+   "feature": "Login",
+   "scenarios": [
+    "Login page shows the demo account hint",
+    "Logging in with the demo account opens the dashboard",
+    "Logging in with wrong credentials shows an error",
+    "Logout returns to the login page"
+   ]
+  },
+  {
+   "feature": "Employee management (PIM)",
+   "scenarios": [
+    "Employee list shows existing records",
+    "Adding an employee opens their personal details",
+    "A newly added employee can be found by employee id",
+    "Searching for an unknown employee id finds nothing",
+    "First and last name are required to add an employee"
+   ]
+  }
+ ],
+ "health-playwright-dotnet": [
+  {
+   "feature": "Book an appointment",
+   "scenarios": [
+    "Facility dropdown lists the three centers",
+    "Booking with every field set shows a matching confirmation",
+    "Booking with only the required date keeps the defaults",
+    "Visit date is required",
+    "Go to Homepage returns to the home page after booking"
+   ]
+  },
+  {
+   "feature": "Appointment history",
+   "scenarios": [
+    "A fresh session has no appointment history",
+    "A booked appointment appears in the history",
+    "Several bookings are listed in order"
+   ]
+  },
+  {
+   "feature": "Patient login",
+   "scenarios": [
+    "Make Appointment without logging in redirects to the login page",
+    "Logging in with the demo account opens the appointment form",
+    "Logging in with wrong credentials shows an error",
+    "Logout returns to the home page"
+   ]
+  }
+ ],
+ "health-restassured-java": [
+  {
+   "feature": "Appointments",
+   "scenarios": [
+    "Booking a free slot creates the appointment",
+    "Booking a taken slot is refused",
+    "Booking for an unknown patient fails",
+    "An appointment can be fetched by id",
+    "Cancelling an appointment changes its status",
+    "Cancelling twice is refused",
+    "An unknown appointment returns 404"
+   ]
+  },
+  {
+   "feature": "Doctors and patients",
+   "scenarios": [
+    "All doctors are listed",
+    "Doctors can be filtered by specialty",
+    "A patient can be fetched by id",
+    "An unknown patient returns 404",
+    "A new patient is registered with an id",
+    "Registering without a date of birth is rejected",
+    "Calls without an API key are rejected"
+   ]
+  }
+ ],
+ "health-selenium-java": [
+  {
+   "feature": "Book an appointment",
+   "scenarios": [
+    "Facility dropdown lists the three centers",
+    "Booking with every field set shows a matching confirmation",
+    "Booking with only the required date keeps the defaults",
+    "Visit date is required",
+    "Go to Homepage returns to the home page after booking"
+   ]
+  },
+  {
+   "feature": "Appointment history",
+   "scenarios": [
+    "A fresh session has no appointment history",
+    "A booked appointment appears in the history",
+    "Several bookings are listed in order"
+   ]
+  },
+  {
+   "feature": "Patient login",
+   "scenarios": [
+    "Make Appointment without logging in redirects to the login page",
+    "Logging in with the demo account opens the appointment form",
+    "Logging in with wrong credentials shows an error",
+    "Logout returns to the home page"
+   ]
+  }
+ ],
+ "insurance-playwright-dotnet": [
+  {
+   "feature": "Enter insurant and product data",
+   "scenarios": [
+    "Valid insurant data leads to the product data step",
+    "Insurant must be between 18 and 70 years of age",
+    "Zip code must be digits",
+    "Valid product data leads to the price options",
+    "Start date must be more than one month in the future"
+   ]
+  },
+  {
+   "feature": "Select a price option and send the quote",
+   "scenarios": [
+    "Any price option can be selected",
+    "Sending the quote with valid contact details succeeds",
+    "Confirm password must match the password",
+    "E-mail must be a valid address"
+   ]
+  },
+  {
+   "feature": "Enter vehicle data",
+   "scenarios": [
+    "Make dropdown offers the supported manufacturers",
+    "Valid vehicle data leads to the insurant data step",
+    "Engine performance outside the allowed range is rejected",
+    "Date of manufacture must be in the past"
+   ]
+  }
+ ],
+ "insurance-restassured-java": [
+  {
+   "feature": "Claims",
+   "scenarios": [
+    "A claim on an active policy is submitted",
+    "A claim on a cancelled policy is refused",
+    "A claim on an unknown policy fails",
+    "A claim without an amount is rejected",
+    "A claim's status can be followed",
+    "An unknown claim returns 404"
+   ]
+  },
+  {
+   "feature": "Quotes and policies",
+   "scenarios": [
+    "A comprehensive quote for an experienced driver uses the base premium",
+    "A young driver pays a surcharge",
+    "Third-party cover is cheaper",
+    "A quote without a coverage type is rejected",
+    "A policy is issued from a fresh quote",
+    "A policy cannot be issued from an expired quote",
+    "A policy can be fetched by number",
+    "Cancelling a policy changes its status",
+    "Calls without an API key are rejected"
+   ]
+  }
+ ],
+ "insurance-selenium-java": [
+  {
+   "feature": "Enter insurant and product data",
+   "scenarios": [
+    "Valid insurant data leads to the product data step",
+    "Insurant must be between 18 and 70 years of age",
+    "Zip code must be digits",
+    "Valid product data leads to the price options",
+    "Start date must be more than one month in the future"
+   ]
+  },
+  {
+   "feature": "Select a price option and send the quote",
+   "scenarios": [
+    "Any price option can be selected",
+    "Sending the quote with valid contact details succeeds",
+    "Confirm password must match the password",
+    "E-mail must be a valid address"
+   ]
+  },
+  {
+   "feature": "Enter vehicle data",
+   "scenarios": [
+    "Make dropdown offers the supported manufacturers",
+    "Valid vehicle data leads to the insurant data step",
+    "Engine performance outside the allowed range is rejected",
+    "Date of manufacture must be in the past"
+   ]
+  }
+ ],
+ "logistics-playwright-dotnet": [
+  {
+   "feature": "Flight booking",
+   "scenarios": [
+    "Choosing a flight opens the purchase page with a reservation summary",
+    "Purchase page offers the card types",
+    "Completing the purchase form shows a confirmation",
+    "Remember me can be ticked before purchase",
+    "The demo accepts an empty purchase form"
+   ]
+  },
+  {
+   "feature": "Flight search",
+   "scenarios": [
+    "Home page lists departure and destination cities",
+    "Searching a route shows the flights for that route",
+    "Every flight shows number, airline, times and a price"
+   ]
+  }
+ ],
+ "logistics-restassured-java": [
+  {
+   "feature": "Rate quotes",
+   "scenarios": [
+    "A domestic quote is priced per kilogram",
+    "An international quote uses the international rate",
+    "A quote without a weight is rejected",
+    "Calls without an API key are rejected"
+   ]
+  },
+  {
+   "feature": "Shipments",
+   "scenarios": [
+    "Creating a shipment returns a tracking number",
+    "Creating a shipment without a recipient is rejected",
+    "A shipment can be tracked by its number",
+    "An unknown tracking number returns 404",
+    "A created shipment can be marked in transit and then delivered",
+    "A shipment cannot be delivered before it is in transit",
+    "Tracking events are listed in order"
+   ]
+  }
+ ],
+ "logistics-selenium-java": [
+  {
+   "feature": "Flight booking",
+   "scenarios": [
+    "Choosing a flight opens the purchase page with a reservation summary",
+    "Purchase page offers the card types",
+    "Completing the purchase form shows a confirmation",
+    "Remember me can be ticked before purchase",
+    "The demo accepts an empty purchase form"
+   ]
+  },
+  {
+   "feature": "Flight search",
+   "scenarios": [
+    "Home page lists departure and destination cities",
+    "Searching a route shows the flights for that route",
+    "Every flight shows number, airline, times and a price"
+   ]
+  }
+ ],
+ "mobile-playwright-dotnet": [
+  {
+   "feature": "Customer account on a phone",
+   "scenarios": [
+    "Registering a new account, logging out and logging back in",
+    "Registration requires the mandatory fields and the privacy policy"
+   ]
+  },
+  {
+   "feature": "Mobile navigation",
+   "scenarios": [
+    "The store opens in a phone viewport with a collapsed menu",
+    "Opening the menu shows the categories",
+    "Navigating to Phones & PDAs lists the phones"
+   ]
+  },
+  {
+   "feature": "Product and cart on a phone",
+   "scenarios": [
+    "Product page shows the name and price",
+    "Adding the product shows a success message and updates the cart total",
+    "Cart page shows the item and updates the total when the quantity changes",
+    "Removing the item empties the cart"
+   ]
+  },
+  {
+   "feature": "Mobile search",
+   "scenarios": [
+    "Searching finds matching products",
+    "Searching for an unknown term finds nothing"
+   ]
+  }
+ ],
+ "mobile-restassured-java": [
+  {
+   "feature": "Subscribers and plans",
+   "scenarios": [
+    "A subscriber can be fetched by number",
+    "An unknown number returns 404",
+    "A malformed number is rejected",
+    "The plan catalogue is listed",
+    "A plan can be fetched by code",
+    "An unknown plan returns 404",
+    "Monthly usage stays within the plan allowance",
+    "Calls without an API key are rejected"
+   ]
+  },
+  {
+   "feature": "Top-ups, plan changes and SIM activation",
+   "scenarios": [
+    "A top-up increases the balance",
+    "A top-up of zero is rejected",
+    "A plan change is scheduled for the next day",
+    "Changing to an unknown plan fails",
+    "A new SIM is activated once"
+   ]
+  }
+ ],
+ "mobile-selenium-java": [
+  {
+   "feature": "Customer account on a phone",
+   "scenarios": [
+    "Registering a new account, logging out and logging back in",
+    "Registration requires the mandatory fields and the privacy policy"
+   ]
+  },
+  {
+   "feature": "Mobile navigation",
+   "scenarios": [
+    "The store opens in a phone viewport with a collapsed menu",
+    "Opening the menu shows the categories",
+    "Navigating to Phones & PDAs lists the phones"
+   ]
+  },
+  {
+   "feature": "Product and cart on a phone",
+   "scenarios": [
+    "Product page shows the name and price",
+    "Adding the product shows a success message and updates the cart total",
+    "Cart page shows the item and updates the total when the quantity changes",
+    "Removing the item empties the cart"
+   ]
+  },
+  {
+   "feature": "Mobile search",
+   "scenarios": [
+    "Searching finds matching products",
+    "Searching for an unknown term finds nothing"
+   ]
+  }
+ ],
+ "reservation-playwright-dotnet": [
+  {
+   "feature": "Hotel administration",
+   "scenarios": [
+    "Admin login opens the rooms administration",
+    "Admin login with a wrong password stays on the login page",
+    "Creating a room adds it to the list",
+    "Logging out returns to the front page"
+   ]
+  },
+  {
+   "feature": "Room booking",
+   "scenarios": [
+    "The booking page shows the room, the calendar and the price summary",
+    "Reserving with guest details confirms the booking for the chosen dates",
+    "Reserving without guest details shows validation errors",
+    "Cancelling the reservation form returns to the calendar"
+   ]
+  },
+  {
+   "feature": "Contact form",
+   "scenarios": [
+    "Submitting the contact form thanks the sender",
+    "Submitting an empty contact form shows validation errors"
+   ]
+  },
+  {
+   "feature": "Room listing",
+   "scenarios": [
+    "The home page lists rooms with a nightly price and a booking link",
+    "The Book now link carries check-in and check-out dates"
+   ]
+  }
+ ],
+ "reservation-restassured-java": [
+  {
+   "feature": "Authentication",
+   "scenarios": [
+    "Valid credentials return a token",
+    "Wrong credentials are rejected with a reason"
+   ]
+  },
+  {
+   "feature": "Changing and cancelling bookings",
+   "scenarios": [
+    "A full update with a token replaces the booking",
+    "A partial update changes only the given fields",
+    "An update without a token is forbidden",
+    "Deleting a booking with a token removes it",
+    "Deleting a booking without a token is forbidden"
+   ]
+  },
+  {
+   "feature": "Booking lifecycle",
+   "scenarios": [
+    "Creating a booking returns an id and echoes the booking",
+    "A created booking can be fetched by id",
+    "Fetching an unknown booking returns 404",
+    "The booking list includes a newly created booking",
+    "Bookings can be filtered by last name",
+    "Creating a booking without the required fields fails"
+   ]
+  },
+  {
+   "feature": "API health",
+   "scenarios": [
+    "The health endpoint reports the service is up"
+   ]
+  }
+ ],
+ "reservation-selenium-java": [
+  {
+   "feature": "Hotel administration",
+   "scenarios": [
+    "Admin login opens the rooms administration",
+    "Admin login with a wrong password stays on the login page",
+    "Creating a room adds it to the list",
+    "Logging out returns to the front page"
+   ]
+  },
+  {
+   "feature": "Room booking",
+   "scenarios": [
+    "The booking page shows the room, the calendar and the price summary",
+    "Reserving with guest details confirms the booking for the chosen dates",
+    "Reserving without guest details shows validation errors",
+    "Cancelling the reservation form returns to the calendar"
+   ]
+  },
+  {
+   "feature": "Contact form",
+   "scenarios": [
+    "Submitting the contact form thanks the sender",
+    "Submitting an empty contact form shows validation errors"
+   ]
+  },
+  {
+   "feature": "Room listing",
+   "scenarios": [
+    "The home page lists rooms with a nightly price and a booking link",
+    "The Book now link carries check-in and check-out dates"
+   ]
+  }
+ ]
+};
