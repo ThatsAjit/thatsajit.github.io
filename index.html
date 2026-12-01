@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajit Hazari · Test Automation Portfolio</title>
+<meta name="description" content="BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured + Java across eight business domains, all with GitHub Actions CI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--chip:#21262d;
+        --ui:#3fb950;--api:#d29922;--sel:#f78166;--pw:#a371f7;--ra:#2ea043}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  header{padding:48px 24px 24px;max-width:1100px;margin:0 auto}
+  h1{margin:0 0 8px;font-size:2rem}
+  header p{margin:0;color:var(--muted);max-width:720px}
+  header a{color:var(--accent);text-decoration:none}
+  .stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:.9rem}
+  .stats b{color:var(--text);font-size:1.3rem;display:block}
+  nav{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);z-index:5}
+  .tabs{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tab{background:none;border:1px solid transparent;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.95rem}
+  .tab:hover{color:var(--text);border-color:var(--border)}
+  .tab.active{background:var(--chip);color:var(--text);border-color:var(--border);font-weight:600}
+  .tab small{opacity:.7;margin-left:4px}
+  .sep{width:1px;height:22px;background:var(--border);margin:0 6px}
+  select{background:var(--chip);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:.9rem;margin-left:auto}
+  main{max-width:1100px;margin:0 auto;padding:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card h3{margin:0;font-size:1.05rem}
+  .card h3 a{color:var(--accent);text-decoration:none;word-break:break-word}
+  .card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text);background:var(--chip)}
+  .badge.ui{border-color:var(--ui);color:var(--ui)} .badge.api{border-color:var(--api);color:var(--api)}
+  .badge.sel{border-color:var(--sel);color:var(--sel)} .badge.pw{border-color:var(--pw);color:var(--pw)} .badge.ra{border-color:var(--ra);color:var(--ra)}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
+  .meta img{height:18px}
+  .empty{color:var(--muted);padding:40px;text-align:center}
+  footer{max-width:1100px;margin:0 auto;padding:24px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+  footer a{color:var(--accent);text-decoration:none}
+  @media (max-width:600px){header{padding:32px 16px 16px}main,.tabs,footer{padding-left:16px;padding-right:16px}select{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Test Automation Portfolio</h1>
+  <p>BDD frameworks by <a href="https://github.com/ThatsAjit">Ajit Hazari</a>: one repository per framework and business domain.
+     Gherkin features, Page Objects or API service classes, per-scenario context injection, and a GitHub Actions workflow that runs every suite on every push.</p>
+  <div class="stats">
+    <div><b id="stat-repos">24</b>repositories</div>
+    <div><b>3</b>frameworks</div>
+    <div><b>8</b>domains</div>
+    <div><b id="stat-scenarios">–</b>scenarios</div>
+  </div>
+</header>
+
+<nav>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-filter="all">All Projects</button>
+    <button class="tab" data-filter="ui">Web Testing</button>
+    <button class="tab" data-filter="api">API Testing</button>
+    <span class="sep"></span>
+    <button class="tab" data-filter="sel">Selenium + Java</button>
+    <button class="tab" data-filter="pw">Playwright + C#</button>
+    <button class="tab" data-filter="ra">REST Assured</button>
+    <select id="domain" aria-label="Filter by domain">
+      <option value="">All domains</option>
+    </select>
+  </div>
+</nav>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>No repositories match this filter.</div>
+</main>
+
+<footer>
+  Repositories are grouped by GitHub topics:
+  <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Aui-testing">ui-testing</a> ·
+  <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Aapi-testing">api-testing</a> ·
+  <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Aselenium-java">selenium-java</a> ·
+  <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Aplaywright-dotnet">playwright-dotnet</a> ·
+  <a href="https://github.com/ThatsAjit?tab=repositories&q=topic%3Arest-assured">rest-assured</a>.
+  Stack: Selenium 4 · Playwright · REST Assured 5 · Cucumber-JVM 7 · Reqnroll 2 · TestNG · NUnit · WireMock 3 · Maven · .NET 8 · GitHub Actions.
+</footer>
+
+<script src="repos.js"></script>
+<script>
+(function () {
+  const FRAMEWORK = {
+    sel: { name: 'Selenium + Java', cls: 'sel', kind: 'ui', workflow: 'ui-tests.yml' },
+    pw:  { name: 'Playwright + C#', cls: 'pw',  kind: 'ui', workflow: 'ui-tests.yml' },
+    ra:  { name: 'REST Assured + Java', cls: 'ra', kind: 'api', workflow: 'api-tests.yml' }
+  };
+  const KIND = { ui: 'Web Testing', api: 'API Testing' };
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  const domainSel = document.getElementById('domain');
+  let filter = 'all', domain = '';
+
+  [...new Set(REPOS.map(r => r.domain))].forEach(d => {
+    const o = document.createElement('option'); o.value = d; o.textContent = d; domainSel.appendChild(o);
+  });
+  document.getElementById('stat-repos').textContent = REPOS.length;
+  document.getElementById('stat-scenarios').textContent = REPOS.reduce((n, r) => n + (r.scenarios || 0), 0);
+
+  function matches(r, k) {
+    const f = FRAMEWORK[r.framework];
+    return (k === 'all' || k === f.kind || k === r.framework) && (!domain || r.domain === domain);
+  }
+
+  function card(r) {
+    const f = FRAMEWORK[r.framework];
+    const url = 'https://github.com/ThatsAjit/' + r.name;
+    const badge = url + '/actions/workflows/' + (r.workflow || f.workflow) + '/badge.svg';
+    return '<article class="card">' +
+      '<h3><a href="' + url + '" target="_blank" rel="noopener">' + r.name + '</a></h3>' +
+      '<p>' + r.description + '</p>' +
+      '<div class="badges">' +
+        '<span class="badge ' + f.kind + '">' + KIND[f.kind] + '</span>' +
+        '<span class="badge ' + f.cls + '">' + f.name + '</span>' +
+        '<span class="badge">' + r.domain + '</span>' +
+        (r.target ? '<span class="badge">' + r.target + '</span>' : '') +
+      '</div>' +
+      '<div class="meta">' +
+        '<span>' + (r.scenarios ? r.scenarios + ' scenarios' : '') + '</span>' +
+        '<a href="' + url + '/actions" target="_blank" rel="noopener"><img alt="CI status" src="' + badge + '"></a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    const rows = REPOS.filter(r => matches(r, filter));
+    grid.innerHTML = rows.map(card).join('');
+    empty.hidden = rows.length > 0;
+    document.querySelectorAll('.tab').forEach(t => {
+      const n = REPOS.filter(r => matches(r, t.dataset.filter)).length;
+      let s = t.querySelector('small'); if (!s) { s = document.createElement('small'); t.appendChild(s); }
+      s.textContent = n;
+    });
+  }
+
+  document.getElementById('tabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === b));
+    filter = b.dataset.filter; history.replaceState(null, '', '#' + filter); render();
+  });
+  domainSel.addEventListener('change', () => { domain = domainSel.value; render(); });
+
+  const h = location.hash.slice(1);
+  if (h && document.querySelector('.tab[data-filter="' + h + '"]')) {
+    filter = h; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.filter === h));
+  }
+  render();
+})();
+</script>
+</body>
+</html>
