@@ -1,0 +1,14 @@
+{
+  "name": "Ajit Hazari · Test Automation Portfolio",
+  "short_name": "Ajit Hazari",
+  "description": "Senior QA Automation Engineer / SDET. BDD test automation frameworks in Selenium + Java, Playwright + C#, REST Assured and an AI-assisted framework with Claude.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
