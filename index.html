@@ -372,31 +372,41 @@
   const M = window.Motion;
   if (!root.classList.contains('js-motion') || !M) { root.classList.remove('js-motion'); return; }
   const ease = [0.22, 1, 0.36, 1];
-  const show = (el, delay) => M.animate(el, { opacity: [0, 1], y: [14, 0] }, { duration: 0.55, delay: delay || 0, ease });
+  // Whatever happens to the animation (hidden tab, throttling), the element ends fully visible.
+  const settle = (el, ms) => setTimeout(() => { el.style.opacity = 1; el.style.transform = 'none'; }, ms);
+  const show = (el, delay) => {
+    el.dataset.shown = '1';
+    M.animate(el, { opacity: [0, 1], y: [14, 0] }, { duration: 0.55, delay: delay || 0, ease });
+    settle(el, 700 + (delay || 0) * 1000);
+  };
 
-  // Hero: one staggered entrance on load
+  // Hero: one staggered entrance on load (instant when the page opens in a background tab)
   const hero = [...document.querySelectorAll('.hero [data-reveal]')];
-  hero.forEach((el, i) => { el.dataset.shown = '1'; show(el, 0.08 * i); });
-  const photo = document.querySelector('.photo img');
-  if (photo) { M.animate(photo, { scale: [0.96, 1] }, { duration: 0.9, ease }); }
+  if (document.hidden) {
+    hero.forEach(el => { el.dataset.shown = '1'; el.style.opacity = 1; });
+  } else {
+    hero.forEach((el, i) => show(el, 0.08 * i));
+    const photo = document.querySelector('.photo img');
+    if (photo) { M.animate(photo, { scale: [0.96, 1] }, { duration: 0.9, ease }); }
+  }
 
   // Everything else: reveal once when it scrolls into view
   const reveal = el => {
     if (el.dataset.shown) { return; }
-    M.inView(el, () => { el.dataset.shown = '1'; show(el); }, { margin: '0px 0px -8% 0px' });
+    M.inView(el, () => show(el), { margin: '0px 0px -8% 0px' });
   };
   document.querySelectorAll('[data-reveal]').forEach(reveal);
   document.querySelectorAll('[data-reveal-group]').forEach(group => {
     const items = [...group.children];
     items.forEach(i => { i.style.opacity = 0; });
-    M.inView(group, () => M.animate(items, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: M.stagger(0.07), ease }), { margin: '0px 0px -8% 0px' });
+    M.inView(group, () => { M.animate(items, { opacity: [0, 1], y: [14, 0] }, { duration: 0.5, delay: M.stagger(0.07), ease }); items.forEach((it, i) => settle(it, 700 + i * 70)); }, { margin: '0px 0px -8% 0px' });
   });
 
   // Work cards: stagger in after every (re)render, only the ones on screen
   window.revealCards = grid => {
     const cards = [...grid.children];
     cards.forEach(c => { c.style.opacity = 0; });
-    cards.forEach((c, i) => M.inView(c, () => M.animate(c, { opacity: [0, 1], y: [12, 0] }, { duration: 0.45, delay: Math.min(i, 8) * 0.04, ease }), { margin: '0px 0px -5% 0px' }));
+    cards.forEach((c, i) => M.inView(c, () => { M.animate(c, { opacity: [0, 1], y: [12, 0] }, { duration: 0.45, delay: Math.min(i, 8) * 0.04, ease }); settle(c, 600 + Math.min(i, 8) * 40); }, { margin: '0px 0px -5% 0px' }));
   };
   const grid = document.getElementById('grid');
   if (grid && grid.children.length) { window.revealCards(grid); }
