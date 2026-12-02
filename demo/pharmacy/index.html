@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedStock Pharmacy · demo app</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo pharmacy inventory app used as the system under test by the drug-management automation frameworks.">
+<style>
+  :root{--bg:#0a0a0f;--panel:#14141d;--border:#262636;--text:#f1f1f6;--muted:#9a9ab0;--accent:#22c55e;--warn:#fbbf24;--danger:#fb7185}
+  *{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--border)}
+  header h1{font-size:1.2rem;margin:0}header small{color:var(--muted)}
+  nav{display:flex;gap:6px;padding:12px 24px;border-bottom:1px solid var(--border)}
+  nav button{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
+  nav button.active{color:var(--text);border-color:var(--accent)}
+  main{padding:20px 24px;max-width:1100px}
+  section[hidden]{display:none}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+  label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:4px}
+  input,select{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:8px;min-width:140px}
+  button.primary{background:var(--accent);color:#06240f;border:0;padding:9px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+  button.ghost{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:8px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);font-size:.9rem}th{color:var(--muted);font-weight:600}
+  tr.low td{background:rgba(251,191,36,.08)}tr.expiring td{background:rgba(251,113,133,.08)}
+  .badge{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
+  .badge.low{border-color:var(--warn);color:var(--warn)}.badge.exp{border-color:var(--danger);color:var(--danger)}.badge.rx{border-color:var(--accent);color:var(--accent)}
+  .alert{padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.9rem}
+  .alert.error{background:rgba(251,113,133,.12);border:1px solid var(--danger)}.alert.success{background:rgba(34,197,94,.12);border:1px solid var(--accent)}
+  .stats{display:flex;gap:12px;margin-bottom:14px}.stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px}.stat b{display:block;font-size:1.3rem}.stat span{color:var(--muted);font-size:.8rem}
+  h2{font-size:1rem;margin:18px 0 8px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>MedStock Pharmacy</h1><small>demo inventory app for test automation · data lives in your browser</small>
+  <button class="ghost" id="reset" style="margin-left:auto">Reset demo data</button></header>
+<nav>
+  <button data-tab="inventory" class="active" id="tab-inventory">Inventory</button>
+  <button data-tab="dispense" id="tab-dispense">Dispense</button>
+  <button data-tab="alerts" id="tab-alerts">Alerts <span id="alert-count" class="badge low">0</span></button>
+  <button data-tab="log" id="tab-log">Dispense log</button>
+</nav>
+<main>
+  <section id="inventory">
+    <div class="stats"><div class="stat"><b id="stat-drugs">0</b><span>drugs</span></div><div class="stat"><b id="stat-units">0</b><span>units in stock</span></div><div class="stat"><b id="stat-value">0</b><span>stock value (₹)</span></div></div>
+    <div class="row">
+      <label>Search<input id="search" placeholder="name or form"></label>
+      <label>Form<select id="filter-form"><option value="">All</option><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Injection</option><option>Cream</option></select></label>
+      <label><span>&nbsp;</span><span><input type="checkbox" id="filter-rx"> Prescription only</span></label>
+    </div>
+    <table id="drug-table"><thead><tr><th>Name</th><th>Strength</th><th>Form</th><th>Stock</th><th>Reorder at</th><th>Expiry</th><th>Price (₹)</th><th>Flags</th></tr></thead><tbody id="drug-rows"></tbody></table>
+    <h2>Add a drug</h2>
+    <div id="add-message"></div>
+    <form id="add-form" class="row" novalidate>
+      <label>Name<input id="add-name" name="name" required></label>
+      <label>Strength<input id="add-strength" name="strength" placeholder="500 mg"></label>
+      <label>Form<select id="add-form-type" name="form"><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Injection</option><option>Cream</option></select></label>
+      <label>Stock<input id="add-stock" name="stock" type="number" value="0" min="0"></label>
+      <label>Reorder at<input id="add-reorder" name="reorder" type="number" value="10" min="0"></label>
+      <label>Expiry<input id="add-expiry" name="expiry" type="date"></label>
+      <label>Price (₹)<input id="add-price" name="price" type="number" value="0" min="0" step="0.01"></label>
+      <label><span>&nbsp;</span><span><input type="checkbox" id="add-rx" name="rx"> Rx required</span></label>
+      <button class="primary" type="submit" id="add-submit">Add drug</button>
+    </form>
+  </section>
+
+  <section id="dispense" hidden>
+    <div id="dispense-message"></div>
+    <form id="dispense-form" class="row" novalidate>
+      <label>Drug<select id="dispense-drug" name="drug"></select></label>
+      <label>Quantity<input id="dispense-qty" name="qty" type="number" value="1" min="1"></label>
+      <label>Patient<input id="dispense-patient" name="patient" placeholder="Patient name"></label>
+      <label>Prescription no.<input id="dispense-rx" name="prescription" placeholder="Required for Rx drugs"></label>
+      <button class="primary" type="submit" id="dispense-submit">Dispense</button>
+    </form>
+    <p id="dispense-stock-hint" style="color:var(--muted);font-size:.85rem"></p>
+  </section>
+
+  <section id="alerts" hidden>
+    <h2>Low stock (at or below reorder level)</h2>
+    <table><thead><tr><th>Name</th><th>Stock</th><th>Reorder at</th></tr></thead><tbody id="low-rows"></tbody></table>
+    <h2>Expiring within 30 days</h2>
+    <table><thead><tr><th>Name</th><th>Expiry</th><th>Days left</th></tr></thead><tbody id="exp-rows"></tbody></table>
+  </section>
+
+  <section id="log" hidden>
+    <table><thead><tr><th>When</th><th>Drug</th><th>Qty</th><th>Patient</th><th>Prescription</th></tr></thead><tbody id="log-rows"></tbody></table>
+    <p id="log-empty" style="color:var(--muted)">No dispenses yet.</p>
+  </section>
+</main>
+<script>
+(function () {
+  const KEY = 'medstock-demo-v1';
+  const today = new Date(); today.setHours(0,0,0,0);
+  const plus = d => { const x = new Date(today); x.setDate(x.getDate() + d); return x.toISOString().slice(0,10); };
+  const seed = () => ({
+    drugs: [
+      { id: 1, name: 'Paracetamol', strength: '500 mg', form: 'Tablet', stock: 240, reorder: 50, expiry: '2028-06-30', price: 1.5, rx: false },
+      { id: 2, name: 'Amoxicillin', strength: '250 mg', form: 'Capsule', stock: 60, reorder: 40, expiry: '2027-11-30', price: 4.2, rx: true },
+      { id: 3, name: 'Ibuprofen', strength: '400 mg', form: 'Tablet', stock: 8, reorder: 30, expiry: '2028-01-31', price: 2.1, rx: false },
+      { id: 4, name: 'Cetirizine', strength: '10 mg', form: 'Tablet', stock: 120, reorder: 25, expiry: plus(12), price: 1.1, rx: false },
+      { id: 5, name: 'Metformin', strength: '500 mg', form: 'Tablet', stock: 300, reorder: 60, expiry: '2028-03-31', price: 1.8, rx: true },
+      { id: 6, name: 'Insulin Glargine', strength: '100 IU/ml', form: 'Injection', stock: 5, reorder: 10, expiry: plus(25), price: 850, rx: true },
+      { id: 7, name: 'Cough Syrup DX', strength: '100 ml', form: 'Syrup', stock: 35, reorder: 15, expiry: '2027-09-15', price: 95, rx: false },
+      { id: 8, name: 'Hydrocortisone', strength: '1%', form: 'Cream', stock: 18, reorder: 10, expiry: '2027-12-31', price: 60, rx: false },
+      { id: 9, name: 'Azithromycin', strength: '500 mg', form: 'Tablet', stock: 0, reorder: 20, expiry: '2028-02-28', price: 12.5, rx: true },
+      { id: 10, name: 'Omeprazole', strength: '20 mg', form: 'Capsule', stock: 75, reorder: 30, expiry: '2028-05-31', price: 3.4, rx: false }
+    ],
+    log: []
+  });
+  let state;
+  const load = () => { try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; } if (!state || !state.drugs) { state = seed(); save(); } };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  if (location.search.includes('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} }
+  load();
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const daysLeft = d => Math.round((new Date(d) - today) / 86400000);
+  const isLow = d => d.stock <= d.reorder;
+  const isExpiring = d => daysLeft(d.expiry) <= 30;
+
+  function renderInventory() {
+    const q = $('search').value.trim().toLowerCase(), form = $('filter-form').value, rx = $('filter-rx').checked;
+    const rows = state.drugs.filter(d => (!q || d.name.toLowerCase().includes(q) || d.form.toLowerCase().includes(q)) && (!form || d.form === form) && (!rx || d.rx));
+    $('drug-rows').innerHTML = rows.map(d => `<tr data-id="${d.id}" data-name="${esc(d.name)}" class="${isLow(d) ? 'low' : ''} ${isExpiring(d) ? 'expiring' : ''}">
+      <td class="name">${esc(d.name)}</td><td>${esc(d.strength)}</td><td>${d.form}</td><td class="stock">${d.stock}</td><td>${d.reorder}</td><td class="expiry">${d.expiry}</td><td>${d.price.toFixed(2)}</td>
+      <td class="flags">${d.rx ? '<span class="badge rx">Rx</span> ' : ''}${isLow(d) ? '<span class="badge low">Low stock</span> ' : ''}${isExpiring(d) ? '<span class="badge exp">Expiring</span>' : ''}</td></tr>`).join('')
+      || '<tr class="empty"><td colspan="8">No drugs match.</td></tr>';
+    $('stat-drugs').textContent = state.drugs.length;
+    $('stat-units').textContent = state.drugs.reduce((n, d) => n + d.stock, 0);
+    $('stat-value').textContent = state.drugs.reduce((n, d) => n + d.stock * d.price, 0).toFixed(2);
+  }
+  function renderDispense() {
+    const sel = $('dispense-drug'); const cur = sel.value;
+    sel.innerHTML = state.drugs.map(d => `<option value="${d.id}">${esc(d.name)} ${esc(d.strength)}${d.rx ? ' (Rx)' : ''}</option>`).join('');
+    if (cur) sel.value = cur;
+    hint();
+  }
+  function hint() { const d = state.drugs.find(x => x.id == $('dispense-drug').value); $('dispense-stock-hint').textContent = d ? `${d.name}: ${d.stock} in stock${d.rx ? ', prescription required' : ''}` : ''; }
+  function renderAlerts() {
+    const low = state.drugs.filter(isLow), exp = state.drugs.filter(isExpiring);
+    $('low-rows').innerHTML = low.map(d => `<tr data-name="${esc(d.name)}"><td>${esc(d.name)}</td><td>${d.stock}</td><td>${d.reorder}</td></tr>`).join('') || '<tr class="empty"><td colspan="3">None</td></tr>';
+    $('exp-rows').innerHTML = exp.map(d => `<tr data-name="${esc(d.name)}"><td>${esc(d.name)}</td><td>${d.expiry}</td><td>${daysLeft(d.expiry)}</td></tr>`).join('') || '<tr class="empty"><td colspan="3">None</td></tr>';
+    $('alert-count').textContent = low.length + exp.length;
+  }
+  function renderLog() {
+    $('log-rows').innerHTML = state.log.map(l => `<tr><td>${l.when}</td><td>${esc(l.drug)}</td><td>${l.qty}</td><td>${esc(l.patient)}</td><td>${esc(l.prescription || '')}</td></tr>`).join('');
+    $('log-empty').hidden = state.log.length > 0;
+  }
+  function renderAll() { renderInventory(); renderDispense(); renderAlerts(); renderLog(); }
+  function message(id, type, text) { $(id).innerHTML = `<div class="alert ${type}" role="alert">${esc(text)}</div>`; }
+
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('main > section').forEach(s => { s.hidden = s.id !== b.dataset.tab; });
+  }));
+  ['search', 'filter-form', 'filter-rx'].forEach(id => $(id).addEventListener('input', renderInventory));
+  $('dispense-drug').addEventListener('change', hint);
+  $('reset').addEventListener('click', () => { state = seed(); save(); renderAll(); message('add-message', 'success', 'Demo data reset.'); });
+
+  $('add-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('add-name').value.trim(), stock = Number($('add-stock').value), reorder = Number($('add-reorder').value), expiry = $('add-expiry').value, price = Number($('add-price').value);
+    const errors = [];
+    if (!name) errors.push('Name is required.');
+    if (state.drugs.some(d => d.name.toLowerCase() === name.toLowerCase() && d.strength === $('add-strength').value.trim())) errors.push('That drug and strength already exists.');
+    if (!(stock >= 0)) errors.push('Stock must be 0 or more.');
+    if (!expiry) errors.push('Expiry date is required.'); else if (expiry <= plus(0)) errors.push('Expiry must be in the future.');
+    if (!(price >= 0)) errors.push('Price must be 0 or more.');
+    if (errors.length) { message('add-message', 'error', errors.join(' ')); return; }
+    state.drugs.push({ id: Math.max(0, ...state.drugs.map(d => d.id)) + 1, name, strength: $('add-strength').value.trim(), form: $('add-form-type').value, stock, reorder, expiry, price, rx: $('add-rx').checked });
+    save(); e.target.reset(); $('add-stock').value = 0; $('add-reorder').value = 10; $('add-price').value = 0; renderAll();
+    message('add-message', 'success', `${name} added to inventory.`);
+  });
+
+  $('dispense-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = state.drugs.find(x => x.id == $('dispense-drug').value), qty = Number($('dispense-qty').value), patient = $('dispense-patient').value.trim(), rx = $('dispense-rx').value.trim();
+    const errors = [];
+    if (!patient) errors.push('Patient name is required.');
+    if (!(qty >= 1)) errors.push('Quantity must be at least 1.');
+    if (d && d.rx && !rx) errors.push('Prescription number is required for ' + d.name + '.');
+    if (d && qty > d.stock) errors.push(`Insufficient stock: only ${d.stock} ${d.name} available.`);
+    if (d && daysLeft(d.expiry) < 0) errors.push(d.name + ' has expired and cannot be dispensed.');
+    if (errors.length) { message('dispense-message', 'error', errors.join(' ')); return; }
+    d.stock -= qty;
+    state.log.unshift({ when: new Date().toISOString().replace('T', ' ').slice(0, 19), drug: d.name, qty, patient, prescription: rx });
+    save(); $('dispense-patient').value = ''; $('dispense-rx').value = ''; $('dispense-qty').value = 1; renderAll();
+    message('dispense-message', 'success', `Dispensed ${qty} x ${d.name} to ${patient}. ${d.stock} left.`);
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

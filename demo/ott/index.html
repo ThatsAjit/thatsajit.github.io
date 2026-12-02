@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamBox · demo OTT app</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo streaming (OTT) app used as the system under test by the ott automation frameworks.">
+<style>
+  :root{--bg:#0a0a0f;--panel:#14141d;--border:#262636;--text:#f1f1f6;--muted:#9a9ab0;--accent:#e11d48;--gold:#fbbf24}
+  *{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  header{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--border)}
+  header h1{font-size:1.2rem;margin:0;color:var(--accent)}header small{color:var(--muted)}
+  .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+  nav{display:flex;gap:6px;padding:12px 24px;border-bottom:1px solid var(--border)}
+  nav button{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
+  nav button.active{color:var(--text);border-color:var(--accent)}
+  main{padding:20px 24px;max-width:1100px}section[hidden]{display:none}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+  label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:4px}
+  input,select{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:8px;min-width:140px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;position:relative}
+  .card:hover{border-color:var(--accent)}.card .poster{height:90px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem;color:#fff8}
+  .card h3{margin:0 0 4px;font-size:.98rem}.card .meta{color:var(--muted);font-size:.8rem}
+  .badge{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--border)}.badge.premium{border-color:var(--gold);color:var(--gold)}.badge.lock{border-color:var(--accent);color:var(--accent)}
+  .detail{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-top:16px}
+  .detail h2{margin:0 0 6px}.detail p{color:var(--muted)}
+  button.primary{background:var(--accent);color:#fff;border:0;padding:9px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+  button.ghost{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:8px;cursor:pointer}
+  button[disabled]{opacity:.5;cursor:not-allowed}
+  .alert{padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.9rem}
+  .alert.error{background:rgba(225,29,72,.12);border:1px solid var(--accent)}.alert.success{background:rgba(34,197,94,.12);border:1px solid #22c55e}
+  .player{background:#000;border-radius:12px;padding:18px;margin-top:12px}.player .screen{height:160px;background:#111;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.plan{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px}.plan.current{border-color:var(--gold)}.plan b{font-size:1.4rem}
+  h2.sec{font-size:1rem;margin:18px 0 8px;color:var(--muted)}
+  progress{width:100%;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+<header><h1>StreamBox</h1><small>demo OTT app for test automation · data lives in your browser</small>
+  <div class="right">
+    <label>Profile<select id="profile"><option value="adult">Ajit (adult)</option><option value="kids">Kids</option></select></label>
+    <span class="badge premium" id="plan-badge">Plan: Basic</span>
+    <button class="ghost" id="reset">Reset demo data</button>
+  </div></header>
+<nav>
+  <button data-tab="browse" class="active" id="tab-browse">Browse</button>
+  <button data-tab="mylist" id="tab-mylist">My List <span class="badge" id="mylist-count">0</span></button>
+  <button data-tab="continue" id="tab-continue">Continue watching</button>
+  <button data-tab="plans" id="tab-plans">Plans</button>
+</nav>
+<main>
+  <section id="browse">
+    <div class="row">
+      <label>Search<input id="search" placeholder="title or cast"></label>
+      <label>Genre<select id="filter-genre"><option value="">All genres</option></select></label>
+      <label>Type<select id="filter-type"><option value="">All</option><option value="movie">Movies</option><option value="series">Series</option></select></label>
+      <label>Sort<select id="sort"><option value="rating">Rating</option><option value="year">Newest</option><option value="title">Title A-Z</option></select></label>
+    </div>
+    <div class="grid" id="catalogue"></div>
+    <p id="browse-empty" style="color:var(--muted)" hidden>No titles match.</p>
+    <div id="detail" class="detail" hidden></div>
+  </section>
+  <section id="mylist" hidden><div class="grid" id="mylist-grid"></div><p id="mylist-empty" style="color:var(--muted)">Your list is empty.</p></section>
+  <section id="continue" hidden><div id="continue-list"></div><p id="continue-empty" style="color:var(--muted)">Nothing in progress.</p></section>
+  <section id="plans" hidden>
+    <div id="plan-message"></div>
+    <div class="plans" id="plan-cards"></div>
+  </section>
+</main>
+<script>
+(function () {
+  const KEY = 'streambox-demo-v1';
+  const TITLES = [
+    { id: 1, title: 'Monsoon Heist', type: 'movie', genre: 'Thriller', year: 2024, rating: 8.1, minutes: 128, age: '16+', plan: 'Basic', cast: 'Rhea Kapoor, Dev Mishra', synopsis: 'A crew plans the perfect robbery during Mumbai\'s wettest night in decades.' },
+    { id: 2, title: 'Orbit Station', type: 'series', genre: 'Sci-Fi', year: 2025, rating: 8.7, minutes: 52, episodes: 8, age: '13+', plan: 'Premium', cast: 'Lena Ortiz, Kwame Boateng', synopsis: 'Six engineers keep a failing space station alive while Earth stops answering.' },
+    { id: 3, title: 'Little Tigers', type: 'series', genre: 'Kids', year: 2023, rating: 7.4, minutes: 22, episodes: 24, age: 'All', plan: 'Basic', cast: 'Animated', synopsis: 'Three tiger cubs learn about the jungle one adventure at a time.' },
+    { id: 4, title: 'The Last Ledger', type: 'movie', genre: 'Drama', year: 2022, rating: 7.9, minutes: 141, age: '13+', plan: 'Basic', cast: 'Arjun Nair, Priya Sen', synopsis: 'An accountant discovers the books of a dying company tell a different story.' },
+    { id: 5, title: 'Quantum Kitchen', type: 'series', genre: 'Comedy', year: 2024, rating: 8.3, minutes: 30, episodes: 10, age: 'All', plan: 'Premium', cast: 'Mia Tan, Oscar Reyes', synopsis: 'A physicist opens a restaurant where every dish is an experiment.' },
+    { id: 6, title: 'Night Patrol', type: 'series', genre: 'Thriller', year: 2021, rating: 7.6, minutes: 45, episodes: 6, age: '18+', plan: 'Basic', cast: 'Sam Whitlock', synopsis: 'A rookie officer uncovers corruption on the night shift.' },
+    { id: 7, title: 'Painted Rivers', type: 'movie', genre: 'Drama', year: 2025, rating: 8.9, minutes: 112, age: '13+', plan: 'Premium', cast: 'Ines Duarte', synopsis: 'A muralist returns to her flooded hometown to finish her mother\'s last work.' },
+    { id: 8, title: 'Robo Rangers', type: 'series', genre: 'Kids', year: 2024, rating: 7.1, minutes: 24, episodes: 20, age: 'All', plan: 'Basic', cast: 'Animated', synopsis: 'Five robots protect their city with teamwork and very loud sirens.' },
+    { id: 9, title: 'Chef\'s Table Gurugram', type: 'series', genre: 'Documentary', year: 2023, rating: 8.0, minutes: 48, episodes: 5, age: 'All', plan: 'Basic', cast: 'Documentary', synopsis: 'Five chefs, five kitchens, one city that never stops eating.' },
+    { id: 10, title: 'Zero Hour', type: 'movie', genre: 'Sci-Fi', year: 2023, rating: 6.9, minutes: 99, age: '16+', plan: 'Basic', cast: 'Tom Ashford', synopsis: 'When the clocks stop, one courier has an hour that never ends.' },
+    { id: 11, title: 'Laugh Lines', type: 'series', genre: 'Comedy', year: 2022, rating: 7.2, minutes: 26, episodes: 12, age: '13+', plan: 'Basic', cast: 'Neha Joshi', synopsis: 'A stand-up comic writes jokes about the family that keeps interrupting her.' },
+    { id: 12, title: 'Deep Current', type: 'movie', genre: 'Documentary', year: 2025, rating: 8.4, minutes: 88, age: 'All', plan: 'Premium', cast: 'Documentary', synopsis: 'A year following the ocean\'s hidden rivers with the scientists who map them.' }
+  ];
+  const PLANS = [
+    { name: 'Basic', price: 199, screens: 1, quality: 'HD', premium: false },
+    { name: 'Standard', price: 499, screens: 2, quality: 'Full HD', premium: false },
+    { name: 'Premium', price: 799, screens: 4, quality: '4K + HDR', premium: true }
+  ];
+  let state;
+  const seed = () => ({ plan: 'Basic', profile: 'adult', mylist: [], progress: {} });
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const load = () => { try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; } if (!state || !state.mylist) { state = seed(); save(); } };
+  if (location.search.includes('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} }
+  load();
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const hue = id => (id * 47) % 360;
+  const canWatch = t => t.plan !== 'Premium' || state.plan === 'Premium';
+  const visible = t => state.profile !== 'kids' || t.age === 'All';
+  const byId = id => TITLES.find(t => t.id == id);
+  let selected = null;
+
+  function card(t) {
+    const p = state.progress[t.id];
+    return `<div class="card" data-id="${t.id}" data-title="${esc(t.title)}" data-plan="${t.plan}">
+      <div class="poster" style="background:hsl(${hue(t.id)} 50% 30%)">${esc(t.title.split(' ').map(w => w[0]).join('').slice(0, 3))}</div>
+      <h3 class="title">${esc(t.title)}</h3>
+      <div class="meta">${t.type === 'movie' ? 'Movie' : t.episodes + ' episodes'} · ${t.genre} · ${t.year} · ★ <span class="rating">${t.rating.toFixed(1)}</span> · ${t.age}</div>
+      ${t.plan === 'Premium' ? `<span class="badge ${canWatch(t) ? 'premium' : 'lock'}">${canWatch(t) ? 'Premium' : 'Premium · locked'}</span>` : ''}
+      ${p ? `<progress value="${p}" max="100"></progress>` : ''}
+    </div>`;
+  }
+  function renderBrowse() {
+    const q = $('search').value.trim().toLowerCase(), g = $('filter-genre').value, ty = $('filter-type').value, sort = $('sort').value;
+    let rows = TITLES.filter(visible).filter(t => (!q || t.title.toLowerCase().includes(q) || t.cast.toLowerCase().includes(q)) && (!g || t.genre === g) && (!ty || t.type === ty));
+    rows.sort((a, b) => sort === 'rating' ? b.rating - a.rating : sort === 'year' ? b.year - a.year : a.title.localeCompare(b.title));
+    $('catalogue').innerHTML = rows.map(card).join('');
+    $('browse-empty').hidden = rows.length > 0;
+  }
+  function renderDetail() {
+    const d = $('detail');
+    if (!selected) { d.hidden = true; return; }
+    const t = byId(selected), inList = state.mylist.includes(t.id), p = state.progress[t.id];
+    d.hidden = false;
+    d.innerHTML = `<h2 id="detail-title">${esc(t.title)} <small style="color:var(--muted);font-size:.8rem">${t.year} · ${t.genre} · ${t.age} · ${t.plan} plan</small></h2>
+      <p id="detail-synopsis">${esc(t.synopsis)}</p><p class="meta">Cast: ${esc(t.cast)} · ${t.minutes} min${t.episodes ? ' per episode, ' + t.episodes + ' episodes' : ''}</p>
+      <div id="detail-message"></div>
+      <div class="row">
+        <button class="primary" id="play" ${canWatch(t) ? '' : 'disabled'}>${p ? 'Resume (' + p + '%)' : 'Play'}</button>
+        ${canWatch(t) ? '' : '<button class="ghost" id="upgrade">Upgrade to Premium to watch</button>'}
+        <button class="ghost" id="toggle-list">${inList ? 'Remove from My List' : 'Add to My List'}</button>
+        <button class="ghost" id="close-detail">Close</button>
+      </div>
+      <div class="player" id="player" hidden><div class="screen" id="screen">Now playing: ${esc(t.title)}</div>
+        <div class="row" style="margin-top:10px"><label style="flex:1">Position<input type="range" id="seek" min="0" max="100" value="${p || 0}" style="min-width:200px"></label>
+        <span id="seek-value">${p || 0}%</span><button class="ghost" id="stop">Stop and save position</button></div></div>`;
+    $('toggle-list').onclick = () => { if (inList) state.mylist = state.mylist.filter(x => x !== t.id); else state.mylist.push(t.id); save(); renderAll(); };
+    $('close-detail').onclick = () => { selected = null; renderDetail(); };
+    $('play').onclick = () => { $('player').hidden = false; };
+    if ($('upgrade')) $('upgrade').onclick = () => { showTab('plans'); };
+    $('seek').oninput = e => { $('seek-value').textContent = e.target.value + '%'; };
+    $('stop').onclick = () => { const v = Number($('seek').value); if (v >= 95) delete state.progress[t.id]; else state.progress[t.id] = v; save(); renderAll(); $('detail-message').innerHTML = `<div class="alert success" role="alert">${v >= 95 ? 'Finished. Removed from Continue watching.' : 'Saved at ' + v + '%.'}</div>`; };
+  }
+  function renderMyList() {
+    const items = state.mylist.map(byId).filter(Boolean).filter(visible);
+    $('mylist-grid').innerHTML = items.map(card).join(''); $('mylist-empty').hidden = items.length > 0; $('mylist-count').textContent = state.mylist.length;
+  }
+  function renderContinue() {
+    const items = Object.entries(state.progress).map(([id, p]) => ({ t: byId(id), p })).filter(x => x.t && visible(x.t));
+    $('continue-list').innerHTML = items.map(x => `<div class="detail" data-id="${x.t.id}" data-title="${esc(x.t.title)}"><b>${esc(x.t.title)}</b> · <span class="progress-value">${x.p}%</span> watched<progress value="${x.p}" max="100"></progress></div>`).join('');
+    $('continue-empty').hidden = items.length > 0;
+  }
+  function renderPlans() {
+    $('plan-cards').innerHTML = PLANS.map(p => `<div class="plan ${state.plan === p.name ? 'current' : ''}" data-plan="${p.name}"><h3>${p.name}</h3><b>₹${p.price}</b><span style="color:var(--muted)">/month</span>
+      <p style="color:var(--muted)">${p.screens} screen${p.screens > 1 ? 's' : ''} · ${p.quality}${p.premium ? ' · Premium titles' : ''}</p>
+      <button class="${state.plan === p.name ? 'ghost' : 'primary'} choose-plan" ${state.plan === p.name ? 'disabled' : ''}>${state.plan === p.name ? 'Current plan' : 'Choose ' + p.name}</button></div>`).join('');
+    document.querySelectorAll('.choose-plan').forEach(b => b.onclick = () => { state.plan = b.closest('.plan').dataset.plan; save(); renderAll(); $('plan-message').innerHTML = `<div class="alert success" role="alert">Plan changed to ${state.plan}.</div>`; });
+    $('plan-badge').textContent = 'Plan: ' + state.plan;
+  }
+  function renderAll() { renderBrowse(); renderDetail(); renderMyList(); renderContinue(); renderPlans(); }
+  function showTab(tab) {
+    document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+    document.querySelectorAll('main > section').forEach(s => { s.hidden = s.id !== tab; });
+  }
+
+  [...new Set(TITLES.map(t => t.genre))].sort().forEach(g => { const o = document.createElement('option'); o.textContent = g; $('filter-genre').appendChild(o); });
+  $('profile').value = state.profile;
+  $('profile').addEventListener('change', () => { state.profile = $('profile').value; selected = null; save(); renderAll(); });
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  ['search', 'filter-genre', 'filter-type', 'sort'].forEach(id => $(id).addEventListener('input', renderBrowse));
+  document.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { selected = Number(c.dataset.id); showTab('browse'); renderDetail(); $('detail').scrollIntoView({ block: 'nearest' }); } });
+  $('reset').addEventListener('click', () => { state = seed(); selected = null; $('profile').value = 'adult'; save(); renderAll(); });
+  renderAll();
+})();
+</script>
+</body>
+</html>
