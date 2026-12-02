@@ -783,5 +783,91 @@ const SCENARIOS = {
     "The Book now link carries check-in and check-out dates"
    ]
   }
+ ],
+ "ai-assisted-playwright-dotnet": [
+  {
+   "feature": "Hotel administration",
+   "scenarios": [
+    "Admin login opens the rooms administration",
+    "Admin login with a wrong password stays on the login page",
+    "Creating a room adds it to the list",
+    "Logging out returns to the front page"
+   ]
+  },
+  {
+   "feature": "AI-assisted execution",
+   "scenarios": [
+    "A Book now link whose locator no longer matches is healed and the booking opens",
+    "Two broken contact-form locators are healed or served from cache and the form still validates",
+    "A healed locator is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Room booking",
+   "scenarios": [
+    "The booking page shows the room, the calendar and the price summary",
+    "Reserving with guest details confirms the booking for the chosen dates",
+    "Reserving without guest details shows validation errors",
+    "Cancelling the reservation form returns to the calendar"
+   ]
+  },
+  {
+   "feature": "Contact form",
+   "scenarios": [
+    "Submitting the contact form thanks the sender",
+    "Submitting an empty contact form shows validation errors"
+   ]
+  },
+  {
+   "feature": "Room listing",
+   "scenarios": [
+    "The home page lists rooms with a nightly price and a booking link",
+    "The Book now link carries check-in and check-out dates"
+   ]
+  }
+ ],
+ "ai-assisted-restassured-java": [
+  {
+   "feature": "AI-assisted execution",
+   "scenarios": [
+    "A booking id read through a legacy path is healed from the intent",
+    "Two legacy guest-name paths are healed and the values still match what was sent",
+    "A healed path is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Authentication",
+   "scenarios": [
+    "Valid credentials return a token",
+    "Wrong credentials are rejected with a reason"
+   ]
+  },
+  {
+   "feature": "Changing and cancelling bookings",
+   "scenarios": [
+    "A full update with a token replaces the booking",
+    "A partial update changes only the given fields",
+    "An update without a token is forbidden",
+    "Deleting a booking with a token removes it",
+    "Deleting a booking without a token is forbidden"
+   ]
+  },
+  {
+   "feature": "Booking lifecycle",
+   "scenarios": [
+    "Creating a booking returns an id and echoes the booking",
+    "A created booking can be fetched by id",
+    "Fetching an unknown booking returns 404",
+    "The booking list includes a newly created booking",
+    "Bookings can be filtered by last name",
+    "Creating a booking without the required fields fails"
+   ]
+  },
+  {
+   "feature": "API health",
+   "scenarios": [
+    "The health endpoint reports the service is up"
+   ]
+  }
  ]
 };

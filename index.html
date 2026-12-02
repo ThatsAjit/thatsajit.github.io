@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ===== SEO / rich previews. Single-page site: every value below is the page default. ===== -->
 <title>Ajit Hazari · Senior QA Automation Engineer | SDET</title>
-<meta name="description" content="Senior QA Automation Engineer / SDET, 8+ years. 25 BDD test automation frameworks in Selenium + Java, Playwright + C#, REST Assured and Claude AI, all with CI.">
+<meta name="description" content="Senior QA Automation Engineer / SDET, 8+ years. 27 BDD test automation frameworks in Selenium + Java, Playwright + C#, REST Assured and Claude AI, all with CI.">
 <link rel="canonical" href="https://thatsajit.github.io/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0f">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://thatsajit.github.io/">
 <meta property="og:title" content="Ajit Hazari · Senior QA Automation Engineer | SDET">
-<meta property="og:description" content="25 BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured and Claude AI. 8 domains, CI on every push.">
+<meta property="og:description" content="27 BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured and Claude AI. 8 domains, CI on every push.">
 <meta property="og:image" content="https://thatsajit.github.io/assets/og-image.jpg">
 <meta property="og:image:secure_url" content="https://thatsajit.github.io/assets/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -30,7 +30,7 @@
 <!-- Twitter / X card (no account handle, so twitter:site / twitter:creator are intentionally omitted) -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ajit Hazari · Senior QA Automation Engineer | SDET">
-<meta name="twitter:description" content="25 BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured and Claude AI. 8 domains, CI on every push.">
+<meta name="twitter:description" content="27 BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured and Claude AI. 8 domains, CI on every push.">
 <meta name="twitter:image" content="https://thatsajit.github.io/assets/og-image.jpg">
 <meta name="twitter:image:alt" content="Ajit Hazari, Senior QA Automation Engineer and SDET: test automation portfolio at thatsajit.github.io">
 
@@ -88,6 +88,8 @@
       "hasPart": [
         { "@type": "SoftwareSourceCode", "name": "web-testing-portfolio", "url": "https://github.com/ThatsAjit/web-testing-portfolio", "codeRepository": "https://github.com/ThatsAjit/web-testing-portfolio", "programmingLanguage": ["Java", "C#"], "description": "16 web UI BDD frameworks (Selenium + Java, Playwright + C#) across 8 domains, merged with git subtree.", "author": { "@id": "https://thatsajit.github.io/#person" } },
         { "@type": "SoftwareSourceCode", "name": "api-testing-portfolio", "url": "https://github.com/ThatsAjit/api-testing-portfolio", "codeRepository": "https://github.com/ThatsAjit/api-testing-portfolio", "programmingLanguage": "Java", "description": "8 REST Assured + Java Cucumber BDD API frameworks, one per domain.", "author": { "@id": "https://thatsajit.github.io/#person" } },
+        { "@type": "SoftwareSourceCode", "name": "ai-assisted-playwright-dotnet", "url": "https://github.com/ThatsAjit/ai-assisted-playwright-dotnet", "codeRepository": "https://github.com/ThatsAjit/ai-assisted-playwright-dotnet", "programmingLanguage": "C#", "description": "Playwright + C# Reqnroll framework with Claude: self-healing locators, failure triage and scenario drafting.", "author": { "@id": "https://thatsajit.github.io/#person" } },
+        { "@type": "SoftwareSourceCode", "name": "ai-assisted-restassured-java", "url": "https://github.com/ThatsAjit/ai-assisted-restassured-java", "codeRepository": "https://github.com/ThatsAjit/ai-assisted-restassured-java", "programmingLanguage": "Java", "description": "REST Assured + Java Cucumber framework with Claude: self-healing response fields, failure triage and scenario drafting.", "author": { "@id": "https://thatsajit.github.io/#person" } },
         { "@type": "SoftwareSourceCode", "name": "ai-assisted-selenium-java", "url": "https://github.com/ThatsAjit/ai-assisted-selenium-java", "codeRepository": "https://github.com/ThatsAjit/ai-assisted-selenium-java", "programmingLanguage": "Java", "description": "Selenium + Java Cucumber framework with Claude: self-healing locators, failure triage and scenario drafting.", "author": { "@id": "https://thatsajit.github.io/#person" } }
       ]
     },
@@ -413,7 +415,9 @@
     sel: { name: 'Selenium + Java', cls: 'sel', kind: 'ui', workflow: 'ui-tests.yml' },
     pw:  { name: 'Playwright + C#', cls: 'pw',  kind: 'ui', workflow: 'ui-tests.yml' },
     ra:  { name: 'REST Assured + Java', cls: 'ra', kind: 'api', workflow: 'api-tests.yml' },
-    ai:  { name: 'AI-assisted (Claude)', cls: 'ai', kind: 'ui', workflow: 'ui-tests.yml' }
+    ai:  { name: 'AI-assisted Selenium (Claude)', cls: 'ai', kind: 'ui', workflow: 'ui-tests.yml', ai: true },
+    aipw: { name: 'AI-assisted Playwright (Claude)', cls: 'ai', kind: 'ui', workflow: 'ui-tests.yml', ai: true },
+    aira: { name: 'AI-assisted REST Assured (Claude)', cls: 'ai', kind: 'api', workflow: 'api-tests.yml', ai: true }
   };
   const KIND = { ui: 'Web Testing', api: 'API Testing' };
   const BADGE_STAMP = Date.now(); // bypass the 5-minute badge cache so a fixed build never shows as failing
@@ -426,7 +430,7 @@
   document.getElementById('stat-repos').textContent = REPOS.length;
   document.getElementById('stat-scenarios').textContent = REPOS.reduce((n, r) => n + count(r), 0);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const matches = (r, k) => { const f = FRAMEWORK[r.framework]; return (k === 'all' || k === f.kind || k === r.framework) && (!domain || r.domain === domain); };
+  const matches = (r, k) => { const f = FRAMEWORK[r.framework]; return (k === 'all' || k === f.kind || k === r.framework || (k === 'ai' && f.ai)) && (!domain || r.domain === domain); };
 
   function scenarioList(r) {
     const feats = scen[r.name]; if (!feats || !feats.length) return '';

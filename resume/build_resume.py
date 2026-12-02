@@ -30,7 +30,7 @@ SUMMARY = (
     "WebDriver (Java, TestNG, Cucumber, Page Object Model) and Playwright (C#/.NET, Reqnroll), automates REST APIs with "
     "REST Assured, Postman and Swagger UI, validates data with SQL on PostgreSQL and MySQL, and integrates suites into "
     "GitHub Actions, Jenkins and Azure DevOps CI/CD pipelines. Currently leads a team of 7 QA engineers on a US county "
-    "property tax and CAMA platform. Maintains a public portfolio of 25 open-source automation frameworks with 320+ "
+    "property tax and CAMA platform. Maintains a public portfolio of 27 open-source automation frameworks with 350+ "
     "automated test cases, including an AI-assisted Selenium framework built on the Anthropic Claude SDK (self-healing "
     "locators, failure triage, scenario drafting). Uses AI-assisted tools (GitHub Copilot, ChatGPT, Claude, Claude Code, "
     "Playwright MCP) to accelerate test design, test data creation and automation scripting. Awarded \"Pillar of "
@@ -64,11 +64,11 @@ PORTFOLIO_INTRO = (
 PORTFOLIO = [
     "24 framework repositories across 8 business domains (E-commerce, Banking, Healthcare, Logistics, Insurance, "
     "Enterprise/CRM, Mobile services, Reservation systems) x 3 frameworks: Selenium + Java (Cucumber), "
-    "Playwright + C# (Reqnroll), REST Assured + Java (Cucumber); 320+ automated test cases, all pipelines green.",
-    "AI-assisted Selenium framework (ai-assisted-selenium-java) on the Anthropic Claude Java SDK: self-healing "
-    "locators repaired from element intent and live DOM, failure triage attached to the Cucumber report, Gherkin "
-    "scenario drafting from plain-English requirements using existing step definitions, with a heuristic offline mode "
-    "so CI stays green without an API key.",
+    "Playwright + C# (Reqnroll), REST Assured + Java (Cucumber); 350+ automated test cases, all pipelines green.",
+    "AI-assisted frameworks on the Anthropic Claude SDKs (Java and C#): ai-assisted-selenium-java and "
+    "ai-assisted-playwright-dotnet repair broken locators from element intent and the live DOM; ai-assisted-restassured-java "
+    "repairs renamed or moved response fields from the response body; all three attach a failure triage to the report and "
+    "draft Gherkin scenarios from plain-English requirements using existing steps, with heuristic offline modes so CI stays green.",
     "API suites run against public demo APIs (Restful Booker, DummyJSON, OrangeHRM with CSRF session login) or "
     "embedded WireMock stubs with scenario states and response templating; responses validated against JSON schemas; "
     "HTTP transcript attached to every scenario.",
@@ -126,7 +126,7 @@ CERTS = [
 ACHIEVEMENTS = [
     "Awarded \"Pillar of Excellence\" for outstanding project contribution.",
     "Recognised for successful project delivery and continuous quality improvements across regulated, high-compliance domains.",
-    "Published a 25-repository open-source automation portfolio (Selenium, Playwright, REST Assured, AI-assisted) with CI on every repository.",
+    "Published a 27-repository open-source automation portfolio (Selenium, Playwright, REST Assured, three AI-assisted) with CI on every repository.",
 ]
 EDUCATION = [
     "MBA (Marketing & Finance) - Lovely Professional University, Punjab, 2016",
