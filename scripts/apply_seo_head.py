@@ -9,7 +9,7 @@ INDEX = ROOT / "index.html"
 
 HEAD = r'''<!-- ===== SEO / rich previews. Single-page site: every value below is the page default. ===== -->
 <title>Ajit Hazari · Senior QA Automation Engineer | SDET</title>
-<meta name="description" content="Senior QA Automation Engineer / SDET, 8+ years. 27 BDD test automation frameworks in Selenium + Java, Playwright + C#, REST Assured and Claude AI, all with CI.">
+<meta name="description" content="Senior QA Automation Engineer / SDET, 8+ years. 33 BDD test automation frameworks in Selenium + Java, Playwright + C#, REST Assured and Claude AI, all with CI.">
 <link rel="canonical" href="https://thatsajit.github.io/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a0f">
@@ -21,7 +21,7 @@ HEAD = r'''<!-- ===== SEO / rich previews. Single-page site: every value below i
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://thatsajit.github.io/">
 <meta property="og:title" content="Ajit Hazari · Senior QA Automation Engineer | SDET">
-<meta property="og:description" content="27 BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured and Claude AI. 8 domains, CI on every push.">
+<meta property="og:description" content="33 BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured and Claude AI. 10 domains, CI on every push.">
 <meta property="og:image" content="https://thatsajit.github.io/assets/og-image.jpg">
 <meta property="og:image:secure_url" content="https://thatsajit.github.io/assets/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -34,7 +34,7 @@ HEAD = r'''<!-- ===== SEO / rich previews. Single-page site: every value below i
 <!-- Twitter / X card (no account handle, so twitter:site / twitter:creator are intentionally omitted) -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ajit Hazari · Senior QA Automation Engineer | SDET">
-<meta name="twitter:description" content="27 BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured and Claude AI. 8 domains, CI on every push.">
+<meta name="twitter:description" content="33 BDD test automation frameworks: Selenium + Java, Playwright + C#, REST Assured and Claude AI. 10 domains, CI on every push.">
 <meta name="twitter:image" content="https://thatsajit.github.io/assets/og-image.jpg">
 <meta name="twitter:image:alt" content="Ajit Hazari, Senior QA Automation Engineer and SDET: test automation portfolio at thatsajit.github.io">
 

@@ -30,7 +30,7 @@ SUMMARY = (
     "WebDriver (Java, TestNG, Cucumber, Page Object Model) and Playwright (C#/.NET, Reqnroll), automates REST APIs with "
     "REST Assured, Postman and Swagger UI, validates data with SQL on PostgreSQL and MySQL, and integrates suites into "
     "GitHub Actions, Jenkins and Azure DevOps CI/CD pipelines. Currently leads a team of 7 QA engineers on a US county "
-    "property tax and CAMA platform. Maintains a public portfolio of 27 open-source automation frameworks with 350+ "
+    "property tax and CAMA platform. Maintains a public portfolio of 33 open-source automation frameworks with 450+ "
     "automated test cases, including an AI-assisted Selenium framework built on the Anthropic Claude SDK (self-healing "
     "locators, failure triage, scenario drafting). Uses AI-assisted tools (GitHub Copilot, ChatGPT, Claude, Claude Code, "
     "Playwright MCP) to accelerate test design, test data creation and automation scripting. Awarded \"Pillar of "
@@ -62,9 +62,9 @@ PORTFOLIO_INTRO = (
     "with a GitHub Actions workflow that runs the suite on every push."
 )
 PORTFOLIO = [
-    "24 framework repositories across 8 business domains (E-commerce, Banking, Healthcare, Logistics, Insurance, "
-    "Enterprise/CRM, Mobile services, Reservation systems) x 3 frameworks: Selenium + Java (Cucumber), "
-    "Playwright + C# (Reqnroll), REST Assured + Java (Cucumber); 350+ automated test cases, all pipelines green.",
+    "30 framework repositories across 10 business domains (E-commerce, Banking, Healthcare, Logistics, Insurance, "
+    "Enterprise/CRM, Mobile services, Reservation systems, Drug management, OTT platforms) x 3 frameworks: Selenium + Java (Cucumber), "
+    "Playwright + C# (Reqnroll), REST Assured + Java (Cucumber); 450+ automated test cases, all pipelines green.",
     "AI-assisted frameworks on the Anthropic Claude SDKs (Java and C#): ai-assisted-selenium-java and "
     "ai-assisted-playwright-dotnet repair broken locators from element intent and the live DOM; ai-assisted-restassured-java "
     "repairs renamed or moved response fields from the response body; all three attach a failure triage to the report and "
@@ -126,7 +126,7 @@ CERTS = [
 ACHIEVEMENTS = [
     "Awarded \"Pillar of Excellence\" for outstanding project contribution.",
     "Recognised for successful project delivery and continuous quality improvements across regulated, high-compliance domains.",
-    "Published a 27-repository open-source automation portfolio (Selenium, Playwright, REST Assured, three AI-assisted) with CI on every repository.",
+    "Published a 33-repository open-source automation portfolio (Selenium, Playwright, REST Assured, three AI-assisted) with CI on every repository.",
 ]
 EDUCATION = [
     "MBA (Marketing & Finance) - Lovely Professional University, Punjab, 2016",

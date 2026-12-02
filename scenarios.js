@@ -869,5 +869,224 @@ const SCENARIOS = {
     "The health endpoint reports the service is up"
    ]
   }
+ ],
+ "drug-management-selenium-java": [
+  {
+   "feature": "AI-assisted execution",
+   "scenarios": [
+    "A search field whose locator no longer matches is healed and the filter still works",
+    "Two broken locators on the add-drug form are healed and the drug is added",
+    "A healed locator is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Stock and expiry alerts",
+   "scenarios": [
+    "Low stock and expiring drugs are listed with a badge count",
+    "Dispensing a drug below its reorder level adds it to the low stock list"
+   ]
+  },
+  {
+   "feature": "Dispensing",
+   "scenarios": [
+    "Dispensing an over-the-counter drug reduces its stock and is logged",
+    "A prescription drug cannot be dispensed without a prescription number",
+    "A prescription drug is dispensed with a prescription number",
+    "Dispensing more than the available stock is refused",
+    "Dispensing without a patient name is refused"
+   ]
+  },
+  {
+   "feature": "Inventory",
+   "scenarios": [
+    "The inventory lists the seeded drugs",
+    "Searching by name filters the table",
+    "Filtering by dosage form shows only that form",
+    "The prescription-only filter hides over-the-counter drugs",
+    "Low stock and expiring drugs are flagged in the table",
+    "Adding a drug with valid details puts it in the inventory",
+    "Adding a drug without a name or expiry is rejected",
+    "A duplicate drug and strength is rejected"
+   ]
+  }
+ ],
+ "ott-selenium-java": [
+  {
+   "feature": "AI-assisted execution",
+   "scenarios": [
+    "A search field whose locator no longer matches is healed and the filter still works",
+    "Two broken locators are healed while saving a title and opening the plans",
+    "A healed locator is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Browsing the catalogue",
+   "scenarios": [
+    "The catalogue lists every title, best rated first",
+    "Searching by title or cast filters the catalogue",
+    "Filtering by genre and type narrows the catalogue",
+    "Sorting by newest puts the 2025 releases first",
+    "A search with no matches shows an empty message",
+    "Opening a title shows its details",
+    "The kids profile only shows titles rated for all ages"
+   ]
+  },
+  {
+   "feature": "Subscription plans",
+   "scenarios": [
+    "A Premium title is locked on the Basic plan",
+    "Upgrading to Premium unlocks Premium titles",
+    "Choosing the Standard plan does not unlock Premium titles"
+   ]
+  },
+  {
+   "feature": "My List and playback",
+   "scenarios": [
+    "Adding a title to My List shows it there",
+    "Removing a title from My List empties it",
+    "Stopping playback saves the position to Continue watching",
+    "Finishing a title removes it from Continue watching"
+   ]
+  }
+ ],
+ "drug-management-playwright-dotnet": [
+  {
+   "feature": "AI-assisted execution",
+   "scenarios": [
+    "A search field whose locator no longer matches is healed or served from cache and the filter still works",
+    "Two broken locators on the add-drug form are healed and the drug is added",
+    "A healed locator is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Stock and expiry alerts",
+   "scenarios": [
+    "Low stock and expiring drugs are listed with a badge count",
+    "Dispensing a drug below its reorder level adds it to the low stock list"
+   ]
+  },
+  {
+   "feature": "Dispensing",
+   "scenarios": [
+    "Dispensing an over-the-counter drug reduces its stock and is logged",
+    "A prescription drug cannot be dispensed without a prescription number",
+    "A prescription drug is dispensed with a prescription number",
+    "Dispensing more than the available stock is refused",
+    "Dispensing without a patient name is refused"
+   ]
+  },
+  {
+   "feature": "Inventory",
+   "scenarios": [
+    "The inventory lists the seeded drugs",
+    "Searching by name filters the table",
+    "Filtering by dosage form shows only that form",
+    "The prescription-only filter hides over-the-counter drugs",
+    "Low stock and expiring drugs are flagged in the table",
+    "Adding a drug with valid details puts it in the inventory",
+    "Adding a drug without a name or expiry is rejected",
+    "A duplicate drug and strength is rejected"
+   ]
+  }
+ ],
+ "ott-playwright-dotnet": [
+  {
+   "feature": "AI-assisted execution",
+   "scenarios": [
+    "A search field whose locator no longer matches is healed or served from cache and the filter still works",
+    "Two broken locators are healed while saving a title and opening the plans",
+    "A healed locator is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Browsing the catalogue",
+   "scenarios": [
+    "The catalogue lists every title, best rated first",
+    "Searching by title or cast filters the catalogue",
+    "Filtering by genre and type narrows the catalogue",
+    "Sorting by newest puts the 2025 releases first",
+    "A search with no matches shows an empty message",
+    "Opening a title shows its details",
+    "The kids profile only shows titles rated for all ages"
+   ]
+  },
+  {
+   "feature": "Subscription plans",
+   "scenarios": [
+    "A Premium title is locked on the Basic plan",
+    "Upgrading to Premium unlocks Premium titles",
+    "Choosing the Standard plan does not unlock Premium titles"
+   ]
+  },
+  {
+   "feature": "My List and playback",
+   "scenarios": [
+    "Adding a title to My List shows it there",
+    "Removing a title from My List empties it",
+    "Stopping playback saves the position to Continue watching",
+    "Finishing a title removes it from Continue watching"
+   ]
+  }
+ ],
+ "drug-management-restassured-java": [
+  {
+   "feature": "AI-assisted execution",
+   "scenarios": [
+    "A brand name read through a legacy path is healed from the intent",
+    "Two legacy metadata paths are healed and the values still make sense",
+    "A healed path is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Drug labels (openFDA)",
+   "scenarios": [
+    "Searching labels by brand name returns matching labels",
+    "The paging metadata describes the result window",
+    "A label carries the regulatory sections a pharmacist needs",
+    "Searching labels by generic name works as well",
+    "An unknown brand returns a 404 with a NOT_FOUND error",
+    "Labels can be counted by route of administration",
+    "The label endpoint answers within ten seconds"
+   ]
+  },
+  {
+   "feature": "NDC directory (openFDA)",
+   "scenarios": [
+    "Products in the NDC directory carry well-formed codes, a dosage form and a route",
+    "A product can be looked up by its exact product NDC",
+    "Searching the NDC directory by generic name returns that ingredient",
+    "An unknown product NDC returns 404"
+   ]
+  }
+ ],
+ "ott-restassured-java": [
+  {
+   "feature": "AI-assisted execution",
+   "scenarios": [
+    "A show name read through a legacy path is healed from the intent",
+    "Two nested legacy paths are healed and the values still match the show",
+    "A healed path is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Episodes, seasons and schedule (TVMaze)",
+   "scenarios": [
+    "A series lists all its episodes in order",
+    "A series lists its seasons",
+    "Episodes of an unknown show return 404",
+    "Today's schedule lists broadcasts with their shows"
+   ]
+  },
+  {
+   "feature": "Show catalogue (TVMaze)",
+   "scenarios": [
+    "Searching shows returns the best match first, ordered by score",
+    "The best-match lookup returns the show's core fields",
+    "A show can be fetched by id with genres and rating",
+    "An unknown show id returns 404",
+    "A search with no matches returns an empty list",
+    "The show endpoint answers within ten seconds"
+   ]
+  }
  ]
 };
