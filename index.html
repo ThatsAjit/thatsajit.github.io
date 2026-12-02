@@ -430,7 +430,7 @@
   document.getElementById('stat-repos').textContent = REPOS.length;
   document.getElementById('stat-scenarios').textContent = REPOS.reduce((n, r) => n + count(r), 0);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const matches = (r, k) => { const f = FRAMEWORK[r.framework]; return (k === 'all' || k === f.kind || k === r.framework || (k === 'ai' && f.ai)) && (!domain || r.domain === domain); };
+  const matches = (r, k) => { const f = FRAMEWORK[r.framework]; return (k === 'all' || k === f.kind || k === r.framework || (k === 'ai' && (f.ai || r.ai))) && (!domain || r.domain === domain); };
 
   function scenarioList(r) {
     const feats = scen[r.name]; if (!feats || !feats.length) return '';
@@ -445,7 +445,7 @@
       '<div class="num">' + String(i + 1).padStart(2, '0') + '</div>' +
       '<h3><a href="' + url + '" target="_blank" rel="noopener">' + r.name + '</a><a class="arrow" href="' + url + '" target="_blank" rel="noopener" aria-label="Open repository">↗</a></h3>' +
       '<p>' + esc(r.description) + '</p>' +
-      '<div class="badges"><span class="badge ' + f.kind + '">' + KIND[f.kind] + '</span><span class="badge ' + f.cls + '">' + f.name + '</span><span class="badge">' + esc(r.domain) + '</span>' + (r.target ? '<span class="badge">' + esc(r.target) + '</span>' : '') + '</div>' +
+      '<div class="badges"><span class="badge ' + f.kind + '">' + KIND[f.kind] + '</span><span class="badge ' + f.cls + '">' + f.name + '</span>' + (r.ai && !f.ai ? '<span class="badge ai">AI-assisted (Claude)</span>' : '') + '<span class="badge">' + esc(r.domain) + '</span>' + (r.target ? '<span class="badge">' + esc(r.target) + '</span>' : '') + '</div>' +
       scenarioList(r) +
       '<div class="meta"><span>' + count(r) + ' test cases</span><a href="' + url + '/actions" target="_blank" rel="noopener"><img alt="CI status" src="' + badge + '"></a></div>' +
     '</article>';
