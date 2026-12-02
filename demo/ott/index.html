@@ -173,7 +173,7 @@
   $('profile').value = state.profile;
   $('profile').addEventListener('change', () => { state.profile = $('profile').value; selected = null; save(); renderAll(); });
   document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-  ['search', 'filter-genre', 'filter-type', 'sort'].forEach(id => $(id).addEventListener('input', renderBrowse));
+  ['search', 'filter-genre', 'filter-type', 'sort'].forEach(id => { $(id).addEventListener('input', renderBrowse); $(id).addEventListener('change', renderBrowse); });
   document.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { selected = Number(c.dataset.id); showTab('browse'); renderDetail(); $('detail').scrollIntoView({ block: 'nearest' }); } });
   $('reset').addEventListener('click', () => { state = seed(); selected = null; $('profile').value = 'adult'; save(); renderAll(); });
   renderAll();

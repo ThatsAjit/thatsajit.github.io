@@ -156,7 +156,7 @@
     document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
     document.querySelectorAll('main > section').forEach(s => { s.hidden = s.id !== b.dataset.tab; });
   }));
-  ['search', 'filter-form', 'filter-rx'].forEach(id => $(id).addEventListener('input', renderInventory));
+  ['search', 'filter-form', 'filter-rx'].forEach(id => { $(id).addEventListener('input', renderInventory); $(id).addEventListener('change', renderInventory); });
   $('dispense-drug').addEventListener('change', hint);
   $('reset').addEventListener('click', () => { state = seed(); save(); renderAll(); message('add-message', 'success', 'Demo data reset.'); });
 
