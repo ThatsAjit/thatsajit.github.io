@@ -908,6 +908,15 @@ const SCENARIOS = {
     "Adding a drug without a name or expiry is rejected",
     "A duplicate drug and strength is rejected"
    ]
+  },
+  {
+   "feature": "Receiving stock and reorder suggestions",
+   "scenarios": [
+    "Receiving stock takes a drug off the low-stock list and is logged",
+    "Receiving stock with a new expiry clears the expiring flag",
+    "Receiving zero quantity is refused",
+    "Reorder suggestions cover every low-stock drug"
+   ]
   }
  ],
  "ott-selenium-java": [
@@ -929,6 +938,15 @@ const SCENARIOS = {
     "A search with no matches shows an empty message",
     "Opening a title shows its details",
     "The kids profile only shows titles rated for all ages"
+   ]
+  },
+  {
+   "feature": "Offline downloads",
+   "scenarios": [
+    "Downloads are not available on the Basic plan",
+    "The Standard plan allows two downloads and refuses a third",
+    "A download can be removed from the Downloads tab",
+    "A Premium title cannot be downloaded on the Standard plan"
    ]
   },
   {
@@ -987,6 +1005,15 @@ const SCENARIOS = {
     "Adding a drug without a name or expiry is rejected",
     "A duplicate drug and strength is rejected"
    ]
+  },
+  {
+   "feature": "Receiving stock and reorder suggestions",
+   "scenarios": [
+    "Receiving stock takes a drug off the low-stock list and is logged",
+    "Receiving stock with a new expiry clears the expiring flag",
+    "Receiving zero quantity is refused",
+    "Reorder suggestions cover every low-stock drug"
+   ]
   }
  ],
  "ott-playwright-dotnet": [
@@ -1008,6 +1035,15 @@ const SCENARIOS = {
     "A search with no matches shows an empty message",
     "Opening a title shows its details",
     "The kids profile only shows titles rated for all ages"
+   ]
+  },
+  {
+   "feature": "Offline downloads",
+   "scenarios": [
+    "Downloads are not available on the Basic plan",
+    "The Standard plan allows two downloads and refuses a third",
+    "A download can be removed from the Downloads tab",
+    "A Premium title cannot be downloaded on the Standard plan"
    ]
   },
   {
@@ -1035,6 +1071,15 @@ const SCENARIOS = {
     "A brand name read through a legacy path is healed from the intent",
     "Two legacy metadata paths are healed and the values still make sense",
     "A healed path is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Adverse event reports (openFDA)",
+   "scenarios": [
+    "Reports for a drug name that drug and carry reactions",
+    "Serious reports can be filtered",
+    "Reports can be counted by reaction, most frequent first",
+    "An unknown drug has no reports"
    ]
   },
   {
@@ -1066,6 +1111,15 @@ const SCENARIOS = {
     "A show name read through a legacy path is healed from the intent",
     "Two nested legacy paths are healed and the values still match the show",
     "A healed path is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Cast and people (TVMaze)",
+   "scenarios": [
+    "The cast of a show lists its lead actors with their characters",
+    "People search finds an actor with their birthday",
+    "An actor's cast credits link to the shows they appeared in",
+    "The cast of an unknown show returns 404"
    ]
   },
   {
