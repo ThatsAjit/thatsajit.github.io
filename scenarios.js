@@ -496,6 +496,16 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Fares and the destination of the week",
+   "scenarios": [
+    "Every fare on the results page is a positive amount",
+    "The cheapest flight on a route can be chosen",
+    "The total cost is the price plus the fees and taxes",
+    "The destination of the week opens the vacation page",
+    "The brand link returns from the results to the search page"
+   ]
+  },
+  {
    "feature": "Flight search",
    "scenarios": [
     "Home page lists departure and destination cities",
@@ -505,6 +515,16 @@ const SCENARIOS = {
   }
  ],
  "logistics-restassured-java": [
+  {
+   "feature": "Pickup bookings",
+   "scenarios": [
+    "Scheduling a pickup returns a pickup id and a SCHEDULED status",
+    "A pickup in the past is rejected",
+    "A scheduled pickup can be cancelled",
+    "A collected pickup cannot be cancelled",
+    "An unknown pickup returns 404"
+   ]
+  },
   {
    "feature": "Rate quotes",
    "scenarios": [
@@ -539,6 +559,16 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Fares and the destination of the week",
+   "scenarios": [
+    "Every fare on the results page is a positive amount",
+    "The cheapest flight on a route can be chosen",
+    "The total cost is the price plus the fees and taxes",
+    "The destination of the week opens the vacation page",
+    "The brand link returns from the results to the search page"
+   ]
+  },
+  {
    "feature": "Flight search",
    "scenarios": [
     "Home page lists departure and destination cities",
@@ -553,6 +583,16 @@ const SCENARIOS = {
    "scenarios": [
     "Registering a new account, logging out and logging back in",
     "Registration requires the mandatory fields and the privacy policy"
+   ]
+  },
+  {
+   "feature": "Comparing phones, currency and reviews on a phone",
+   "scenarios": [
+    "Adding a phone to the comparison shows a success message",
+    "Two phones are compared side by side with their prices",
+    "Switching the currency to Euro converts the price and the cart total",
+    "A review needs a rating",
+    "A review needs at least 25 characters"
    ]
   },
   {
@@ -581,6 +621,17 @@ const SCENARIOS = {
   }
  ],
  "mobile-restassured-java": [
+  {
+   "feature": "Roaming packs and number porting",
+   "scenarios": [
+    "Enabling a roaming pack activates it for its validity period",
+    "An unknown roaming pack cannot be enabled",
+    "Roaming cannot be enabled for an unknown subscriber",
+    "A port-in request is accepted for processing",
+    "A port request can be tracked through its steps",
+    "A number already on the network cannot be ported in"
+   ]
+  },
   {
    "feature": "Subscribers and plans",
    "scenarios": [
@@ -611,6 +662,16 @@ const SCENARIOS = {
    "scenarios": [
     "Registering a new account, logging out and logging back in",
     "Registration requires the mandatory fields and the privacy policy"
+   ]
+  },
+  {
+   "feature": "Comparing phones, currency and reviews on a phone",
+   "scenarios": [
+    "Adding a phone to the comparison shows a success message",
+    "Two phones are compared side by side with their prices",
+    "Switching the currency to Euro converts the price and the cart total",
+    "A review needs a rating",
+    "A review needs at least 25 characters"
    ]
   },
   {
