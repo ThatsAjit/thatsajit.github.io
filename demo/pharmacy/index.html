@@ -39,6 +39,7 @@
   <button data-tab="inventory" class="active" id="tab-inventory">Inventory</button>
   <button data-tab="dispense" id="tab-dispense">Dispense</button>
   <button data-tab="alerts" id="tab-alerts">Alerts <span id="alert-count" class="badge low">0</span></button>
+  <button data-tab="restock" id="tab-restock">Restock</button>
   <button data-tab="log" id="tab-log">Dispense log</button>
 </nav>
 <main>
@@ -82,6 +83,22 @@
     <table><thead><tr><th>Name</th><th>Stock</th><th>Reorder at</th></tr></thead><tbody id="low-rows"></tbody></table>
     <h2>Expiring within 30 days</h2>
     <table><thead><tr><th>Name</th><th>Expiry</th><th>Days left</th></tr></thead><tbody id="exp-rows"></tbody></table>
+    <h2>Reorder suggestions (three times the reorder level, minus stock)</h2>
+    <table><thead><tr><th>Name</th><th>Stock</th><th>Reorder at</th><th>Suggested order</th></tr></thead><tbody id="reorder-rows"></tbody></table>
+  </section>
+
+  <section id="restock" hidden>
+    <div id="restock-message"></div>
+    <form id="restock-form" class="row" novalidate>
+      <label>Drug<select id="restock-drug" name="drug"></select></label>
+      <label>Quantity received<input id="restock-qty" name="qty" type="number" value="1" min="1"></label>
+      <label>New expiry (optional)<input id="restock-expiry" name="expiry" type="date"></label>
+      <label>Supplier<input id="restock-supplier" name="supplier" placeholder="Supplier name"></label>
+      <button class="primary" type="submit" id="restock-submit">Receive stock</button>
+    </form>
+    <h2>Restock log</h2>
+    <table><thead><tr><th>When</th><th>Drug</th><th>Qty</th><th>Supplier</th><th>Expiry</th></tr></thead><tbody id="restock-rows"></tbody></table>
+    <p id="restock-empty" style="color:var(--muted)">No stock received yet.</p>
   </section>
 
   <section id="log" hidden>
@@ -107,10 +124,11 @@
       { id: 9, name: 'Azithromycin', strength: '500 mg', form: 'Tablet', stock: 0, reorder: 20, expiry: '2028-02-28', price: 12.5, rx: true },
       { id: 10, name: 'Omeprazole', strength: '20 mg', form: 'Capsule', stock: 75, reorder: 30, expiry: '2028-05-31', price: 3.4, rx: false }
     ],
-    log: []
+    log: [],
+    restocks: []
   });
   let state;
-  const load = () => { try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; } if (!state || !state.drugs) { state = seed(); save(); } };
+  const load = () => { try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; } if (!state || !state.drugs) { state = seed(); save(); } if (!state.restocks) { state.restocks = []; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   if (location.search.includes('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} }
   load();
@@ -144,12 +162,20 @@
     $('low-rows').innerHTML = low.map(d => `<tr data-name="${esc(d.name)}"><td>${esc(d.name)}</td><td>${d.stock}</td><td>${d.reorder}</td></tr>`).join('') || '<tr class="empty"><td colspan="3">None</td></tr>';
     $('exp-rows').innerHTML = exp.map(d => `<tr data-name="${esc(d.name)}"><td>${esc(d.name)}</td><td>${d.expiry}</td><td>${daysLeft(d.expiry)}</td></tr>`).join('') || '<tr class="empty"><td colspan="3">None</td></tr>';
     $('alert-count').textContent = low.length + exp.length;
+    $('reorder-rows').innerHTML = low.map(d => `<tr data-name="${esc(d.name)}"><td>${esc(d.name)}</td><td>${d.stock}</td><td>${d.reorder}</td><td class="suggested">${Math.max(d.reorder * 3 - d.stock, d.reorder)}</td></tr>`).join('') || '<tr class="empty"><td colspan="4">Nothing to reorder</td></tr>';
+  }
+  function renderRestock() {
+    const sel = $('restock-drug'); const cur = sel.value;
+    sel.innerHTML = state.drugs.map(d => `<option value="${d.id}">${esc(d.name)} ${esc(d.strength)}</option>`).join('');
+    if (cur) sel.value = cur;
+    $('restock-rows').innerHTML = state.restocks.map(l => `<tr><td>${l.when}</td><td>${esc(l.drug)}</td><td>${l.qty}</td><td>${esc(l.supplier || '')}</td><td>${l.expiry || ''}</td></tr>`).join('');
+    $('restock-empty').hidden = state.restocks.length > 0;
   }
   function renderLog() {
     $('log-rows').innerHTML = state.log.map(l => `<tr><td>${l.when}</td><td>${esc(l.drug)}</td><td>${l.qty}</td><td>${esc(l.patient)}</td><td>${esc(l.prescription || '')}</td></tr>`).join('');
     $('log-empty').hidden = state.log.length > 0;
   }
-  function renderAll() { renderInventory(); renderDispense(); renderAlerts(); renderLog(); }
+  function renderAll() { renderInventory(); renderDispense(); renderAlerts(); renderLog(); renderRestock(); }
   function message(id, type, text) { $(id).innerHTML = `<div class="alert ${type}" role="alert">${esc(text)}</div>`; }
 
   document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
@@ -189,6 +215,20 @@
     state.log.unshift({ when: new Date().toISOString().replace('T', ' ').slice(0, 19), drug: d.name, qty, patient, prescription: rx });
     save(); $('dispense-patient').value = ''; $('dispense-rx').value = ''; $('dispense-qty').value = 1; renderAll();
     message('dispense-message', 'success', `Dispensed ${qty} x ${d.name} to ${patient}. ${d.stock} left.`);
+  });
+
+  $('restock-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = state.drugs.find(x => x.id == $('restock-drug').value), qty = Number($('restock-qty').value), expiry = $('restock-expiry').value, supplier = $('restock-supplier').value.trim();
+    const errors = [];
+    if (!(qty >= 1)) errors.push('Quantity received must be at least 1.');
+    if (expiry && expiry <= plus(0)) errors.push('New expiry must be in the future.');
+    if (errors.length) { message('restock-message', 'error', errors.join(' ')); return; }
+    d.stock += qty;
+    if (expiry) d.expiry = expiry;
+    state.restocks.unshift({ when: new Date().toISOString().replace('T', ' ').slice(0, 19), drug: d.name, qty, supplier, expiry });
+    save(); $('restock-qty').value = 1; $('restock-expiry').value = ''; $('restock-supplier').value = ''; renderAll();
+    message('restock-message', 'success', `Received ${qty} x ${d.name}. ${d.stock} in stock.${expiry ? ' Expiry updated to ' + expiry + '.' : ''}`);
   });
 
   renderAll();

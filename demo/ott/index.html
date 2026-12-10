@@ -48,6 +48,7 @@
   <button data-tab="browse" class="active" id="tab-browse">Browse</button>
   <button data-tab="mylist" id="tab-mylist">My List <span class="badge" id="mylist-count">0</span></button>
   <button data-tab="continue" id="tab-continue">Continue watching</button>
+  <button data-tab="downloads" id="tab-downloads">Downloads <span class="badge" id="downloads-count">0</span></button>
   <button data-tab="plans" id="tab-plans">Plans</button>
 </nav>
 <main>
@@ -64,6 +65,7 @@
   </section>
   <section id="mylist" hidden><div class="grid" id="mylist-grid"></div><p id="mylist-empty" style="color:var(--muted)">Your list is empty.</p></section>
   <section id="continue" hidden><div id="continue-list"></div><p id="continue-empty" style="color:var(--muted)">Nothing in progress.</p></section>
+  <section id="downloads" hidden><p id="downloads-limit" style="color:var(--muted)"></p><div id="downloads-list"></div><p id="downloads-empty" style="color:var(--muted)">No downloads yet.</p></section>
   <section id="plans" hidden>
     <div id="plan-message"></div>
     <div class="plans" id="plan-cards"></div>
@@ -87,14 +89,14 @@
     { id: 12, title: 'Deep Current', type: 'movie', genre: 'Documentary', year: 2025, rating: 8.4, minutes: 88, age: 'All', plan: 'Premium', cast: 'Documentary', synopsis: 'A year following the ocean\'s hidden rivers with the scientists who map them.' }
   ];
   const PLANS = [
-    { name: 'Basic', price: 199, screens: 1, quality: 'HD', premium: false },
-    { name: 'Standard', price: 499, screens: 2, quality: 'Full HD', premium: false },
-    { name: 'Premium', price: 799, screens: 4, quality: '4K + HDR', premium: true }
+    { name: 'Basic', price: 199, screens: 1, quality: 'HD', premium: false, downloads: 0 },
+    { name: 'Standard', price: 499, screens: 2, quality: 'Full HD', premium: false, downloads: 2 },
+    { name: 'Premium', price: 799, screens: 4, quality: '4K + HDR', premium: true, downloads: 5 }
   ];
   let state;
-  const seed = () => ({ plan: 'Basic', profile: 'adult', mylist: [], progress: {} });
+  const seed = () => ({ plan: 'Basic', profile: 'adult', mylist: [], progress: {}, downloads: [] });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-  const load = () => { try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; } if (!state || !state.mylist) { state = seed(); save(); } };
+  const load = () => { try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; } if (!state || !state.mylist) { state = seed(); save(); } if (!state.downloads) { state.downloads = []; } };
   if (location.search.includes('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} }
   load();
 
@@ -102,6 +104,8 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const hue = id => (id * 47) % 360;
   const canWatch = t => t.plan !== 'Premium' || state.plan === 'Premium';
+  const planOf = () => PLANS.find(p => p.name === state.plan);
+  const downloadLimit = () => planOf().downloads;
   const visible = t => state.profile !== 'kids' || t.age === 'All';
   const byId = id => TITLES.find(t => t.id == id);
   let selected = null;
@@ -135,12 +139,18 @@
         <button class="primary" id="play" ${canWatch(t) ? '' : 'disabled'}>${p ? 'Resume (' + p + '%)' : 'Play'}</button>
         ${canWatch(t) ? '' : '<button class="ghost" id="upgrade">Upgrade to Premium to watch</button>'}
         <button class="ghost" id="toggle-list">${inList ? 'Remove from My List' : 'Add to My List'}</button>
+        <button class="ghost" id="download" ${canWatch(t) && downloadLimit() > 0 && !state.downloads.includes(t.id) ? '' : 'disabled'} title="${downloadLimit() > 0 ? '' : 'Downloads need the Standard or Premium plan'}">${state.downloads.includes(t.id) ? 'Downloaded' : downloadLimit() > 0 ? 'Download for offline' : 'Downloads need Standard or Premium'}</button>
         <button class="ghost" id="close-detail">Close</button>
       </div>
       <div class="player" id="player" hidden><div class="screen" id="screen">Now playing: ${esc(t.title)}</div>
         <div class="row" style="margin-top:10px"><label style="flex:1">Position<input type="range" id="seek" min="0" max="100" value="${p || 0}" style="min-width:200px"></label>
         <span id="seek-value">${p || 0}%</span><button class="ghost" id="stop">Stop and save position</button></div></div>`;
     $('toggle-list').onclick = () => { if (inList) state.mylist = state.mylist.filter(x => x !== t.id); else state.mylist.push(t.id); save(); renderAll(); };
+    $('download').onclick = () => {
+      if (state.downloads.length >= downloadLimit()) { $('detail-message').innerHTML = `<div class="alert error" role="alert">Download limit reached for the ${state.plan} plan (${downloadLimit()}).</div>`; return; }
+      state.downloads.push(t.id); save(); renderAll();
+      $('detail-message').innerHTML = `<div class="alert success" role="alert">Downloaded ${esc(t.title)} (${state.downloads.length} of ${downloadLimit()}).</div>`;
+    };
     $('close-detail').onclick = () => { selected = null; renderDetail(); };
     $('play').onclick = () => { $('player').hidden = false; };
     if ($('upgrade')) $('upgrade').onclick = () => { showTab('plans'); };
@@ -156,14 +166,21 @@
     $('continue-list').innerHTML = items.map(x => `<div class="detail" data-id="${x.t.id}" data-title="${esc(x.t.title)}"><b>${esc(x.t.title)}</b> · <span class="progress-value">${x.p}%</span> watched<progress value="${x.p}" max="100"></progress></div>`).join('');
     $('continue-empty').hidden = items.length > 0;
   }
+  function renderDownloads() {
+    const items = state.downloads.map(byId).filter(Boolean);
+    $('downloads-limit').textContent = downloadLimit() > 0 ? `${items.length} of ${downloadLimit()} downloads used on the ${state.plan} plan.` : `The ${state.plan} plan does not include downloads.`;
+    $('downloads-list').innerHTML = items.map(t => `<div class="detail" data-id="${t.id}" data-title="${esc(t.title)}"><b>${esc(t.title)}</b> · ${t.type === 'movie' ? t.minutes + ' min' : t.episodes + ' episodes'} <button class="ghost remove-download" style="margin-left:10px">Remove</button></div>`).join('');
+    $('downloads-empty').hidden = items.length > 0; $('downloads-count').textContent = items.length;
+    document.querySelectorAll('.remove-download').forEach(b => b.onclick = () => { const id = Number(b.closest('.detail').dataset.id); state.downloads = state.downloads.filter(x => x !== id); save(); renderAll(); });
+  }
   function renderPlans() {
     $('plan-cards').innerHTML = PLANS.map(p => `<div class="plan ${state.plan === p.name ? 'current' : ''}" data-plan="${p.name}"><h3>${p.name}</h3><b>₹${p.price}</b><span style="color:var(--muted)">/month</span>
-      <p style="color:var(--muted)">${p.screens} screen${p.screens > 1 ? 's' : ''} · ${p.quality}${p.premium ? ' · Premium titles' : ''}</p>
+      <p style="color:var(--muted)">${p.screens} screen${p.screens > 1 ? 's' : ''} · ${p.quality}${p.premium ? ' · Premium titles' : ''} · ${p.downloads ? p.downloads + ' downloads' : 'no downloads'}</p>
       <button class="${state.plan === p.name ? 'ghost' : 'primary'} choose-plan" ${state.plan === p.name ? 'disabled' : ''}>${state.plan === p.name ? 'Current plan' : 'Choose ' + p.name}</button></div>`).join('');
-    document.querySelectorAll('.choose-plan').forEach(b => b.onclick = () => { state.plan = b.closest('.plan').dataset.plan; save(); renderAll(); $('plan-message').innerHTML = `<div class="alert success" role="alert">Plan changed to ${state.plan}.</div>`; });
+    document.querySelectorAll('.choose-plan').forEach(b => b.onclick = () => { state.plan = b.closest('.plan').dataset.plan; state.downloads = state.downloads.slice(0, downloadLimit()); save(); renderAll(); $('plan-message').innerHTML = `<div class="alert success" role="alert">Plan changed to ${state.plan}.</div>`; });
     $('plan-badge').textContent = 'Plan: ' + state.plan;
   }
-  function renderAll() { renderBrowse(); renderDetail(); renderMyList(); renderContinue(); renderPlans(); }
+  function renderAll() { renderBrowse(); renderDetail(); renderMyList(); renderContinue(); renderDownloads(); renderPlans(); }
   function showTab(tab) {
     document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
     document.querySelectorAll('main > section').forEach(s => { s.hidden = s.id !== tab; });
