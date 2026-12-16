@@ -340,6 +340,16 @@ const SCENARIOS = {
     "Logging in with wrong credentials shows an error",
     "Logout returns to the home page"
    ]
+  },
+  {
+   "feature": "Menu navigation and profile",
+   "scenarios": [
+    "A logged-in patient sees Home, History, Profile and Logout in the menu",
+    "A visitor sees only Home and Login in the menu",
+    "The profile page is still under construction",
+    "Going Home from the menu keeps the session, so Make Appointment opens the form directly",
+    "A fresh appointment form has the default values"
+   ]
   }
  ],
  "health-restassured-java": [
@@ -365,6 +375,18 @@ const SCENARIOS = {
     "A new patient is registered with an id",
     "Registering without a date of birth is rejected",
     "Calls without an API key are rejected"
+   ]
+  },
+  {
+   "feature": "Prescriptions",
+   "scenarios": [
+    "Prescribing for a booked appointment issues an active prescription valid for 30 days",
+    "Prescribing for a cancelled appointment is refused",
+    "Prescribing without a dosage is rejected",
+    "A patient's prescriptions are listed with their status",
+    "The last refill uses the prescription up",
+    "An unknown prescription returns 404",
+    "Prescriptions of an unknown patient return 404"
    ]
   }
  ],
@@ -394,6 +416,16 @@ const SCENARIOS = {
     "Logging in with the demo account opens the appointment form",
     "Logging in with wrong credentials shows an error",
     "Logout returns to the home page"
+   ]
+  },
+  {
+   "feature": "Menu navigation and profile",
+   "scenarios": [
+    "A logged-in patient sees Home, History, Profile and Logout in the menu",
+    "A visitor sees only Home and Login in the menu",
+    "The profile page is still under construction",
+    "Going Home from the menu keeps the session, so Make Appointment opens the form directly",
+    "A fresh appointment form has the default values"
    ]
   }
  ],
@@ -726,6 +758,17 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Front page",
+   "scenarios": [
+    "The page is branded with the hotel name",
+    "The navigation bar links to every section and the admin area",
+    "Every room card shows its type, description, features and a nightly price in pounds",
+    "The default availability search is a one-night stay from today",
+    "Checking availability for the default dates keeps every room bookable",
+    "The Admin link opens the admin login"
+   ]
+  },
+  {
    "feature": "Room listing",
    "scenarios": [
     "The home page lists rooms with a nightly price and a booking link",
@@ -763,6 +806,16 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Booking search filters",
+   "scenarios": [
+    "Filtering by first name finds only that booking",
+    "Filtering by first and last name together finds only that booking",
+    "Filtering by a last name nobody has returns an empty list",
+    "Filtering by check-in date includes bookings arriving after that date",
+    "A deleted booking no longer appears in the name filter"
+   ]
+  },
+  {
    "feature": "API health",
    "scenarios": [
     "The health endpoint reports the service is up"
@@ -796,6 +849,17 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Front page",
+   "scenarios": [
+    "The page is branded with the hotel name",
+    "The navigation bar links to every section and the admin area",
+    "Every room card shows its type, description, features and a nightly price in pounds",
+    "The default availability search is a one-night stay from today",
+    "Checking availability for the default dates keeps every room bookable",
+    "The Admin link opens the admin login"
+   ]
+  },
+  {
    "feature": "Room listing",
    "scenarios": [
     "The home page lists rooms with a nightly price and a booking link",
@@ -818,7 +882,8 @@ const SCENARIOS = {
    "scenarios": [
     "A Book now link whose locator no longer matches is healed and the booking opens",
     "Two broken contact-form locators are healed and the form still validates",
-    "A healed locator is cached and reused instead of being healed again"
+    "A healed locator is cached and reused instead of being healed again",
+    "The heal report lists every locator healed so far in the run with a fix suggestion"
    ]
   },
   {
@@ -860,7 +925,8 @@ const SCENARIOS = {
    "scenarios": [
     "A Book now link whose locator no longer matches is healed and the booking opens",
     "Two broken contact-form locators are healed or served from cache and the form still validates",
-    "A healed locator is cached and reused instead of being healed again"
+    "A healed locator is cached and reused instead of being healed again",
+    "The heal report lists every selector healed so far in the run with a fix suggestion"
    ]
   },
   {
@@ -893,7 +959,8 @@ const SCENARIOS = {
    "scenarios": [
     "A booking id read through a legacy path is healed from the intent",
     "Two legacy guest-name paths are healed and the values still match what was sent",
-    "A healed path is cached and reused instead of being healed again"
+    "A healed path is cached and reused instead of being healed again",
+    "The heal report lists every path healed so far in the run with a fix suggestion"
    ]
   },
   {
