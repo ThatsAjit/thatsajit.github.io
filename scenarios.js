@@ -295,6 +295,16 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Dashboard, directory and My Info",
+   "scenarios": [
+    "The dashboard shows the standard widgets",
+    "Quick Launch offers the leave and time shortcuts",
+    "The Leave List shortcut opens the leave list",
+    "The directory lists employees as cards",
+    "My Info opens the signed-in user's personal details"
+   ]
+  },
+  {
    "feature": "Login",
    "scenarios": [
     "Login page shows the demo account hint",
@@ -322,6 +332,17 @@ const SCENARIOS = {
     "A job title can be created and deleted",
     "A duplicate job title is rejected",
     "The administrator account is listed with the Admin role"
+   ]
+  },
+  {
+   "feature": "Emergency contacts and reference data",
+   "scenarios": [
+    "An emergency contact can be added to an employee",
+    "The emergency contacts of an employee are listed with a total",
+    "An emergency contact needs a name",
+    "Deleting an emergency contact empties the list",
+    "Employment statuses are listed with ids and names",
+    "Locations are listed with their city and country"
    ]
   },
   {
@@ -359,6 +380,16 @@ const SCENARIOS = {
     "User management lists system users",
     "The Admin account can be found by username",
     "Searching for an unknown username finds nothing"
+   ]
+  },
+  {
+   "feature": "Dashboard, directory and My Info",
+   "scenarios": [
+    "The dashboard shows the standard widgets",
+    "Quick Launch offers the leave and time shortcuts",
+    "The Leave List shortcut opens the leave list",
+    "The directory lists employees as cards",
+    "My Info opens the signed-in user's personal details"
    ]
   },
   {
@@ -518,6 +549,18 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Vehicle types and price plans",
+   "scenarios": [
+    "The home page offers insurance for four vehicle types",
+    "The motorcycle form asks for the model and cylinder capacity",
+    "The truck form asks for payload and total weight",
+    "A truck's payload must be between 1 and 1000",
+    "The camper form asks for payload, total weight and right hand drive",
+    "Going back to the vehicle step keeps the entered data",
+    "The price table compares the plans on claims discount and worldwide cover"
+   ]
+  },
+  {
    "feature": "Enter vehicle data",
    "scenarios": [
     "Make dropdown offers the supported manufacturers",
@@ -552,6 +595,20 @@ const SCENARIOS = {
     "Cancelling a policy changes its status",
     "Calls without an API key are rejected"
    ]
+  },
+  {
+   "feature": "Renewals and named drivers",
+   "scenarios": [
+    "A renewal offer is made for a policy nearing its end",
+    "A cancelled policy cannot be renewed",
+    "A renewal is not open while more than 60 days remain",
+    "Accepting the offer issues the next policy",
+    "An offer cannot be accepted twice",
+    "A named driver can be added to a policy",
+    "A named driver must be at least 18",
+    "The named drivers of a policy are listed",
+    "Drivers cannot be added to an unknown policy"
+   ]
   }
  ],
  "insurance-selenium-java": [
@@ -572,6 +629,18 @@ const SCENARIOS = {
     "Sending the quote with valid contact details succeeds",
     "Confirm password must match the password",
     "E-mail must be a valid address"
+   ]
+  },
+  {
+   "feature": "Vehicle types and price plans",
+   "scenarios": [
+    "The home page offers insurance for four vehicle types",
+    "The motorcycle form asks for the model and cylinder capacity",
+    "The truck form asks for payload and total weight",
+    "A truck's payload must be between 1 and 1000",
+    "The camper form asks for payload, total weight and right hand drive",
+    "Going back to the vehicle step keeps the entered data",
+    "The price table compares the plans on claims discount and worldwide cover"
    ]
   },
   {
