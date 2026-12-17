@@ -2,13 +2,13 @@
 // Add a row here when a new repository is pushed; the page groups and counts from this list.
 const REPOS = [
   // E-commerce
-  { name: 'ecommerce-selenium-java',      framework: 'sel', domain: 'E-commerce',          target: 'demoblaze.com',     scenarios: 13, description: 'Selenium + Java Cucumber BDD UI automation framework for the demoblaze.com demo store.' },
-  { name: 'ecommerce-playwright-dotnet',  framework: 'pw',  domain: 'E-commerce',          target: 'demoblaze.com',     scenarios: 13, description: 'Playwright + C# Reqnroll BDD UI automation framework for the demoblaze.com demo store.' },
-  { name: 'ecommerce-restassured-java',   framework: 'ra',  domain: 'E-commerce',          target: 'DummyJSON API',     scenarios: 16, description: 'REST Assured + Java Cucumber BDD API automation for the DummyJSON shop API: products, carts, JWT auth.' },
+  { name: 'ecommerce-selenium-java',      framework: 'sel', domain: 'E-commerce',          target: 'demoblaze.com',     scenarios: 20, description: 'Selenium + Java Cucumber BDD UI automation framework for the demoblaze.com demo store.' },
+  { name: 'ecommerce-playwright-dotnet',  framework: 'pw',  domain: 'E-commerce',          target: 'demoblaze.com',     scenarios: 20, description: 'Playwright + C# Reqnroll BDD UI automation framework for the demoblaze.com demo store.' },
+  { name: 'ecommerce-restassured-java',   framework: 'ra',  domain: 'E-commerce',          target: 'DummyJSON API',     scenarios: 23, description: 'REST Assured + Java Cucumber BDD API automation for the DummyJSON shop API: products, carts, JWT auth.' },
   // Banking
-  { name: 'banking-selenium-java',        framework: 'sel', domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 17, description: 'Selenium + Java Cucumber BDD UI automation framework for the XYZ Bank demo app.' },
-  { name: 'banking-playwright-dotnet',    framework: 'pw',  domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 17, description: 'Playwright + C# Reqnroll BDD UI automation framework for the XYZ Bank demo app.' },
-  { name: 'banking-restassured-java',     framework: 'ra',  domain: 'Banking',             target: 'WireMock stub',     scenarios: 13, description: 'REST Assured + Java Cucumber BDD API automation for a core banking API, run against an embedded WireMock stub.' },
+  { name: 'banking-selenium-java',        framework: 'sel', domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 22, description: 'Selenium + Java Cucumber BDD UI automation framework for the XYZ Bank demo app.' },
+  { name: 'banking-playwright-dotnet',    framework: 'pw',  domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 22, description: 'Playwright + C# Reqnroll BDD UI automation framework for the XYZ Bank demo app.' },
+  { name: 'banking-restassured-java',     framework: 'ra',  domain: 'Banking',             target: 'WireMock stub',     scenarios: 20, description: 'REST Assured + Java Cucumber BDD API automation for a core banking API, run against an embedded WireMock stub.' },
   // Healthcare
   { name: 'health-selenium-java',         framework: 'sel', domain: 'Healthcare',          target: 'CURA Healthcare',   scenarios: 17, description: 'Selenium + Java Cucumber BDD UI automation framework for the CURA Healthcare demo.' },
   { name: 'health-playwright-dotnet',     framework: 'pw',  domain: 'Healthcare',          target: 'CURA Healthcare',   scenarios: 17, description: 'Playwright + C# Reqnroll BDD UI automation framework for the CURA Healthcare demo.' },

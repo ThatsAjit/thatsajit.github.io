@@ -14,6 +14,16 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Account opening, currency and transaction history",
+   "scenarios": [
+    "An account opened in Pound shows that currency when the customer logs in",
+    "The customers list shows the newly opened account against the customer",
+    "Clicking the date header lists the newest transaction first",
+    "Going back from the transactions list keeps the balance",
+    "The Home button on the account page returns to the landing page"
+   ]
+  },
+  {
    "feature": "Customer login",
    "scenarios": [
     "Customer dropdown lists the five seed customers",
@@ -63,6 +73,18 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Standing orders",
+   "scenarios": [
+    "A monthly standing order is set up as active",
+    "A standing order with a zero amount is rejected",
+    "A standing order starting in the past is refused",
+    "An account's standing orders are listed",
+    "Cancelling a standing order marks it cancelled",
+    "Cancelling the same standing order twice is a conflict",
+    "An unknown standing order returns 404"
+   ]
+  },
+  {
    "feature": "Transaction history",
    "scenarios": [
     "The full statement lists every transaction",
@@ -80,6 +102,16 @@ const SCENARIOS = {
     "Transactions list shows a credit and a debit in order",
     "Reset clears the transaction history",
     "Deposits are tracked per account"
+   ]
+  },
+  {
+   "feature": "Account opening, currency and transaction history",
+   "scenarios": [
+    "An account opened in Pound shows that currency when the customer logs in",
+    "The customers list shows the newly opened account against the customer",
+    "Clicking the date header lists the newest transaction first",
+    "Going back from the transactions list keeps the balance",
+    "The Home button on the account page returns to the landing page"
    ]
   },
   {
@@ -110,6 +142,18 @@ const SCENARIOS = {
   }
  ],
  "ecommerce-playwright-dotnet": [
+  {
+   "feature": "Customer account and contact",
+   "scenarios": [
+    "Signing up a new user shows a success alert",
+    "Signing up with a username that is taken is rejected",
+    "Logging in greets the user and offers Log out",
+    "Logging in with the wrong password is rejected",
+    "Logging in as an unknown user is rejected",
+    "Logging out brings back the Log in link",
+    "The contact form thanks the sender"
+   ]
+  },
   {
    "feature": "Shopping cart",
    "scenarios": [
@@ -163,6 +207,17 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Customer directory",
+   "scenarios": [
+    "Listing customers pages through the directory",
+    "A customer can be fetched by id",
+    "Searching customers by name returns only matches",
+    "Customers can be filtered on a nested attribute",
+    "Adding a customer returns a new id and echoes the details",
+    "Fetching an unknown customer returns 404 with a message"
+   ]
+  },
+  {
    "feature": "Product administration",
    "scenarios": [
     "Adding a product returns a new id and echoes the product",
@@ -178,11 +233,24 @@ const SCENARIOS = {
     "Fetching an unknown product returns 404 with a message",
     "Search returns only matching products",
     "The category list includes the main shop categories",
-    "Products of a category all carry that category"
+    "Products of a category all carry that category",
+    "Products can be sorted by price ascending"
    ]
   }
  ],
  "ecommerce-selenium-java": [
+  {
+   "feature": "Customer account and contact",
+   "scenarios": [
+    "Signing up a new user shows a success alert",
+    "Signing up with a username that is taken is rejected",
+    "Logging in greets the user and offers Log out",
+    "Logging in with the wrong password is rejected",
+    "Logging in as an unknown user is rejected",
+    "Logging out brings back the Log in link",
+    "The contact form thanks the sender"
+   ]
+  },
   {
    "feature": "Shopping cart",
    "scenarios": [
