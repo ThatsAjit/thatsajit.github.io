@@ -424,6 +424,18 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Site content and form behaviour",
+   "scenarios": [
+    "The home page shows the clinic's name and tagline",
+    "The footer shows the clinic's contact details",
+    "The login page shows the demo account in read-only fields",
+    "Logging in with blank credentials shows the error",
+    "A failed submit keeps the chosen facility, program and comment",
+    "Focusing the visit date opens a date picker",
+    "The confirmation explains that the appointment has been booked"
+   ]
+  },
+  {
    "feature": "Appointment history",
    "scenarios": [
     "A fresh session has no appointment history",
@@ -446,7 +458,7 @@ const SCENARIOS = {
     "A logged-in patient sees Home, History, Profile and Logout in the menu",
     "A visitor sees only Home and Login in the menu",
     "The profile page is still under construction",
-    "Going Home from the menu keeps the session, so Make Appointment opens the form directly",
+    "Going Home from the menu keeps the session, so Make Appointment shows the form instead of the login",
     "A fresh appointment form has the default values"
    ]
   }
@@ -477,6 +489,18 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Lab orders",
+   "scenarios": [
+    "Ordering tests for a booked appointment creates a lab order",
+    "Ordering tests for a cancelled appointment is refused",
+    "Ordering without any test is rejected",
+    "A completed lab order carries its results with reference ranges",
+    "Results of an order still being processed are not available yet",
+    "A patient's lab orders are listed",
+    "An unknown lab order returns 404"
+   ]
+  },
+  {
    "feature": "Prescriptions",
    "scenarios": [
     "Prescribing for a booked appointment issues an active prescription valid for 30 days",
@@ -498,6 +522,18 @@ const SCENARIOS = {
     "Booking with only the required date keeps the defaults",
     "Visit date is required",
     "Go to Homepage returns to the home page after booking"
+   ]
+  },
+  {
+   "feature": "Site content and form behaviour",
+   "scenarios": [
+    "The home page shows the clinic's name and tagline",
+    "The footer shows the clinic's contact details",
+    "The login page shows the demo account in read-only fields",
+    "Logging in with blank credentials shows the error",
+    "A failed submit keeps the chosen facility, program and comment",
+    "Focusing the visit date opens a date picker",
+    "The confirmation explains that the appointment has been booked"
    ]
   },
   {
@@ -523,7 +559,7 @@ const SCENARIOS = {
     "A logged-in patient sees Home, History, Profile and Logout in the menu",
     "A visitor sees only Home and Login in the menu",
     "The profile page is still under construction",
-    "Going Home from the menu keeps the session, so Make Appointment opens the form directly",
+    "Going Home from the menu keeps the session, so Make Appointment shows the form instead of the login",
     "A fresh appointment form has the default values"
    ]
   }
@@ -665,6 +701,17 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Flight results and checkout details",
+   "scenarios": [
+    "The results headers name the searched cities and every route lists five flights",
+    "The flights are operated by four airlines",
+    "The purchase form pre-fills the card expiry and leaves Remember me unticked",
+    "The purchase form hints every text field with a placeholder",
+    "The confirmation JSON mirrors the confirmation table",
+    "The brand link on the confirmation page returns to the search page"
+   ]
+  },
+  {
    "feature": "Fares and the destination of the week",
    "scenarios": [
     "Every fare on the results page is a positive amount",
@@ -704,6 +751,18 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Returns",
+   "scenarios": [
+    "Requesting a return for a delivered shipment issues an RMA with a label",
+    "A return cannot be requested before the shipment is delivered",
+    "A return without a reason is rejected",
+    "A return is fetched by its RMA number",
+    "The warehouse receives a returned parcel only once",
+    "A return for an unknown shipment returns 404",
+    "An unknown RMA number returns 404"
+   ]
+  },
+  {
    "feature": "Shipments",
    "scenarios": [
     "Creating a shipment returns a tracking number",
@@ -725,6 +784,17 @@ const SCENARIOS = {
     "Completing the purchase form shows a confirmation",
     "Remember me can be ticked before purchase",
     "The demo accepts an empty purchase form"
+   ]
+  },
+  {
+   "feature": "Flight results and checkout details",
+   "scenarios": [
+    "The results headers name the searched cities and every route lists five flights",
+    "The flights are operated by four airlines",
+    "The purchase form pre-fills the card expiry and leaves Remember me unticked",
+    "The purchase form hints every text field with a placeholder",
+    "The confirmation JSON mirrors the confirmation table",
+    "The brand link on the confirmation page returns to the search page"
    ]
   },
   {
