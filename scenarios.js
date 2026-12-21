@@ -39,6 +39,17 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Account forms and new customers",
+   "scenarios": [
+    "The Open Account form offers three currencies",
+    "The Open Account form lists every seed customer",
+    "A new customer without an account is asked to open one",
+    "Withdrawing the whole balance leaves zero",
+    "The deposit and withdrawal forms label the amount field",
+    "An empty deposit is blocked by the form"
+   ]
+  },
+  {
    "feature": "Bank manager",
    "scenarios": [
     "Adding a customer shows a success alert with the new id",
@@ -58,6 +69,18 @@ const SCENARIOS = {
     "An unknown account returns 404 with an error code",
     "A customer's accounts are listed",
     "Calls without an API key are rejected"
+   ]
+  },
+  {
+   "feature": "Debit cards",
+   "scenarios": [
+    "A debit card is issued for an account",
+    "A card cannot be issued for an unknown account",
+    "A payment with an active card is approved",
+    "A frozen card declines payments",
+    "The daily limit can be changed within the maximum",
+    "A daily limit above the maximum is rejected",
+    "An unknown card returns 404"
    ]
   },
   {
@@ -127,6 +150,17 @@ const SCENARIOS = {
    "feature": "New customer end to end",
    "scenarios": [
     "A customer created by the manager can log in, deposit and see the transaction"
+   ]
+  },
+  {
+   "feature": "Account forms and new customers",
+   "scenarios": [
+    "The Open Account form offers three currencies",
+    "The Open Account form lists every seed customer",
+    "A new customer without an account is asked to open one",
+    "Withdrawing the whole balance leaves zero",
+    "The deposit and withdrawal forms label the amount field",
+    "An empty deposit is blocked by the form"
    ]
   },
   {
@@ -576,6 +610,18 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Form choices and step progress",
+   "scenarios": [
+    "The fuel type dropdown offers five fuels",
+    "The insurant step offers the occupations and hobbies",
+    "The product step offers damage cover, courtesy car and optional products",
+    "The insurance sum ranges from three to thirty-five million in nine steps",
+    "The merit rating runs from Super Bonus to Malus 17",
+    "A fresh form flags missing fields on the vehicle step",
+    "Valid vehicle data clears the vehicle step's missing-field count"
+   ]
+  },
+  {
    "feature": "Select a price option and send the quote",
    "scenarios": [
     "Any price option can be selected",
@@ -619,6 +665,18 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Premium payments",
+   "scenarios": [
+    "A monthly plan splits the premium into twelve equal instalments",
+    "A quarterly plan splits the premium into four instalments",
+    "An unsupported frequency is rejected",
+    "An instalment is paid once",
+    "An overdue instalment carries a late fee",
+    "A cancelled policy cannot get a payment plan",
+    "A payment plan for an unknown policy returns 404"
+   ]
+  },
+  {
    "feature": "Quotes and policies",
    "scenarios": [
     "A comprehensive quote for an experienced driver uses the base premium",
@@ -656,6 +714,18 @@ const SCENARIOS = {
     "Zip code must be digits",
     "Valid product data leads to the price options",
     "Start date must be more than one month in the future"
+   ]
+  },
+  {
+   "feature": "Form choices and step progress",
+   "scenarios": [
+    "The fuel type dropdown offers five fuels",
+    "The insurant step offers the occupations and hobbies",
+    "The product step offers damage cover, courtesy car and optional products",
+    "The insurance sum ranges from three to thirty-five million in nine steps",
+    "The merit rating runs from Super Bonus to Malus 17",
+    "A fresh form flags missing fields on the vehicle step",
+    "Valid vehicle data clears the vehicle step's missing-field count"
    ]
   },
   {

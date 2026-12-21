@@ -6,9 +6,9 @@ const REPOS = [
   { name: 'ecommerce-playwright-dotnet',  framework: 'pw',  domain: 'E-commerce',          target: 'demoblaze.com',     scenarios: 20, description: 'Playwright + C# Reqnroll BDD UI automation framework for the demoblaze.com demo store.' },
   { name: 'ecommerce-restassured-java',   framework: 'ra',  domain: 'E-commerce',          target: 'DummyJSON API',     scenarios: 23, description: 'REST Assured + Java Cucumber BDD API automation for the DummyJSON shop API: products, carts, JWT auth.' },
   // Banking
-  { name: 'banking-selenium-java',        framework: 'sel', domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 22, description: 'Selenium + Java Cucumber BDD UI automation framework for the XYZ Bank demo app.' },
-  { name: 'banking-playwright-dotnet',    framework: 'pw',  domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 22, description: 'Playwright + C# Reqnroll BDD UI automation framework for the XYZ Bank demo app.' },
-  { name: 'banking-restassured-java',     framework: 'ra',  domain: 'Banking',             target: 'WireMock stub',     scenarios: 20, description: 'REST Assured + Java Cucumber BDD API automation for a core banking API, run against an embedded WireMock stub.' },
+  { name: 'banking-selenium-java',        framework: 'sel', domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 28, description: 'Selenium + Java Cucumber BDD UI automation framework for the XYZ Bank demo app.' },
+  { name: 'banking-playwright-dotnet',    framework: 'pw',  domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 28, description: 'Playwright + C# Reqnroll BDD UI automation framework for the XYZ Bank demo app.' },
+  { name: 'banking-restassured-java',     framework: 'ra',  domain: 'Banking',             target: 'WireMock stub',     scenarios: 27, description: 'REST Assured + Java Cucumber BDD API automation for a core banking API, run against an embedded WireMock stub.' },
   // Healthcare
   { name: 'health-selenium-java',         framework: 'sel', domain: 'Healthcare',          target: 'CURA Healthcare',   scenarios: 24, description: 'Selenium + Java Cucumber BDD UI automation framework for the CURA Healthcare demo.' },
   { name: 'health-playwright-dotnet',     framework: 'pw',  domain: 'Healthcare',          target: 'CURA Healthcare',   scenarios: 24, description: 'Playwright + C# Reqnroll BDD UI automation framework for the CURA Healthcare demo.' },
@@ -18,9 +18,9 @@ const REPOS = [
   { name: 'logistics-playwright-dotnet',  framework: 'pw',  domain: 'Logistics',           target: 'BlazeDemo',         scenarios: 19,  description: 'Playwright + C# Reqnroll BDD UI automation framework for the BlazeDemo flight booking demo.' },
   { name: 'logistics-restassured-java',   framework: 'ra',  domain: 'Logistics',           target: 'WireMock stub',     scenarios: 23, description: 'REST Assured + Java Cucumber BDD API automation for a freight shipments API, run against an embedded WireMock stub.' },
   // Insurance
-  { name: 'insurance-selenium-java',      framework: 'sel', domain: 'Insurance',           target: 'Tricentis demo',    scenarios: 20, description: 'Selenium + Java Cucumber BDD UI automation framework for the Tricentis vehicle insurance demo.' },
-  { name: 'insurance-playwright-dotnet',  framework: 'pw',  domain: 'Insurance',           target: 'Tricentis demo',    scenarios: 20, description: 'Playwright + C# Reqnroll BDD UI automation framework for the Tricentis vehicle insurance demo.' },
-  { name: 'insurance-restassured-java',   framework: 'ra',  domain: 'Insurance',           target: 'WireMock stub',     scenarios: 24, description: 'REST Assured + Java Cucumber BDD API automation for a motor insurance quotes, policies and claims API, run against an embedded WireMock stub.' },
+  { name: 'insurance-selenium-java',      framework: 'sel', domain: 'Insurance',           target: 'Tricentis demo',    scenarios: 27, description: 'Selenium + Java Cucumber BDD UI automation framework for the Tricentis vehicle insurance demo.' },
+  { name: 'insurance-playwright-dotnet',  framework: 'pw',  domain: 'Insurance',           target: 'Tricentis demo',    scenarios: 27, description: 'Playwright + C# Reqnroll BDD UI automation framework for the Tricentis vehicle insurance demo.' },
+  { name: 'insurance-restassured-java',   framework: 'ra',  domain: 'Insurance',           target: 'WireMock stub',     scenarios: 31, description: 'REST Assured + Java Cucumber BDD API automation for a motor insurance quotes, policies and claims API, run against an embedded WireMock stub.' },
   // Enterprise / CRM
   { name: 'enterprise-selenium-java',     framework: 'sel', domain: 'Enterprise / CRM',    target: 'OrangeHRM',         scenarios: 17, description: 'Selenium + Java Cucumber BDD UI automation framework for the OrangeHRM enterprise HR demo.' },
   { name: 'enterprise-playwright-dotnet', framework: 'pw',  domain: 'Enterprise / CRM',    target: 'OrangeHRM',         scenarios: 17, description: 'Playwright + C# Reqnroll BDD UI automation framework for the OrangeHRM enterprise HR demo.' },
