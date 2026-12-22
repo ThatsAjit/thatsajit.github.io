@@ -2,9 +2,9 @@
 // Add a row here when a new repository is pushed; the page groups and counts from this list.
 const REPOS = [
   // E-commerce
-  { name: 'ecommerce-selenium-java',      framework: 'sel', domain: 'E-commerce',          target: 'demoblaze.com',     scenarios: 20, description: 'Selenium + Java Cucumber BDD UI automation framework for the demoblaze.com demo store.' },
-  { name: 'ecommerce-playwright-dotnet',  framework: 'pw',  domain: 'E-commerce',          target: 'demoblaze.com',     scenarios: 20, description: 'Playwright + C# Reqnroll BDD UI automation framework for the demoblaze.com demo store.' },
-  { name: 'ecommerce-restassured-java',   framework: 'ra',  domain: 'E-commerce',          target: 'DummyJSON API',     scenarios: 23, description: 'REST Assured + Java Cucumber BDD API automation for the DummyJSON shop API: products, carts, JWT auth.' },
+  { name: 'ecommerce-selenium-java',      framework: 'sel', domain: 'E-commerce',          target: 'demoblaze.com',     scenarios: 27, description: 'Selenium + Java Cucumber BDD UI automation framework for the demoblaze.com demo store.' },
+  { name: 'ecommerce-playwright-dotnet',  framework: 'pw',  domain: 'E-commerce',          target: 'demoblaze.com',     scenarios: 27, description: 'Playwright + C# Reqnroll BDD UI automation framework for the demoblaze.com demo store.' },
+  { name: 'ecommerce-restassured-java',   framework: 'ra',  domain: 'E-commerce',          target: 'DummyJSON API',     scenarios: 31, description: 'REST Assured + Java Cucumber BDD API automation for the DummyJSON shop API: products, carts, JWT auth.' },
   // Banking
   { name: 'banking-selenium-java',        framework: 'sel', domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 28, description: 'Selenium + Java Cucumber BDD UI automation framework for the XYZ Bank demo app.' },
   { name: 'banking-playwright-dotnet',    framework: 'pw',  domain: 'Banking',             target: 'XYZ Bank demo',     scenarios: 28, description: 'Playwright + C# Reqnroll BDD UI automation framework for the XYZ Bank demo app.' },
@@ -30,9 +30,9 @@ const REPOS = [
   { name: 'mobile-playwright-dotnet',     framework: 'pw',  domain: 'Mobile services',     target: 'OpenCart (mobile)', scenarios: 16, description: 'Playwright + C# Reqnroll BDD UI automation with device emulation for a responsive OpenCart demo store.' },
   { name: 'mobile-restassured-java',      framework: 'ra',  domain: 'Mobile services',     target: 'WireMock stub',     scenarios: 19, description: 'REST Assured + Java Cucumber BDD API automation for a mobile operator API: subscribers, plans, top-ups, SIM activation, run against an embedded WireMock stub.' },
   // Reservation systems
-  { name: 'reservation-selenium-java',    framework: 'sel', domain: 'Reservation systems', target: 'Restful Booker',    scenarios: 18, description: 'Selenium + Java Cucumber BDD UI automation for the Restful Booker hotel reservation demo.' },
-  { name: 'reservation-playwright-dotnet',framework: 'pw',  domain: 'Reservation systems', target: 'Restful Booker',    scenarios: 18, description: 'Playwright + C# Reqnroll BDD UI automation for the Restful Booker hotel reservation demo.' },
-  { name: 'reservation-restassured-java', framework: 'ra',  domain: 'Reservation systems', target: 'Restful Booker API',scenarios: 19, description: 'REST Assured + Java Cucumber BDD API automation for the Restful Booker hotel booking API.' },
+  { name: 'reservation-selenium-java',    framework: 'sel', domain: 'Reservation systems', target: 'Restful Booker',    scenarios: 24, description: 'Selenium + Java Cucumber BDD UI automation for the Restful Booker hotel reservation demo.' },
+  { name: 'reservation-playwright-dotnet',framework: 'pw',  domain: 'Reservation systems', target: 'Restful Booker',    scenarios: 24, description: 'Playwright + C# Reqnroll BDD UI automation for the Restful Booker hotel reservation demo.' },
+  { name: 'reservation-restassured-java', framework: 'ra',  domain: 'Reservation systems', target: 'Restful Booker API',scenarios: 26, description: 'REST Assured + Java Cucumber BDD API automation for the Restful Booker hotel booking API.' },
   // AI-assisted (built on the reservation Selenium framework)
   { name: 'ai-assisted-selenium-java',   framework: 'ai',  domain: 'Reservation systems', target: 'Restful Booker + Claude', scenarios: 16, description: 'AI-assisted Selenium + Java Cucumber BDD framework: self-healing locators, failure triage and scenario drafting with Claude (Anthropic SDK), with a heuristic offline mode so CI stays green without a key.' },
   { name: 'ai-assisted-playwright-dotnet', framework: 'aipw', domain: 'Reservation systems', target: 'Restful Booker + Claude', scenarios: 16, description: 'AI-assisted Playwright + C# Reqnroll BDD framework: self-healing locators, failure triage and scenario drafting with Claude (Anthropic C# SDK), with a heuristic offline mode so CI stays green without a key.' },

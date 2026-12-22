@@ -220,6 +220,18 @@ const SCENARIOS = {
     "Product page shows the same name and price as the catalog card",
     "Adding a product shows a confirmation alert"
    ]
+  },
+  {
+   "feature": "Store front",
+   "scenarios": [
+    "The category menu lists phones, laptops and monitors",
+    "The carousel rotates through three slides",
+    "A visitor sees the full navigation bar",
+    "The footer shows the shop's story and contact details",
+    "The About us link opens the video modal",
+    "An empty cart still shows its column headings",
+    "The Home link leads from a product back to the catalog"
+   ]
   }
  ],
  "ecommerce-restassured-java": [
@@ -230,6 +242,19 @@ const SCENARIOS = {
     "Logging in with a wrong password is rejected",
     "The profile endpoint returns the logged-in user",
     "The profile endpoint rejects anonymous calls"
+   ]
+  },
+  {
+   "feature": "Cart changes and product details",
+   "scenarios": [
+    "Listing carts pages through them",
+    "Merging products into a cart keeps what was already there",
+    "Replacing a cart's products leaves only the new ones",
+    "Deleting a cart marks it as deleted",
+    "Fetching an unknown cart returns 404 with a message",
+    "Selecting fields returns only those fields and the id",
+    "Products sorted by rating come highest first",
+    "A product carries its reviews and shipping terms"
    ]
   },
   {
@@ -316,6 +341,18 @@ const SCENARIOS = {
    "scenarios": [
     "Product page shows the same name and price as the catalog card",
     "Adding a product shows a confirmation alert"
+   ]
+  },
+  {
+   "feature": "Store front",
+   "scenarios": [
+    "The category menu lists phones, laptops and monitors",
+    "The carousel rotates through three slides",
+    "A visitor sees the full navigation bar",
+    "The footer shows the shop's story and contact details",
+    "The About us link opens the video modal",
+    "An empty cart still shows its column headings",
+    "The Home link leads from a product back to the catalog"
    ]
   }
  ],
@@ -1046,6 +1083,17 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Hotel information and admin tools",
+   "scenarios": [
+    "The location section lists the hotel's contact details and directions",
+    "The footer links to every section and the admin panel",
+    "The front page shows the contact details set on the branding page",
+    "The room form offers five room types",
+    "The report calendar opens on the current month and moves a month at a time",
+    "A message sent from the front page reaches the admin inbox"
+   ]
+  },
+  {
    "feature": "Room listing",
    "scenarios": [
     "The home page lists rooms with a nightly price and a booking link",
@@ -1093,6 +1141,18 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "XML bookings and Basic authentication",
+   "scenarios": [
+    "A booking can be read as XML",
+    "A booking can be created from an XML body",
+    "A partial update with Basic authentication changes the booking",
+    "Basic authentication with wrong credentials is forbidden",
+    "Deleting with Basic authentication removes the booking",
+    "A media type the API cannot produce is refused",
+    "A booking created without additional needs leaves the field out"
+   ]
+  },
+  {
    "feature": "API health",
    "scenarios": [
     "The health endpoint reports the service is up"
@@ -1134,6 +1194,17 @@ const SCENARIOS = {
     "The default availability search is a one-night stay from today",
     "Checking availability for the default dates keeps every room bookable",
     "The Admin link opens the admin login"
+   ]
+  },
+  {
+   "feature": "Hotel information and admin tools",
+   "scenarios": [
+    "The location section lists the hotel's contact details and directions",
+    "The footer links to every section and the admin panel",
+    "The front page shows the contact details set on the branding page",
+    "The room form offers five room types",
+    "The report calendar opens on the current month and moves a month at a time",
+    "A message sent from the front page reaches the admin inbox"
    ]
   },
   {
