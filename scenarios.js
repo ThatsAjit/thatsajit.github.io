@@ -1363,6 +1363,18 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Inventory totals, hints and housekeeping",
+   "scenarios": [
+    "The inventory summary totals the seeded stock",
+    "Dispensing lowers the units and the stock value",
+    "Adding a drug raises every total",
+    "The dispense form hints the stock and whether a prescription is needed",
+    "A fresh log says nothing has been dispensed",
+    "Resetting the demo data restores the seeded stock",
+    "A past expiry and a negative price are both rejected"
+   ]
+  },
+  {
    "feature": "Dispensing",
    "scenarios": [
     "Dispensing an over-the-counter drug reduces its stock and is logged",
@@ -1417,6 +1429,19 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Plan comparison and title details",
+   "scenarios": [
+    "The plans compare price, screens, picture quality and downloads",
+    "Only the current plan's button is disabled",
+    "A movie's details show its year, genre, age rating, plan, cast and running time",
+    "A series' details show the episode length and count",
+    "Catalogue cards summarise type, genre, year, rating and age",
+    "Sorting by title lists the catalogue from A to Z",
+    "Moving the position slider shows the percentage before saving",
+    "Resetting the demo restores the Basic plan and an empty My List"
+   ]
+  },
+  {
    "feature": "Offline downloads",
    "scenarios": [
     "Downloads are not available on the Basic plan",
@@ -1457,6 +1482,18 @@ const SCENARIOS = {
    "scenarios": [
     "Low stock and expiring drugs are listed with a badge count",
     "Dispensing a drug below its reorder level adds it to the low stock list"
+   ]
+  },
+  {
+   "feature": "Inventory totals, hints and housekeeping",
+   "scenarios": [
+    "The inventory summary totals the seeded stock",
+    "Dispensing lowers the units and the stock value",
+    "Adding a drug raises every total",
+    "The dispense form hints the stock and whether a prescription is needed",
+    "A fresh log says nothing has been dispensed",
+    "Resetting the demo data restores the seeded stock",
+    "A past expiry and a negative price are both rejected"
    ]
   },
   {
@@ -1511,6 +1548,19 @@ const SCENARIOS = {
     "A search with no matches shows an empty message",
     "Opening a title shows its details",
     "The kids profile only shows titles rated for all ages"
+   ]
+  },
+  {
+   "feature": "Plan comparison and title details",
+   "scenarios": [
+    "The plans compare price, screens, picture quality and downloads",
+    "Only the current plan's button is disabled",
+    "A movie's details show its year, genre, age rating, plan, cast and running time",
+    "A series' details show the episode length and count",
+    "Catalogue cards summarise type, genre, year, rating and age",
+    "Sorting by title lists the catalogue from A to Z",
+    "Moving the position slider shows the percentage before saving",
+    "Resetting the demo restores the Basic plan and an empty My List"
    ]
   },
   {
@@ -1578,6 +1628,19 @@ const SCENARIOS = {
     "Searching the NDC directory by generic name returns that ingredient",
     "An unknown product NDC returns 404"
    ]
+  },
+  {
+   "feature": "Drug recalls",
+   "scenarios": [
+    "Class I recalls are all Class I and carry a recall number",
+    "Recalls can be counted by classification",
+    "Recalls can be counted by status",
+    "Recalls reported in a date window fall inside it",
+    "Classification and status filters combine",
+    "The newest recalls come first when sorted by report date",
+    "A recall can be fetched by its recall number",
+    "A recalling firm with no recalls returns 404"
+   ]
   }
  ],
  "ott-restassured-java": [
@@ -1605,6 +1668,19 @@ const SCENARIOS = {
     "A series lists its seasons",
     "Episodes of an unknown show return 404",
     "Today's schedule lists broadcasts with their shows"
+   ]
+  },
+  {
+   "feature": "Show lookups and extra show data",
+   "scenarios": [
+    "A show can be looked up by its IMDb id",
+    "A show can be looked up by its TheTVDB id",
+    "An unknown IMDb id returns 404",
+    "Alternative titles name the country they are used in",
+    "The crew names the show's creators",
+    "Every show image has an original resolution",
+    "An episode can be fetched by season and number",
+    "Episodes and cast can be embedded in the show itself"
    ]
   },
   {
