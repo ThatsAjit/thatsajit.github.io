@@ -154,6 +154,21 @@
   .tag b{color:var(--text);font-weight:600}
   .lead{color:var(--muted);max-width:600px;font-size:1.05rem;margin:0 0 28px}
   .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+  .proof{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+  .proof a{display:flex;flex-direction:column;gap:2px;min-width:104px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--muted);font-size:.78rem;text-align:left;transition:.15s}
+  .proof a:hover{border-color:var(--accent)}
+  .proof b{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;color:var(--accent2);line-height:1.1}
+  .proof b.ok{color:#3fb950}
+  .ci-note{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 12px;margin:0 0 18px;background:var(--panel)}
+  .ci-note i{width:8px;height:8px;border-radius:50%;background:#3fb950;box-shadow:0 0 10px #3fb950;flex:none}
+  .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:28px 0}
+  .offer .when{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+  .offer ul{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem;display:grid;gap:6px}
+  .offer .btn{margin-top:auto;align-self:flex-start}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0 0 28px;padding:0;list-style:none;counter-reset:step}
+  .steps li{counter-increment:step;color:var(--muted);font-size:.92rem;padding-left:44px;position:relative}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--accent);color:var(--accent2);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .steps li b{display:block;color:var(--text)}
   .social{display:flex;gap:16px}
   .social a{display:inline-flex;width:42px;height:42px;border:1px solid var(--border);border-radius:12px;align-items:center;justify-content:center;background:var(--panel);color:var(--text)}
   .social a:hover{border-color:var(--accent)}
@@ -228,7 +243,7 @@
   /* contact */
   .contact{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   footer{padding:28px 0;color:var(--muted);font-size:.85rem}
-  @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;text-align:center;min-height:auto}.photo{order:-1}.lead{margin-inline:auto}.cta,.social{justify-content:center}
+  @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;text-align:center;min-height:auto}.proof{justify-content:center}.photo{order:-1}.lead{margin-inline:auto}.cta,.social{justify-content:center}
     .about{grid-template-columns:1fr}.job{grid-template-columns:1fr}.links{display:none}}
   @media (max-width:600px){.wrap{padding:0 16px}.skills{grid-template-columns:1fr}select{margin-left:0;width:100%}.tabs{position:static}}
 </style>
@@ -239,7 +254,7 @@
 <div class="nav"><div class="wrap">
   <div class="logo">A<span>H</span></div>
   <nav class="links">
-    <a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#hire">Hire me</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn small primary" href="https://www.linkedin.com/in/thatsajit" target="_blank" rel="noopener">Let's Talk →</a>
 </div></div>
@@ -250,13 +265,18 @@
   <div>
     <span class="pill" data-reveal><span class="dot"></span> Senior QA Automation Engineer · SDET · Senior Quality Analyst</span>
     <h1 data-reveal>Ajit <span>Hazari</span></h1>
-    <p class="tag" data-reveal><b>Test.</b> Automate. <b>Ship with confidence.</b></p>
-    <p class="lead" data-reveal>8+ years in manual testing, test automation, API testing and accessibility across Banking, Finance, Logistics, E-commerce, Healthcare and Government SaaS.
-       I design BDD automation frameworks in Selenium + Java, Playwright + C# and REST Assured, wire them into CI/CD, and lead a team of 7 QA engineers on a US county property tax and CAMA platform.</p>
+    <p class="tag" data-reveal>I build <b>test automation</b> that catches bugs <b>before your customers do.</b></p>
+    <p class="lead" data-reveal>8+ years across Banking, Finance, Logistics, E-commerce, Healthcare and Government SaaS. I design BDD frameworks in Selenium + Java, Playwright + C# and REST Assured, wire them into CI/CD, and lead a team of 7 QA engineers.</p>
+    <div class="proof" data-reveal>
+      <a href="#experience"><b>8+</b><span>years in QA</span></a>
+      <a href="#work"><b id="proof-tests">–</b><span>automated tests</span></a>
+      <a href="#work"><b id="proof-repos">–</b><span>frameworks</span></a>
+      <a href="#work"><b class="ok">CI</b><span>runs on every push</span></a>
+    </div>
     <div class="cta" data-reveal>
-      <a class="btn primary" href="#work">View My Work →</a>
-      <a class="btn" href="assets/Ajit_Hazari_Resume.pdf" download="Ajit_Hazari_Resume.pdf">Download CV ⤓</a>
-      <a class="btn" href="https://github.com/ThatsAjit" target="_blank" rel="noopener">GitHub Profile</a>
+      <a class="btn primary" href="#hire">Hire me →</a>
+      <a class="btn" href="assets/Ajit_Hazari_Resume.pdf" download="Ajit_Hazari_Resume.pdf">Download resume ⤓</a>
+      <a class="btn" href="#work">View my work</a>
     </div>
     <div class="social" data-reveal>
       <a href="https://github.com/ThatsAjit" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
@@ -273,9 +293,10 @@
   <div class="stats">
     <div class="stat" data-reveal><b id="stat-repos">24</b><span>Framework repositories</span></div>
     <div class="stat" data-reveal><b>4</b><span>Framework types</span></div>
-    <div class="stat" data-reveal><b>8</b><span>Business domains</span></div>
+    <div class="stat" data-reveal><b id="stat-domains">10</b><span>Business domains</span></div>
     <div class="stat" data-reveal><b id="stat-scenarios">–</b><span>Automated test cases (Gherkin scenarios)</span></div>
   </div>
+  <p class="ci-note" data-reveal><i></i>The CI badge on every card is live from GitHub Actions: it shows that repository's latest run right now.</p>
   <div class="tabs" id="tabs">
     <button class="tab active" data-filter="all">All Projects</button>
     <button class="tab" data-filter="ui">Web Testing</button>
@@ -402,14 +423,40 @@
   </div>
 </div></section>
 
+<section id="hire"><div class="wrap">
+  <span class="eyebrow" data-reveal>Work with me</span>
+  <h2 data-reveal>Fixed-scope <span>QA automation.</span></h2>
+  <p class="sub" data-reveal>Available for freelance and remote contract work alongside senior QA roles. Three ways to start, each with a clear scope and something working at the end. Durations are typical and are agreed before work begins.</p>
+  <div class="offers" data-reveal-group>
+    <article class="card offer"><span class="when">Typically 2 weeks</span><h3>Automation starter</h3>
+      <p>For teams still regression testing by hand.</p>
+      <ul><li>BDD framework in Selenium + Java or Playwright + C#</li><li>Around 30 automated scenarios on your most important user flows</li><li>CI pipeline that runs on every push, with a report</li><li>Handover notes so your team can add tests</li></ul>
+      <a class="btn small" href="#contact">Start here →</a></article>
+    <article class="card offer"><span class="when">Typically 1 to 2 weeks</span><h3>API test suite</h3>
+      <p>For backends that ship without a safety net.</p>
+      <ul><li>REST Assured suite covering your key endpoints</li><li>Happy paths, validation errors and status codes</li><li>Response schema checks to catch contract breaks</li><li>Runs in CI in minutes, no browser needed</li></ul>
+      <a class="btn small" href="#contact">Start here →</a></article>
+    <article class="card offer"><span class="when">Typically 1 week</span><h3>Flaky suite rescue</h3>
+      <p>For suites nobody trusts any more.</p>
+      <ul><li>Review of your existing tests and pipeline</li><li>Root cause and fix for the worst flaky tests</li><li>Stable waits, clean test data, faster runs</li><li>Written findings with what to fix next</li></ul>
+      <a class="btn small" href="#contact">Start here →</a></article>
+  </div>
+  <ol class="steps" data-reveal>
+    <li><b>Short call</b>You show me the product and what hurts.</li>
+    <li><b>Fixed scope</b>We agree what gets built and by when.</li>
+    <li><b>Weekly demo</b>You see tests running, not status reports.</li>
+    <li><b>Handover</b>Code in your repository, documented.</li>
+  </ol>
+</div></section>
+
 <section id="contact"><div class="wrap">
   <span class="eyebrow" data-reveal>Contact</span>
   <h2 data-reveal>Let's <span>talk.</span></h2>
-  <p class="sub" data-reveal>Based in Gurugram, India. Open to senior QA automation, SDET and QA leadership roles.</p>
+  <p class="sub" data-reveal>Based in Gurugram, India (IST, UTC+5:30). Open to senior QA automation, SDET and QA leadership roles, and to freelance and remote contract work. The quickest way to reach me is a LinkedIn message.</p>
   <div class="contact" data-reveal>
-    <a class="btn primary" href="https://www.linkedin.com/in/thatsajit" target="_blank" rel="noopener">LinkedIn: in/thatsajit</a>
+    <a class="btn primary" href="https://www.linkedin.com/in/thatsajit" target="_blank" rel="noopener">Message me on LinkedIn →</a>
     <a class="btn" href="https://github.com/ThatsAjit" target="_blank" rel="noopener">GitHub: ThatsAjit</a>
-    <a class="btn" href="assets/Ajit_Hazari_Resume.pdf" download="Ajit_Hazari_Resume.pdf">Download CV (PDF)</a>
+    <a class="btn" href="assets/Ajit_Hazari_Resume.pdf" download="Ajit_Hazari_Resume.pdf">Download resume (PDF)</a>
   </div>
 </div></section>
 
@@ -440,6 +487,9 @@
   const scen = typeof SCENARIOS !== 'undefined' ? SCENARIOS : {};
   const count = r => (scen[r.name] || []).reduce((n, f) => n + f.scenarios.length, 0) || r.scenarios || 0;
   document.getElementById('stat-repos').textContent = REPOS.length;
+  document.getElementById('stat-domains').textContent = new Set(REPOS.map(r => r.domain)).size;
+  document.getElementById('proof-repos').textContent = REPOS.length;
+  document.getElementById('proof-tests').textContent = REPOS.reduce((n, r) => n + count(r), 0);
   document.getElementById('stat-scenarios').textContent = REPOS.reduce((n, r) => n + count(r), 0);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const matches = (r, k) => { const f = FRAMEWORK[r.framework]; return (k === 'all' || k === f.kind || k === r.framework || (k === 'ai' && (f.ai || r.ai))) && (!domain || r.domain === domain); };
