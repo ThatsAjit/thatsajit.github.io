@@ -729,7 +729,11 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const toggle = () => top.classList.toggle('show', scrollY > 500);
   addEventListener('scroll', toggle, { passive: true }); toggle();
-  top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+  top.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    // Drop a leftover #section from the address so a reload or a shared link opens at the top.
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
 })();
 </script>
 </body>
