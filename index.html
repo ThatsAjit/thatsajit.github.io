@@ -546,7 +546,7 @@
 })();
 </script>
 <script>
-// Spoken introduction (about 38 seconds). Plays the RECORDING file when one is set (a recording in
+// Spoken introduction (about 33 seconds). Plays the RECORDING file when one is set (a recording in
 // Ajit's own voice); otherwise the browser reads the same text aloud. Browsers only allow sound after the
 // visitor has interacted with the page, so it starts on load where permitted and otherwise on the first
 // click, tap or key press. It starts on every visit and the button stops or replays it.
@@ -656,7 +656,7 @@
   }
 
   // To use a recording in Ajit's own voice, add the file to assets/ and put its path in RECORDING.
-  const RECORDING = 'assets/intro.mp3';
+  const RECORDING = 'assets/intro.mp3?v=2';
   if (RECORDING) {
     audio = new Audio(RECORDING); audio.preload = 'auto'; audio.onended = () => show(false);
     // If this browser cannot play the file, fall back to the browser's own voice.
