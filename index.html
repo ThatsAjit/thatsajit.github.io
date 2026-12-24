@@ -547,7 +547,7 @@
 // Spoken introduction (about 38 seconds). Plays the RECORDING file when one is set (a recording in
 // Ajit's own voice); otherwise the browser reads the same text aloud. Browsers only allow sound after the
 // visitor has interacted with the page, so it starts on load where permitted and otherwise on the first
-// click, tap or key press. It plays once per visit and the button stops or replays it.
+// click, tap or key press. It starts on every visit and the button stops or replays it.
 (function () {
   const TEXT = [
     "Hi, I'm Ajit Hazari, a Senior QA Automation Engineer with over eight years in test automation, A P I testing and accessibility.",
@@ -560,9 +560,10 @@
   const btn = document.getElementById('intro-btn'), label = document.getElementById('intro-label');
   const synth = window.speechSynthesis;
   let audio = null, playing = false, queue = 0;
-  const KEY = 'introPlayed';
-  const played = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
-  const markPlayed = () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} };
+  // Kept in memory only, so the intro starts again on every visit and every reload.
+  let wasPlayed = false;
+  const played = () => wasPlayed;
+  const markPlayed = () => { wasPlayed = true; };
 
   function show(state) {
     playing = state;
