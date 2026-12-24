@@ -393,6 +393,18 @@ const SCENARIOS = {
     "Searching for an unknown employee id finds nothing",
     "First and last name are required to add an employee"
    ]
+  },
+  {
+   "feature": "User menu, menu search and protected screens",
+   "scenarios": [
+    "The user menu offers four actions",
+    "About shows the company and version details",
+    "Support points to the help e-mail address",
+    "Change Password opens the form for the signed-in user",
+    "A confirmation that differs from the new password is flagged",
+    "Searching the main menu narrows it to the matching modules",
+    "Maintenance asks for the administrator password again"
+   ]
   }
  ],
  "enterprise-restassured-java": [
@@ -433,6 +445,19 @@ const SCENARIOS = {
     "Personal details can be read and updated",
     "Deleting an employee removes the record",
     "An unknown employee number is reported as an invalid parameter"
+   ]
+  },
+  {
+   "feature": "Qualifications and organisation structure",
+   "scenarios": [
+    "Skills are listed a page at a time with a total",
+    "A skill can be created, renamed and deleted",
+    "A duplicate skill name is rejected",
+    "A skill needs a name",
+    "An unknown skill is reported as not found",
+    "Nationalities are paged in alphabetical order",
+    "The <catalogue> catalogue is listed with ids and names",
+    "Sub units form a tree under one root"
    ]
   },
   {
@@ -480,6 +505,18 @@ const SCENARIOS = {
     "A newly added employee can be found by employee id",
     "Searching for an unknown employee id finds nothing",
     "First and last name are required to add an employee"
+   ]
+  },
+  {
+   "feature": "User menu, menu search and protected screens",
+   "scenarios": [
+    "The user menu offers four actions",
+    "About shows the company and version details",
+    "Support points to the help e-mail address",
+    "Change Password opens the form for the signed-in user",
+    "A confirmation that differs from the new password is flagged",
+    "Searching the main menu narrows it to the matching modules",
+    "Maintenance asks for the administrator password again"
    ]
   }
  ],
@@ -942,6 +979,19 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Category listing on a phone",
+   "scenarios": [
+    "The category offers nine sort orders",
+    "Sorting by price lists the dearest phone first",
+    "Sorting by name from Z to A keeps the choice selected",
+    "The page size can be 20, 25, 50, 75 or 100",
+    "The listing reports how many products it shows",
+    "The list and grid buttons are hidden on a phone",
+    "The footer groups its links under four headings",
+    "The footer leads to the About Us page"
+   ]
+  },
+  {
    "feature": "Mobile navigation",
    "scenarios": [
     "The store opens in a phone viewport with a collapsed menu",
@@ -967,6 +1017,19 @@ const SCENARIOS = {
   }
  ],
  "mobile-restassured-java": [
+  {
+   "feature": "Bills and data add-ons",
+   "scenarios": [
+    "The latest bill itemises the charges and is due in ten days",
+    "An unknown subscriber has no bill",
+    "A bill is paid in full once",
+    "A part payment is refused",
+    "An unknown bill cannot be paid",
+    "The add-on catalogue lists three data packs",
+    "Buying a data add-on activates it for 28 days",
+    "An unknown add-on cannot be bought"
+   ]
+  },
   {
    "feature": "Roaming packs and number porting",
    "scenarios": [
@@ -1018,6 +1081,19 @@ const SCENARIOS = {
     "Switching the currency to Euro converts the price and the cart total",
     "A review needs a rating",
     "A review needs at least 25 characters"
+   ]
+  },
+  {
+   "feature": "Category listing on a phone",
+   "scenarios": [
+    "The category offers nine sort orders",
+    "Sorting by price lists the dearest phone first",
+    "Sorting by name from Z to A keeps the choice selected",
+    "The page size can be 20, 25, 50, 75 or 100",
+    "The listing reports how many products it shows",
+    "The list and grid buttons are hidden on a phone",
+    "The footer groups its links under four headings",
+    "The footer leads to the About Us page"
    ]
   },
   {
