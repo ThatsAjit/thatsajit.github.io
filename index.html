@@ -544,7 +544,7 @@
 })();
 </script>
 <script>
-// Spoken introduction (about 38 seconds). Plays the RECORDING file when one is set (a recording in
+// Spoken introduction (about 40 seconds). Plays the RECORDING file when one is set (a recording in
 // Ajit's own voice); otherwise the browser reads the same text aloud. Browsers only allow sound after the
 // visitor has interacted with the page, so it starts on load where permitted and otherwise on the first
 // click, tap or key press. It plays once per visit and the button stops or replays it.
@@ -642,8 +642,12 @@
   }
 
   // To use a recording in Ajit's own voice, add the file to assets/ and put its path in RECORDING.
-  const RECORDING = '';
-  if (RECORDING) { audio = new Audio(RECORDING); audio.preload = 'auto'; audio.onended = () => show(false); }
+  const RECORDING = 'assets/intro.m4a';
+  if (RECORDING) {
+    audio = new Audio(RECORDING); audio.preload = 'auto'; audio.onended = () => show(false);
+    // If this browser cannot play the file, fall back to the browser's own voice.
+    audio.onerror = () => { audio = null; show(false); };
+  }
   if (!audio && synth && !synth.getVoices().length) {
     let done = false; const go = () => { if (!done) { done = true; ready(); } };
     synth.addEventListener('voiceschanged', go, { once: true }); setTimeout(go, 1200);
