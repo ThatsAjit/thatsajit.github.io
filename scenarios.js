@@ -522,6 +522,18 @@ const SCENARIOS = {
  ],
  "health-playwright-dotnet": [
   {
+   "feature": "Access control and page furniture",
+   "scenarios": [
+    "A visitor who opens a patient page directly is sent to the home page",
+    "After logging out the history page is closed again",
+    "The menu opens with the toggle and closes with its close button",
+    "The footer shows three social icons",
+    "The footer copyright names the clinic and a year",
+    "Each healthcare program is carried to the confirmation",
+    "Hospital readmission that is ticked and then unticked is not applied"
+   ]
+  },
+  {
    "feature": "Book an appointment",
    "scenarios": [
     "Facility dropdown lists the three centers",
@@ -597,6 +609,19 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Invoices",
+   "scenarios": [
+    "Invoicing an appointment splits the total between the insurer and the patient",
+    "Invoicing a cancelled appointment is refused",
+    "An invoice is fetched by its id",
+    "Paying the patient's share in full settles the invoice",
+    "A part payment is refused",
+    "A settled invoice cannot be paid twice",
+    "A patient's invoices are listed with the outstanding balance",
+    "An unknown invoice returns 404"
+   ]
+  },
+  {
    "feature": "Lab orders",
    "scenarios": [
     "Ordering tests for a booked appointment creates a lab order",
@@ -622,6 +647,18 @@ const SCENARIOS = {
   }
  ],
  "health-selenium-java": [
+  {
+   "feature": "Access control and page furniture",
+   "scenarios": [
+    "A visitor who opens a patient page directly is sent to the home page",
+    "After logging out the history page is closed again",
+    "The menu opens with the toggle and closes with its close button",
+    "The footer shows three social icons",
+    "The footer copyright names the clinic and a year",
+    "Each healthcare program is carried to the confirmation",
+    "Hospital readmission that is ticked and then unticked is not applied"
+   ]
+  },
   {
    "feature": "Book an appointment",
    "scenarios": [
@@ -835,6 +872,18 @@ const SCENARIOS = {
  ],
  "logistics-playwright-dotnet": [
   {
+   "feature": "Account pages",
+   "scenarios": [
+    "The home link in the top bar leads to the login page",
+    "The login form asks for an e-mail address and a password",
+    "Forgot Your Password opens the password reset form",
+    "The Register link opens the registration form",
+    "Every registration field is required",
+    "The e-mail field only accepts an e-mail address",
+    "The BlazeDemo brand link returns to the search page"
+   ]
+  },
+  {
    "feature": "Flight booking",
    "scenarios": [
     "Choosing a flight opens the purchase page with a reservation summary",
@@ -875,6 +924,21 @@ const SCENARIOS = {
   }
  ],
  "logistics-restassured-java": [
+  {
+   "feature": "Claims",
+   "scenarios": [
+    "Filing a damage claim for a delivered shipment opens a claim",
+    "A claim above the declared value is rejected",
+    "A claim without an amount is rejected",
+    "A damage claim needs the shipment to be delivered first",
+    "A lost-parcel claim can be filed while the shipment is still in transit",
+    "A claim is fetched by its id",
+    "A claim is approved and paid out only once",
+    "A rejected claim cannot be approved",
+    "An unknown claim returns 404",
+    "A claim for an unknown shipment returns 404"
+   ]
+  },
   {
    "feature": "Pickup bookings",
    "scenarios": [
@@ -920,6 +984,18 @@ const SCENARIOS = {
   }
  ],
  "logistics-selenium-java": [
+  {
+   "feature": "Account pages",
+   "scenarios": [
+    "The home link in the top bar leads to the login page",
+    "The login form asks for an e-mail address and a password",
+    "Forgot Your Password opens the password reset form",
+    "The Register link opens the registration form",
+    "Every registration field is required",
+    "The e-mail field only accepts an e-mail address",
+    "The BlazeDemo brand link returns to the search page"
+   ]
+  },
   {
    "feature": "Flight booking",
    "scenarios": [
