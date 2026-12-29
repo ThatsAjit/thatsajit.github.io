@@ -33,6 +33,19 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Customers list",
+   "scenarios": [
+    "The customers list has five columns",
+    "Searching by post code finds one customer",
+    "Searching by account number finds its owner",
+    "A search with no match leaves the list empty",
+    "Clearing the search brings every customer back",
+    "The First Name header sorts Z to A and then A to Z",
+    "The Post Code header sorts the list by post code",
+    "A deleted customer can no longer log in"
+   ]
+  },
+  {
    "feature": "New customer end to end",
    "scenarios": [
     "A customer created by the manager can log in, deposit and see the transaction"
@@ -81,6 +94,22 @@ const SCENARIOS = {
     "The daily limit can be changed within the maximum",
     "A daily limit above the maximum is rejected",
     "An unknown card returns 404"
+   ]
+  },
+  {
+   "feature": "Personal loans",
+   "scenarios": [
+    "A loan within the limit is approved with its instalment",
+    "A loan above the personal limit is refused",
+    "A term longer than five years is not offered",
+    "An application without an amount is rejected",
+    "A customer with a loan in arrears cannot borrow again",
+    "A loan is fetched with its outstanding balance",
+    "The repayment schedule adds up to the loan",
+    "A part repayment reduces the outstanding balance",
+    "Repaying the outstanding balance settles the loan once",
+    "A repayment above the outstanding balance is refused",
+    "An unknown loan returns 404"
    ]
   },
   {
@@ -144,6 +173,19 @@ const SCENARIOS = {
     "Logging in shows the welcome name, first account, zero balance and currency",
     "Customer can switch between their accounts",
     "Logout returns to the customer login page"
+   ]
+  },
+  {
+   "feature": "Customers list",
+   "scenarios": [
+    "The customers list has five columns",
+    "Searching by post code finds one customer",
+    "Searching by account number finds its owner",
+    "A search with no match leaves the list empty",
+    "Clearing the search brings every customer back",
+    "The First Name header sorts Z to A and then A to Z",
+    "The Post Code header sorts the list by post code",
+    "A deleted customer can no longer log in"
    ]
   },
   {
@@ -711,6 +753,23 @@ const SCENARIOS = {
  ],
  "insurance-playwright-dotnet": [
   {
+   "feature": "Field rules of the insurance form",
+   "scenarios": [
+    "The list price must be at least 500",
+    "The annual mileage cannot exceed 100000",
+    "The license plate number is limited to ten characters",
+    "A motorcycle's cylinder capacity must be between 1 and 2000",
+    "A truck's total weight must be between 100 and 50000",
+    "A first name may only contain letters",
+    "A street address needs at least three characters",
+    "A zip code needs four to eight digits",
+    "The website must be a valid URL",
+    "A phone number needs eight to fifteen digits",
+    "A username needs at least four characters",
+    "A password needs a number, an uppercase and a lowercase letter"
+   ]
+  },
+  {
    "feature": "Enter insurant and product data",
    "scenarios": [
     "Valid insurant data leads to the product data step",
@@ -776,6 +835,22 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Policy endorsements",
+   "scenarios": [
+    "An address change is applied at no cost",
+    "A dearer vehicle is charged pro rata for the days remaining",
+    "A lower mileage is refunded pro rata",
+    "An endorsement cannot take effect in the past",
+    "An endorsement cannot take effect after the policy ends",
+    "An unsupported endorsement type is rejected",
+    "A cancelled policy cannot be changed",
+    "A policy's endorsements are listed with the net adjustment",
+    "An endorsement is fetched by id",
+    "Endorsements of an unknown policy return 404",
+    "An unknown endorsement returns 404"
+   ]
+  },
+  {
    "feature": "Premium payments",
    "scenarios": [
     "A monthly plan splits the premium into twelve equal instalments",
@@ -817,6 +892,23 @@ const SCENARIOS = {
   }
  ],
  "insurance-selenium-java": [
+  {
+   "feature": "Field rules of the insurance form",
+   "scenarios": [
+    "The list price must be at least 500",
+    "The annual mileage cannot exceed 100000",
+    "The license plate number is limited to ten characters",
+    "A motorcycle's cylinder capacity must be between 1 and 2000",
+    "A truck's total weight must be between 100 and 50000",
+    "A first name may only contain letters",
+    "A street address needs at least three characters",
+    "A zip code needs four to eight digits",
+    "The website must be a valid URL",
+    "A phone number needs eight to fifteen digits",
+    "A username needs at least four characters",
+    "A password needs a number, an uppercase and a lowercase letter"
+   ]
+  },
   {
    "feature": "Enter insurant and product data",
    "scenarios": [
