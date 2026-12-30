@@ -257,6 +257,19 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Pop-up forms",
+   "scenarios": [
+    "The Sign up form asks for a username and a password",
+    "The Log in form asks for a username and a password",
+    "The Contact form asks for an e-mail, a name and a message",
+    "The Place order form asks for the buyer and card details",
+    "Signing up with a blank form is rejected",
+    "Logging in with a blank form is rejected",
+    "The <form> form closes with its Close button",
+    "The cart is empty again after a completed purchase"
+   ]
+  },
+  {
    "feature": "Product details",
    "scenarios": [
     "Product page shows the same name and price as the catalog card",
@@ -337,6 +350,23 @@ const SCENARIOS = {
     "Products of a category all carry that category",
     "Products can be sorted by price ascending"
    ]
+  },
+  {
+   "feature": "Sessions and refused requests",
+   "scenarios": [
+    "Refreshing a session returns a new pair of tokens",
+    "The refreshed access token opens the profile",
+    "A made-up refresh token is forbidden",
+    "Refreshing without a token is unauthorised",
+    "A made-up access token does not open the profile",
+    "Logging in without a password is a bad request",
+    "A cart without products is refused",
+    "A cart without a user is refused",
+    "A cart for an unknown user is not found",
+    "Paging past the last product returns an empty page with the real total",
+    "A search with no match returns an empty list and a total of zero",
+    "A search can be paged and trimmed to the fields a client needs"
+   ]
   }
  ],
  "ecommerce-selenium-java": [
@@ -376,6 +406,19 @@ const SCENARIOS = {
     "Place Order modal shows the cart total",
     "Completing the order form shows a purchase confirmation",
     "Purchase without name and card is rejected"
+   ]
+  },
+  {
+   "feature": "Pop-up forms",
+   "scenarios": [
+    "The Sign up form asks for a username and a password",
+    "The Log in form asks for a username and a password",
+    "The Contact form asks for an e-mail, a name and a message",
+    "The Place order form asks for the buyer and card details",
+    "Signing up with a blank form is rejected",
+    "Logging in with a blank form is rejected",
+    "The <form> form closes with its Close button",
+    "The cart is empty again after a completed purchase"
    ]
   },
   {
@@ -1343,6 +1386,22 @@ const SCENARIOS = {
     "The home page lists rooms with a nightly price and a booking link",
     "The Book now link carries check-in and check-out dates"
    ]
+  },
+  {
+   "feature": "Form validation",
+   "scenarios": [
+    "A contact phone number that is too short is rejected",
+    "A contact phone number that is too long is rejected",
+    "A contact subject that is too short is rejected",
+    "A contact message that is too short is rejected",
+    "A contact e-mail that is not an address is rejected",
+    "A contact message without a name is rejected",
+    "A guest first name that is too short is rejected",
+    "A guest last name that is too short is rejected",
+    "A guest phone number that is too short is rejected",
+    "A guest e-mail that is not an address is rejected",
+    "A reservation without an e-mail and phone number is rejected"
+   ]
   }
  ],
  "reservation-restassured-java": [
@@ -1372,6 +1431,21 @@ const SCENARIOS = {
     "The booking list includes a newly created booking",
     "Bookings can be filtered by last name",
     "Creating a booking without the required fields fails"
+   ]
+  },
+  {
+   "feature": "How bookings are stored and which requests are refused",
+   "scenarios": [
+    "A decimal price is stored as a whole number",
+    "A price sent as text is stored as a number",
+    "A check-in date written with slashes is stored with dashes",
+    "A check-out timestamp is cut down to its date",
+    "A field the API does not know is not stored",
+    "A check-in that is not a date is accepted and stored unreadable",
+    "A <change> of a booking that does not exist is not allowed",
+    "A made-up token cannot change a booking",
+    "A body that is not JSON is refused",
+    "A check-in filter that is not a date is refused"
    ]
   },
   {
@@ -1456,6 +1530,22 @@ const SCENARIOS = {
    "scenarios": [
     "The home page lists rooms with a nightly price and a booking link",
     "The Book now link carries check-in and check-out dates"
+   ]
+  },
+  {
+   "feature": "Form validation",
+   "scenarios": [
+    "A contact phone number that is too short is rejected",
+    "A contact phone number that is too long is rejected",
+    "A contact subject that is too short is rejected",
+    "A contact message that is too short is rejected",
+    "A contact e-mail that is not an address is rejected",
+    "A contact message without a name is rejected",
+    "A guest first name that is too short is rejected",
+    "A guest last name that is too short is rejected",
+    "A guest phone number that is too short is rejected",
+    "A guest e-mail that is not an address is rejected",
+    "A reservation without an e-mail and phone number is rejected"
    ]
   }
  ],
