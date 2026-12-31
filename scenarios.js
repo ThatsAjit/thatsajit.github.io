@@ -1585,6 +1585,19 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Heal confidence, review threshold and strict mode",
+   "scenarios": [
+    "A healed locator carries a confidence score and a label",
+    "A replacement that matches exactly one element is rated high",
+    "A replacement that matches several elements is never rated high",
+    "The heal report shows the confidence of every heal and counts those needing review",
+    "Raising the review threshold lists the heal under Needs review",
+    "Strict mode refuses a heal below the threshold",
+    "Strict mode uses a heal at or above the threshold",
+    "The failure triage names the scenario, the error and the page"
+   ]
+  },
+  {
    "feature": "Room listing",
    "scenarios": [
     "The home page lists rooms with a nightly price and a booking link",
@@ -1625,6 +1638,19 @@ const SCENARIOS = {
    "scenarios": [
     "Submitting the contact form thanks the sender",
     "Submitting an empty contact form shows validation errors"
+   ]
+  },
+  {
+   "feature": "Heal confidence, review threshold and strict mode",
+   "scenarios": [
+    "A healed locator carries a confidence score and a label",
+    "A replacement that matches exactly one element is rated high",
+    "A replacement that matches several elements is never rated high",
+    "The heal report shows the confidence of every heal and counts those needing review",
+    "Raising the review threshold lists the heal under Needs review",
+    "Strict mode refuses a heal below the threshold",
+    "Strict mode uses a heal at or above the threshold",
+    "The failure triage names the scenario, the error and the page"
    ]
   },
   {
@@ -1671,6 +1697,20 @@ const SCENARIOS = {
     "The booking list includes a newly created booking",
     "Bookings can be filtered by last name",
     "Creating a booking without the required fields fails"
+   ]
+  },
+  {
+   "feature": "Heal confidence, review threshold and strict mode",
+   "scenarios": [
+    "A healed path carries a confidence score and a label",
+    "A path named by the whole intent is rated high",
+    "A path found after dropping a word of the intent is rated medium",
+    "A path found only through the broken path's last key is rated low",
+    "The heal report shows the confidence of every heal and counts those needing review",
+    "Raising the review threshold lists the heal under Needs review",
+    "Strict mode refuses a heal below the threshold",
+    "Strict mode uses a heal at or above the threshold",
+    "The failure triage names the scenario, the error and the last response"
    ]
   },
   {
