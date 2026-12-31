@@ -1739,6 +1739,20 @@ const SCENARIOS = {
     "Receiving zero quantity is refused",
     "Reorder suggestions cover every low-stock drug"
    ]
+  },
+  {
+   "feature": "Returns and searching the dispense log",
+   "scenarios": [
+    "A new log entry is marked Dispensed and can be returned",
+    "Returning a dispense puts the units back in stock",
+    "A returned entry is marked Returned and cannot be returned again",
+    "Returning restores the inventory totals",
+    "Returning a drug takes it back off the low stock list",
+    "Only the chosen entry is returned",
+    "Searching the log by patient shows only that patient's entries",
+    "Searching the log by drug name finds who received it",
+    "A log search with no match says so and keeps the totals"
+   ]
   }
  ],
  "ott-selenium-java": [
@@ -1790,6 +1804,23 @@ const SCENARIOS = {
     "A Premium title is locked on the Basic plan",
     "Upgrading to Premium unlocks Premium titles",
     "Choosing the Standard plan does not unlock Premium titles"
+   ]
+  },
+  {
+   "feature": "Rating titles",
+   "scenarios": [
+    "A title starts without a rating",
+    "Rating a title confirms it and shows the rating",
+    "The rating shows on the catalogue card",
+    "Rating again replaces the earlier rating",
+    "Clearing a rating returns the title to not rated",
+    "The Rated tab starts empty",
+    "The Rated tab lists rated titles, highest first, with the average",
+    "Sorting by my rating puts the titles I rated first",
+    "A locked Premium title cannot be rated",
+    "Upgrading to Premium lets a Premium title be rated",
+    "The kids profile only lists ratings of all-ages titles",
+    "Resetting the demo clears every rating"
    ]
   },
   {
@@ -1861,6 +1892,20 @@ const SCENARIOS = {
     "Receiving zero quantity is refused",
     "Reorder suggestions cover every low-stock drug"
    ]
+  },
+  {
+   "feature": "Returns and searching the dispense log",
+   "scenarios": [
+    "A new log entry is marked Dispensed and can be returned",
+    "Returning a dispense puts the units back in stock",
+    "A returned entry is marked Returned and cannot be returned again",
+    "Returning restores the inventory totals",
+    "Returning a drug takes it back off the low stock list",
+    "Only the chosen entry is returned",
+    "Searching the log by patient shows only that patient's entries",
+    "Searching the log by drug name finds who received it",
+    "A log search with no match says so and keeps the totals"
+   ]
   }
  ],
  "ott-playwright-dotnet": [
@@ -1915,6 +1960,23 @@ const SCENARIOS = {
    ]
   },
   {
+   "feature": "Rating titles",
+   "scenarios": [
+    "A title starts without a rating",
+    "Rating a title confirms it and shows the rating",
+    "The rating shows on the catalogue card",
+    "Rating again replaces the earlier rating",
+    "Clearing a rating returns the title to not rated",
+    "The Rated tab starts empty",
+    "The Rated tab lists rated titles, highest first, with the average",
+    "Sorting by my rating puts the titles I rated first",
+    "A locked Premium title cannot be rated",
+    "Upgrading to Premium lets a Premium title be rated",
+    "The kids profile only lists ratings of all-ages titles",
+    "Resetting the demo clears every rating"
+   ]
+  },
+  {
    "feature": "My List and playback",
    "scenarios": [
     "Adding a title to My List shows it there",
@@ -1931,6 +1993,22 @@ const SCENARIOS = {
     "A brand name read through a legacy path is healed from the intent",
     "Two legacy metadata paths are healed and the values still make sense",
     "A healed path is cached and reused instead of being healed again"
+   ]
+  },
+  {
+   "feature": "Approved drug applications (openFDA Drugs@FDA)",
+   "scenarios": [
+    "An application can be fetched by its number",
+    "Searching by brand name finds the application",
+    "Every product carries a dosage form, a route and a marketing status",
+    "The submission history starts with an approved original application",
+    "Applications can be counted by marketing status",
+    "Tablets are the most common dosage form",
+    "Searching by active ingredient returns applications with that ingredient",
+    "Limit and skip page through a sponsor's applications",
+    "A limit above 1000 is refused",
+    "A skip above 25000 is refused",
+    "An unknown application number returns 404"
    ]
   },
   {
@@ -2002,6 +2080,24 @@ const SCENARIOS = {
     "A series lists its seasons",
     "Episodes of an unknown show return 404",
     "Today's schedule lists broadcasts with their shows"
+   ]
+  },
+  {
+   "feature": "Show index, people, seasons and the dated guide (TVMaze)",
+   "scenarios": [
+    "The show index lists shows in id order",
+    "A page past the end of the index returns 404",
+    "A person can be fetched by id",
+    "An unknown person returns 404",
+    "Crew credits name the role and the show",
+    "A season lists its own episodes",
+    "Episodes of an unknown season return 404",
+    "An episode can be fetched by id with its show embedded",
+    "An unknown episode returns 404",
+    "Episodes can be found by the date they aired",
+    "A badly formed air date is rejected",
+    "The guide for a past date lists only that day's broadcasts",
+    "The update feed maps show ids to timestamps"
    ]
   },
   {
