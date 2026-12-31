@@ -102,8 +102,12 @@
   </section>
 
   <section id="log" hidden>
-    <table><thead><tr><th>When</th><th>Drug</th><th>Qty</th><th>Patient</th><th>Prescription</th></tr></thead><tbody id="log-rows"></tbody></table>
+    <div id="log-message"></div>
+    <div class="row"><label>Search the log<input id="log-search" placeholder="patient or drug"></label></div>
+    <p id="log-summary" style="color:var(--muted);font-size:.85rem"></p>
+    <table><thead><tr><th>When</th><th>Drug</th><th>Qty</th><th>Patient</th><th>Prescription</th><th>Status</th><th></th></tr></thead><tbody id="log-rows"></tbody></table>
     <p id="log-empty" style="color:var(--muted)">No dispenses yet.</p>
+    <p id="log-no-match" style="color:var(--muted)" hidden>No entries match.</p>
   </section>
 </main>
 <script>
@@ -172,8 +176,14 @@
     $('restock-empty').hidden = state.restocks.length > 0;
   }
   function renderLog() {
-    $('log-rows').innerHTML = state.log.map(l => `<tr><td>${l.when}</td><td>${esc(l.drug)}</td><td>${l.qty}</td><td>${esc(l.patient)}</td><td>${esc(l.prescription || '')}</td></tr>`).join('');
+    const q = $('log-search').value.trim().toLowerCase();
+    const rows = state.log.map((l, i) => ({ l, i })).filter(x => !q || x.l.patient.toLowerCase().includes(q) || x.l.drug.toLowerCase().includes(q));
+    $('log-rows').innerHTML = rows.map(({ l, i }) => `<tr data-index="${i}" data-drug="${esc(l.drug)}" data-patient="${esc(l.patient)}" class="${l.returned ? 'returned' : ''}"><td>${l.when}</td><td>${esc(l.drug)}</td><td>${l.qty}</td><td>${esc(l.patient)}</td><td>${esc(l.prescription || '')}</td>
+      <td class="status">${l.returned ? '<span class="badge exp">Returned</span>' : 'Dispensed'}</td><td>${l.returned ? '' : '<button class="ghost return-entry" type="button">Return</button>'}</td></tr>`).join('');
     $('log-empty').hidden = state.log.length > 0;
+    $('log-no-match').hidden = !(state.log.length > 0 && rows.length === 0);
+    const kept = state.log.filter(l => !l.returned), back = state.log.filter(l => l.returned), units = a => a.reduce((n, l) => n + l.qty, 0);
+    $('log-summary').textContent = state.log.length ? `${kept.length} dispensed (${units(kept)} units), ${back.length} returned (${units(back)} units)` : '';
   }
   function renderAll() { renderInventory(); renderDispense(); renderAlerts(); renderLog(); renderRestock(); }
   function message(id, type, text) { $(id).innerHTML = `<div class="alert ${type}" role="alert">${esc(text)}</div>`; }
@@ -184,7 +194,16 @@
   }));
   ['search', 'filter-form', 'filter-rx'].forEach(id => { $(id).addEventListener('input', renderInventory); $(id).addEventListener('change', renderInventory); });
   $('dispense-drug').addEventListener('change', hint);
-  $('reset').addEventListener('click', () => { state = seed(); save(); renderAll(); message('add-message', 'success', 'Demo data reset.'); });
+  $('log-search').addEventListener('input', renderLog);
+  $('log-rows').addEventListener('click', e => {
+    const b = e.target.closest('.return-entry'); if (!b) return;
+    const l = state.log[Number(b.closest('tr').dataset.index)]; if (!l || l.returned) return;
+    const d = state.drugs.find(x => x.name === l.drug);
+    if (!d) { message('log-message', 'error', l.drug + ' is no longer in the inventory.'); return; }
+    d.stock += l.qty; l.returned = true; save(); renderAll();
+    message('log-message', 'success', `Returned ${l.qty} x ${d.name} from ${l.patient}. ${d.stock} in stock.`);
+  });
+  $('reset').addEventListener('click', () => { state = seed(); save(); $('log-search').value = ''; $('log-message').innerHTML = ''; renderAll(); message('add-message', 'success', 'Demo data reset.'); });
 
   $('add-form').addEventListener('submit', e => {
     e.preventDefault();

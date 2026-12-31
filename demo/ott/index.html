@@ -49,6 +49,7 @@
   <button data-tab="mylist" id="tab-mylist">My List <span class="badge" id="mylist-count">0</span></button>
   <button data-tab="continue" id="tab-continue">Continue watching</button>
   <button data-tab="downloads" id="tab-downloads">Downloads <span class="badge" id="downloads-count">0</span></button>
+  <button data-tab="rated" id="tab-rated">Rated <span class="badge" id="rated-count">0</span></button>
   <button data-tab="plans" id="tab-plans">Plans</button>
 </nav>
 <main>
@@ -57,7 +58,7 @@
       <label>Search<input id="search" placeholder="title or cast"></label>
       <label>Genre<select id="filter-genre"><option value="">All genres</option></select></label>
       <label>Type<select id="filter-type"><option value="">All</option><option value="movie">Movies</option><option value="series">Series</option></select></label>
-      <label>Sort<select id="sort"><option value="rating">Rating</option><option value="year">Newest</option><option value="title">Title A-Z</option></select></label>
+      <label>Sort<select id="sort"><option value="rating">Rating</option><option value="year">Newest</option><option value="title">Title A-Z</option><option value="mine">My rating</option></select></label>
     </div>
     <div class="grid" id="catalogue"></div>
     <p id="browse-empty" style="color:var(--muted)" hidden>No titles match.</p>
@@ -66,6 +67,7 @@
   <section id="mylist" hidden><div class="grid" id="mylist-grid"></div><p id="mylist-empty" style="color:var(--muted)">Your list is empty.</p></section>
   <section id="continue" hidden><div id="continue-list"></div><p id="continue-empty" style="color:var(--muted)">Nothing in progress.</p></section>
   <section id="downloads" hidden><p id="downloads-limit" style="color:var(--muted)"></p><div id="downloads-list"></div><p id="downloads-empty" style="color:var(--muted)">No downloads yet.</p></section>
+  <section id="rated" hidden><p id="rated-summary" style="color:var(--muted)"></p><div id="rated-list"></div><p id="rated-empty" style="color:var(--muted)">You have not rated anything yet.</p></section>
   <section id="plans" hidden>
     <div id="plan-message"></div>
     <div class="plans" id="plan-cards"></div>
@@ -94,9 +96,9 @@
     { name: 'Premium', price: 799, screens: 4, quality: '4K + HDR', premium: true, downloads: 5 }
   ];
   let state;
-  const seed = () => ({ plan: 'Basic', profile: 'adult', mylist: [], progress: {}, downloads: [] });
+  const seed = () => ({ plan: 'Basic', profile: 'adult', mylist: [], progress: {}, downloads: [], ratings: {} });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-  const load = () => { try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; } if (!state || !state.mylist) { state = seed(); save(); } if (!state.downloads) { state.downloads = []; } };
+  const load = () => { try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; } if (!state || !state.mylist) { state = seed(); save(); } if (!state.downloads) { state.downloads = []; } if (!state.ratings) { state.ratings = {}; } };
   if (location.search.includes('reset')) { try { localStorage.removeItem(KEY); } catch (e) {} }
   load();
 
@@ -117,23 +119,27 @@
       <h3 class="title">${esc(t.title)}</h3>
       <div class="meta">${t.type === 'movie' ? 'Movie' : t.episodes + ' episodes'} · ${t.genre} · ${t.year} · ★ <span class="rating">${t.rating.toFixed(1)}</span> · ${t.age}</div>
       ${t.plan === 'Premium' ? `<span class="badge ${canWatch(t) ? 'premium' : 'lock'}">${canWatch(t) ? 'Premium' : 'Premium · locked'}</span>` : ''}
+      ${state.ratings[t.id] ? `<span class="badge my-rating">Rated ${state.ratings[t.id]}/5</span>` : ''}
       ${p ? `<progress value="${p}" max="100"></progress>` : ''}
     </div>`;
   }
   function renderBrowse() {
     const q = $('search').value.trim().toLowerCase(), g = $('filter-genre').value, ty = $('filter-type').value, sort = $('sort').value;
     let rows = TITLES.filter(visible).filter(t => (!q || t.title.toLowerCase().includes(q) || t.cast.toLowerCase().includes(q)) && (!g || t.genre === g) && (!ty || t.type === ty));
-    rows.sort((a, b) => sort === 'rating' ? b.rating - a.rating : sort === 'year' ? b.year - a.year : a.title.localeCompare(b.title));
+    rows.sort((a, b) => sort === 'mine' ? ((state.ratings[b.id] || 0) - (state.ratings[a.id] || 0)) || (b.rating - a.rating) : sort === 'rating' ? b.rating - a.rating : sort === 'year' ? b.year - a.year : a.title.localeCompare(b.title));
     $('catalogue').innerHTML = rows.map(card).join('');
     $('browse-empty').hidden = rows.length > 0;
   }
   function renderDetail() {
     const d = $('detail');
     if (!selected) { d.hidden = true; return; }
-    const t = byId(selected), inList = state.mylist.includes(t.id), p = state.progress[t.id];
+    const t = byId(selected), inList = state.mylist.includes(t.id), p = state.progress[t.id], mine = state.ratings[t.id] || 0;
     d.hidden = false;
     d.innerHTML = `<h2 id="detail-title">${esc(t.title)} <small style="color:var(--muted);font-size:.8rem">${t.year} · ${t.genre} · ${t.age} · ${t.plan} plan</small></h2>
       <p id="detail-synopsis">${esc(t.synopsis)}</p><p class="meta">Cast: ${esc(t.cast)} · ${t.minutes} min${t.episodes ? ' per episode, ' + t.episodes + ' episodes' : ''}</p>
+      <div class="row" id="rating-row"><span id="your-rating">${mine ? 'Your rating: ' + mine + ' of 5' : 'Not rated yet'}</span>
+        ${[1, 2, 3, 4, 5].map(n => `<button class="ghost rate${mine >= n ? ' on' : ''}" data-stars="${n}" aria-label="Rate ${n} of 5" ${canWatch(t) ? '' : 'disabled'}>${mine >= n ? '★' : '☆'}</button>`).join('')}
+        ${mine ? '<button class="ghost" id="clear-rating">Clear rating</button>' : ''}${canWatch(t) ? '' : '<span id="rating-locked" style="color:var(--muted)">Upgrade to Premium to rate this title.</span>'}</div>
       <div id="detail-message"></div>
       <div class="row">
         <button class="primary" id="play" ${canWatch(t) ? '' : 'disabled'}>${p ? 'Resume (' + p + '%)' : 'Play'}</button>
@@ -151,6 +157,8 @@
       state.downloads.push(t.id); save(); renderAll();
       $('detail-message').innerHTML = `<div class="alert success" role="alert">Downloaded ${esc(t.title)} (${state.downloads.length} of ${downloadLimit()}).</div>`;
     };
+    d.querySelectorAll('.rate').forEach(b => b.onclick = () => { const n = Number(b.dataset.stars); state.ratings[t.id] = n; save(); renderAll(); $('detail-message').innerHTML = `<div class="alert success" role="alert">You rated ${esc(t.title)} ${n} of 5.</div>`; });
+    if ($('clear-rating')) $('clear-rating').onclick = () => { delete state.ratings[t.id]; save(); renderAll(); $('detail-message').innerHTML = `<div class="alert success" role="alert">Rating removed for ${esc(t.title)}.</div>`; };
     $('close-detail').onclick = () => { selected = null; renderDetail(); };
     $('play').onclick = () => { $('player').hidden = false; };
     if ($('upgrade')) $('upgrade').onclick = () => { showTab('plans'); };
@@ -173,6 +181,12 @@
     $('downloads-empty').hidden = items.length > 0; $('downloads-count').textContent = items.length;
     document.querySelectorAll('.remove-download').forEach(b => b.onclick = () => { const id = Number(b.closest('.detail').dataset.id); state.downloads = state.downloads.filter(x => x !== id); save(); renderAll(); });
   }
+  function renderRated() {
+    const items = Object.entries(state.ratings).map(([id, stars]) => ({ t: byId(id), stars })).filter(x => x.t && visible(x.t)).sort((a, b) => b.stars - a.stars || a.t.title.localeCompare(b.t.title));
+    $('rated-list').innerHTML = items.map(x => `<div class="detail" data-id="${x.t.id}" data-title="${esc(x.t.title)}"><b>${esc(x.t.title)}</b> · <span class="stars">${x.stars}</span> of 5</div>`).join('');
+    $('rated-empty').hidden = items.length > 0; $('rated-count').textContent = items.length;
+    $('rated-summary').textContent = items.length ? `${items.length} ${items.length === 1 ? 'title' : 'titles'} rated, average ${(items.reduce((n, x) => n + x.stars, 0) / items.length).toFixed(1)} of 5.` : '';
+  }
   function renderPlans() {
     $('plan-cards').innerHTML = PLANS.map(p => `<div class="plan ${state.plan === p.name ? 'current' : ''}" data-plan="${p.name}"><h3>${p.name}</h3><b>₹${p.price}</b><span style="color:var(--muted)">/month</span>
       <p style="color:var(--muted)">${p.screens} screen${p.screens > 1 ? 's' : ''} · ${p.quality}${p.premium ? ' · Premium titles' : ''} · ${p.downloads ? p.downloads + ' downloads' : 'no downloads'}</p>
@@ -180,7 +194,7 @@
     document.querySelectorAll('.choose-plan').forEach(b => b.onclick = () => { state.plan = b.closest('.plan').dataset.plan; state.downloads = state.downloads.slice(0, downloadLimit()); save(); renderAll(); $('plan-message').innerHTML = `<div class="alert success" role="alert">Plan changed to ${state.plan}.</div>`; });
     $('plan-badge').textContent = 'Plan: ' + state.plan;
   }
-  function renderAll() { renderBrowse(); renderDetail(); renderMyList(); renderContinue(); renderDownloads(); renderPlans(); }
+  function renderAll() { renderBrowse(); renderDetail(); renderMyList(); renderContinue(); renderDownloads(); renderRated(); renderPlans(); }
   function showTab(tab) {
     document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
     document.querySelectorAll('main > section').forEach(s => { s.hidden = s.id !== tab; });
